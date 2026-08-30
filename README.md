@@ -1,0 +1,158 @@
+# Cartão de Ponto — Apuração de Jornada, Hora Noturna e Horas Extras
+
+Software de apuração de jornada que reproduz um cartão de ponto mensal e decompõe as horas
+em **trabalhadas**, **diurnas normais**, **noturnas normais**, **extras totais**,
+**extras diurnas** e **extras noturnas**, convertendo o resultado em valores.
+
+Roda inteiramente no navegador. Sem servidor, sem instalação, sem dependência externa,
+sem envio de dados para lugar nenhum — os arquivos abertos e digitados não saem da máquina.
+
+---
+
+## Como usar
+
+**Distribuição (um arquivo só):** entregue `dist/cartao-de-ponto.html`. O comprador abre
+com dois cliques, em qualquer navegador, inclusive sem internet.
+
+**Desenvolvimento:** abra `index.html`. Os fontes ficam separados em
+`assets/css/app.css`, `assets/js/nucleo.js` e `assets/js/app.js`.
+
+```bash
+node testes/nucleo.teste.js   # 72 verificações do motor de cálculo
+node build.js                 # gera dist/cartao-de-ponto.html
+```
+
+---
+
+## O que o programa faz
+
+### Cabeçalho de parâmetros
+
+| Parâmetro | Observação |
+|---|---|
+| Identificação | Empregador, empregado e função — vão para a impressão e para o CSV |
+| Mês e ano | Competência do controle |
+| Fechamento | Do dia 01 ao último dia, ou fechamento em outro dia (20, 25…). Fechando no dia 20, o período vai de 21 do mês anterior a 20 do mês escolhido |
+| Tipo de trabalho | Urbano · rural lavoura · rural pecuária · personalizado |
+| Horário noturno | Início e fim, preenchidos pelo tipo escolhido e editáveis |
+| Hora noturna reduzida | Liga ou desliga a hora de 52 min 30 s |
+| Prorrogação noturna | Súmulas 60, II e 376 do TST |
+| Tolerância | Art. 58, §1º da CLT — até 10 min por dia |
+| Limite diário | Um campo por dia da semana, de domingo a sábado, mais feriados |
+| Limite semanal | Acompanha a soma dos limites diários ou é fixado à parte |
+| Remuneração | Salário, divisor, adicional de hora extra, adicional em domingo e feriado, adicional noturno, DSR e FGTS |
+
+### Cartão de ponto
+
+Uma linha por dia do período, com data, dia da semana, marcador de feriado, **quatro colunas
+de horário** (entrada e saída do 1º turno, entrada e saída do 2º) e as colunas apuradas.
+Quem trabalha em turno único preenche apenas o 1º turno; o intervalo é o vão entre a saída
+do primeiro turno e a entrada do segundo.
+
+Saída menor que a entrada significa virada de dia: das 22h às 5h é lido como jornada única.
+
+Os feriados nacionais são marcados automaticamente, inclusive os móveis (Sexta-feira Santa
+é calculada pela Páscoa). A marcação manual do usuário prevalece sobre a automática.
+
+### Resultado
+
+- **Resumo** — indicadores e a composição completa das horas, separando o tempo de relógio
+  do tempo computado com a hora ficta
+- **Semanas** — horas por semana civil contra o limite semanal, para conferir o teto de 44h
+- **Valores** — memória de cálculo verba por verba, com a fórmula ao lado de cada valor
+- **Alertas** — intervalo insuficiente, interjornada abaixo de 11h, mais de 2 horas extras
+  no dia, sétimo dia consecutivo, semana acima do limite
+- **Base legal** — o fundamento de cada regra aplicada, indicando quais opções estão ligadas
+
+### Entrada e saída de dados
+
+Salvamento automático no navegador, arquivo `.json` para guardar e reabrir o cartão,
+exportação em CSV (abre no Excel) e impressão em folha limpa, que também serve de PDF.
+
+---
+
+## A regra do cálculo
+
+O ponto sensível é a **hora noturna reduzida**. A hora do trabalho noturno urbano é computada
+como 52 minutos e 30 segundos (CLT, art. 73, §1º). Sete horas de relógio das 22h às 5h
+equivalem a **oito horas** de jornada — 8 × 52,5 = 420 minutos = 7 × 60.
+
+A apuração percorre a jornada **minuto a minuto, em ordem cronológica**. Cada minuto recebe
+um peso: 1 se for diurno, 60 ÷ 52,5 se for noturno com redução. Os minutos vão preenchendo o
+limite diário na ordem em que foram trabalhados; o que passa do limite é extraordinário, e
+cada parcela guarda a natureza — diurna ou noturna — do minuto que a gerou.
+
+É isso que resolve o caso do empregado urbano das **21h às 5h**:
+
+| | |
+|---|---|
+| 21h às 22h | 1 hora diurna |
+| 22h às 5h | 7 horas de relógio = 8 horas noturnas computadas |
+| **Total** | **9 horas** |
+| Limite diário | 8 horas → 1 hora extra |
+| Jornada normal | 1 hora diurna + 7 horas noturnas |
+| Hora extra | **1 hora extra noturna** |
+
+A hora extra só pode ser noturna: das 8 horas noturnas computadas, 7 foram absorvidas pela
+jornada normal. É o mesmo raciocínio que o programa aplica a qualquer combinação de horário,
+inclusive com dois turnos, virada de dia e feriado.
+
+O trabalhador rural não tem hora reduzida: a hora noturna é de 60 minutos, e o mesmo horário
+das 21h às 5h dá 8 horas, sem extra (Lei 5.889/73, art. 7º).
+
+---
+
+## Fundamentos aplicados
+
+| Tema | Fundamento |
+|---|---|
+| Jornada normal e hora extra | CLT, arts. 58 e 59; CF, art. 7º, XIII e XVI |
+| Tolerância de marcação | CLT, art. 58, §1º (Súmula 366 do TST cancelada em 30/06/2025) |
+| Intervalo intrajornada | CLT, art. 71 e §4º |
+| Intervalo interjornada | CLT, art. 66; Súmula 110 do TST |
+| Noturno urbano, adicional e hora reduzida | CLT, art. 73, caput e §§ 1º e 2º |
+| Noturno rural | Lei 5.889/73, art. 7º — lavoura 21h/5h, pecuária 20h/4h, adicional de 25% |
+| Redução ficta também nas extras | OJ 127 da SDI-1 do TST; IRR Tema 285 |
+| Prorrogação da jornada noturna | Súmulas 60, II e 376 do TST |
+| Adicional noturno na base da hora extra | IRR Tema 288 do TST |
+| Base de cálculo da hora extra | Súmula 264 do TST |
+| DSR sobre as variáveis | Lei 605/49; Súmula 172 do TST |
+| Divisores | 220 · 200 · 180 · 150 (IRR Tema 260 do TST para o divisor 200) |
+
+**Ponto em aberto:** o IRR **Tema 92** do TST — prorrogação da jornada noturna além das 5h —
+está afetado, sem tese firmada, com suspensão nacional de processos. A ferramenta segue as
+Súmulas 60, II e 376 e permite desligar a prorrogação. Norma coletiva pode dispor em sentido
+diverso (Tema 1046 do STF).
+
+---
+
+## Limites conhecidos
+
+- Não calcula banco de horas, compensação nem jornada 12×36 com regra própria — o limite
+  diário é declarado pelo usuário, dia a dia
+- Não calcula reflexos das horas extras em férias, 13º e aviso prévio
+- Não faz descontos de INSS e IRRF
+- Feriados estaduais e municipais são marcados manualmente
+- A base de cálculo é o salário informado; adicionais de natureza salarial (insalubridade,
+  periculosidade, gratificações) precisam ser somados a ele pelo usuário (Súmula 264 do TST)
+
+---
+
+## Estrutura
+
+```
+index.html                 interface
+assets/css/app.css         estilo, tema claro e escuro, folha de impressão
+assets/js/nucleo.js        motor de cálculo — não toca no DOM, testável isolado
+assets/js/app.js           leitura de campos, montagem da tabela, apresentação
+testes/nucleo.teste.js     72 verificações, sem dependência externa
+build.js                   empacota tudo em dist/cartao-de-ponto.html
+```
+
+A separação existe para que a regra jurídica possa ser testada sem navegador. Toda alteração
+no `nucleo.js` deve passar por `node testes/nucleo.teste.js` antes de virar distribuição.
+
+---
+
+Ferramenta de apuração. Os resultados dependem integralmente dos parâmetros informados e não
+substituem a análise da norma coletiva aplicável nem parecer jurídico.

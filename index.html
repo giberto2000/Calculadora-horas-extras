@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão de Ponto — Apuração de Jornada e Horas Extras</title>
+<meta name="description" content="Apuração de jornada, hora noturna reduzida e horas extras diurnas e noturnas, para trabalho urbano e rural.">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-interno">
+    <div class="topo-marca">
+      <span class="pilula">Apuração de jornada</span>
+      <h1>Cartão de Ponto — Jornada, Hora Noturna e Horas Extras</h1>
+      <p>Apura horas trabalhadas, diurnas e noturnas normais, extras totais, extras diurnas e
+         extras noturnas. Atende trabalho urbano e rural (lavoura e pecuária), com hora noturna
+         reduzida de 52 min 30 s quando cabível.</p>
+    </div>
+    <div class="topo-acoes nao-imprimir">
+      <button type="button" class="btn btn-topo" id="js-tema" aria-label="Alternar tema claro e escuro">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" id="js-tema-icone">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg><span id="js-tema-texto">Tema escuro</span>
+      </button>
+      <button type="button" class="btn btn-topo" id="js-imprimir">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>Imprimir / PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="envoltorio">
+
+  <!-- ============ PARÂMETROS ============ -->
+  <section class="cartao">
+    <div class="cartao-cabeca">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/>
+        <line x1="12" y1="13" x2="15" y2="13"/><rect x="2" y="2" width="6" height="8" rx="1"/>
+      </svg>
+      <h2>Parâmetros da jornada</h2>
+      <span class="apoio">Definem como cada marcação será apurada</span>
+    </div>
+
+    <div class="cartao-corpo">
+
+      <div class="grade grade-3">
+        <div class="campo">
+          <label for="js-empregador">Empregador</label>
+          <input type="text" id="js-empregador" placeholder="Razão social">
+        </div>
+        <div class="campo">
+          <label for="js-empregado">Empregado</label>
+          <input type="text" id="js-empregado" placeholder="Nome completo">
+        </div>
+        <div class="campo">
+          <label for="js-funcao">Função / setor</label>
+          <input type="text" id="js-funcao" placeholder="Cargo ou setor">
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--borda);margin:18px 0">
+
+      <div class="grade grade-3">
+        <div class="campo">
+          <label for="js-competencia">Mês e ano do controle</label>
+          <input type="month" id="js-competencia">
+          <span class="ajuda">Competência do cartão de ponto.</span>
+        </div>
+        <div class="campo">
+          <label for="js-regime-fechamento">Fechamento do cartão</label>
+          <select id="js-regime-fechamento">
+            <option value="mes">Do dia 01 ao último dia do mês</option>
+            <option value="dia">Fechar em outro dia do mês</option>
+          </select>
+          <span class="ajuda">O fechamento em outro dia inicia o período no dia seguinte ao
+            fechamento do mês anterior.</span>
+        </div>
+        <div class="campo">
+          <label for="js-dia-fechamento">Dia do fechamento</label>
+          <input type="number" id="js-dia-fechamento" min="1" max="31" step="1" value="20" disabled>
+          <span class="ajuda" id="js-periodo-texto">Período: —</span>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--borda);margin:18px 0">
+
+      <div class="grade grade-3">
+        <div class="campo">
+          <label for="js-tipo-trabalho">Tipo de trabalho</label>
+          <select id="js-tipo-trabalho">
+            <option value="urbano">Urbano — noturno das 22h às 5h</option>
+            <option value="lavoura">Rural, lavoura — noturno das 21h às 5h</option>
+            <option value="pecuaria">Rural, pecuária — noturno das 20h às 4h</option>
+            <option value="personalizado">Personalizado (norma coletiva)</option>
+          </select>
+          <span class="ajuda" id="js-fundamento-noturno">CLT, art. 73, caput e §§ 1º e 2º</span>
+        </div>
+        <div class="campo">
+          <label for="js-noturno-inicio">Início do horário noturno</label>
+          <input type="text" id="js-noturno-inicio" value="22:00" inputmode="numeric" maxlength="5">
+          <div class="msg-erro" id="js-erro-noturno-inicio"></div>
+        </div>
+        <div class="campo">
+          <label for="js-noturno-fim">Fim do horário noturno</label>
+          <input type="text" id="js-noturno-fim" value="05:00" inputmode="numeric" maxlength="5">
+          <div class="msg-erro" id="js-erro-noturno-fim"></div>
+        </div>
+      </div>
+
+      <div class="grade grade-3" style="margin-top:12px">
+        <div class="linha-opcao">
+          <input type="checkbox" id="js-hora-reduzida" checked>
+          <label for="js-hora-reduzida">Hora noturna reduzida (52 min 30 s)
+            <span class="ajuda">CLT, art. 73, §1º. Não se aplica ao rural (Lei 5.889/73) nem
+              quando a norma coletiva dispuser em contrário.</span></label>
+        </div>
+        <div class="linha-opcao">
+          <input type="checkbox" id="js-prorrogacao" checked>
+          <label for="js-prorrogacao">Prorrogação da jornada noturna
+            <span class="ajuda">Súmulas 60, II e 376 do TST. Tema 92 do TST está afetado, sem
+              tese firmada.</span></label>
+        </div>
+        <div class="linha-opcao">
+          <input type="checkbox" id="js-tolerancia" checked>
+          <label for="js-tolerancia">Tolerância de até 10 min por dia
+            <span class="ajuda">CLT, art. 58, §1º: até 5 min por marcação, no limite de 10 min
+              diários.</span></label>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--borda);margin:18px 0">
+
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <strong style="font-size:13px">Limite diário da jornada normal</strong>
+        <span class="nota-legal">Formato hh:mm. O que exceder o limite do dia é hora
+          extraordinária (CLT, arts. 58 e 59).</span>
+      </div>
+
+      <div class="grade grade-8">
+        <div class="campo"><label for="js-limite-domingo">Domingo</label>
+          <input type="text" id="js-limite-domingo" class="limite" value="00:00" inputmode="numeric" maxlength="5"></div>
+        <div class="campo"><label for="js-limite-segunda">Segunda</label>
+          <input type="text" id="js-limite-segunda" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
+        <div class="campo"><label for="js-limite-terca">Terça</label>
+          <input type="text" id="js-limite-terca" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
+        <div class="campo"><label for="js-limite-quarta">Quarta</label>
+          <input type="text" id="js-limite-quarta" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
+        <div class="campo"><label for="js-limite-quinta">Quinta</label>
+          <input type="text" id="js-limite-quinta" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
+        <div class="campo"><label for="js-limite-sexta">Sexta</label>
+          <input type="text" id="js-limite-sexta" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
+        <div class="campo"><label for="js-limite-sabado">Sábado</label>
+          <input type="text" id="js-limite-sabado" class="limite" value="04:00" inputmode="numeric" maxlength="5"></div>
+        <div class="campo"><label for="js-limite-feriado">Feriado</label>
+          <input type="text" id="js-limite-feriado" class="limite" value="00:00" inputmode="numeric" maxlength="5"></div>
+      </div>
+      <div class="msg-erro" id="js-erro-limites"></div>
+
+      <div class="grade grade-3" style="margin-top:14px">
+        <div class="campo">
+          <label for="js-limite-semanal">Limite semanal</label>
+          <input type="text" id="js-limite-semanal" value="44:00" inputmode="numeric" maxlength="6">
+          <span class="ajuda" id="js-soma-limites">Soma dos limites diários: 44:00</span>
+        </div>
+        <div class="linha-opcao" style="align-self:end">
+          <input type="checkbox" id="js-semanal-automatico" checked>
+          <label for="js-semanal-automatico">Acompanhar a soma dos limites diários
+            <span class="ajuda">Desmarque para fixar outro limite semanal (CF, art. 7º, XIII).</span></label>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--borda);margin:18px 0">
+
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <strong style="font-size:13px">Remuneração</strong>
+        <span class="nota-legal">Usada para converter as horas apuradas em valores.</span>
+      </div>
+
+      <div class="grade grade-4">
+        <div class="campo">
+          <label for="js-salario">Salário base do mês (R$)</label>
+          <input type="number" id="js-salario" min="0" step="0.01" value="0">
+        </div>
+        <div class="campo">
+          <label for="js-divisor">Divisor</label>
+          <select id="js-divisor">
+            <option value="220">220 — 44h semanais</option>
+            <option value="200">200 — 40h semanais</option>
+            <option value="180">180 — 36h semanais</option>
+            <option value="150">150 — 30h semanais</option>
+            <option value="0">Outro</option>
+          </select>
+        </div>
+        <div class="campo" id="js-campo-divisor-livre" style="display:none">
+          <label for="js-divisor-livre">Divisor informado</label>
+          <input type="number" id="js-divisor-livre" min="1" step="1" value="220">
+        </div>
+        <div class="campo">
+          <label for="js-adicional-extra">Adicional de hora extra (%)</label>
+          <input type="number" id="js-adicional-extra" min="0" step="1" value="50">
+          <span class="ajuda">Mínimo de 50% (CF, art. 7º, XVI).</span>
+        </div>
+        <div class="campo">
+          <label for="js-adicional-extra-especial">Adicional em domingo e feriado (%)</label>
+          <input type="number" id="js-adicional-extra-especial" min="0" step="1" value="100">
+        </div>
+        <div class="campo">
+          <label for="js-adicional-noturno">Adicional noturno (%)</label>
+          <input type="number" id="js-adicional-noturno" min="0" step="1" value="20">
+          <span class="ajuda">20% urbano · 25% rural.</span>
+        </div>
+      </div>
+
+      <div class="grade grade-3" style="margin-top:10px">
+        <div class="linha-opcao">
+          <input type="checkbox" id="js-dsr" checked>
+          <label for="js-dsr">Calcular o DSR sobre as variáveis
+            <span class="ajuda">Lei 605/49 e Súmula 172 do TST.</span></label>
+        </div>
+        <div class="linha-opcao">
+          <input type="checkbox" id="js-fgts">
+          <label for="js-fgts">Informar o FGTS de 8%
+            <span class="ajuda">Exibido em quadro apartado — não é pago ao empregado.</span></label>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CARTÃO DE PONTO ============ -->
+  <section class="cartao">
+    <div class="cartao-cabeca">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <h2>Cartão de ponto</h2>
+      <span class="apoio" id="js-competencia-texto">—</span>
+    </div>
+
+    <div class="cartao-corpo nao-imprimir" style="padding-bottom:0">
+      <div class="btn-linha" style="margin-bottom:14px">
+        <input type="text" id="js-modelo-e1" class="marcacao" placeholder="E1" style="width:70px" aria-label="Entrada 1 do modelo">
+        <input type="text" id="js-modelo-s1" class="marcacao" placeholder="S1" style="width:70px" aria-label="Saída 1 do modelo">
+        <input type="text" id="js-modelo-e2" class="marcacao" placeholder="E2" style="width:70px" aria-label="Entrada 2 do modelo">
+        <input type="text" id="js-modelo-s2" class="marcacao" placeholder="S2" style="width:70px" aria-label="Saída 2 do modelo">
+        <button type="button" class="btn" id="js-replicar">Aplicar aos dias úteis</button>
+        <button type="button" class="btn btn-neutro" id="js-limpar-marcacoes">Limpar marcações</button>
+        <button type="button" class="btn btn-neutro" id="js-exportar-csv">Exportar CSV</button>
+        <button type="button" class="btn btn-neutro" id="js-exportar-json">Salvar arquivo</button>
+        <button type="button" class="btn btn-neutro" id="js-importar">Abrir arquivo</button>
+        <input type="file" id="js-arquivo" accept="application/json,.json" style="display:none">
+      </div>
+      <div class="msg-erro" id="js-erro-arquivo"></div>
+    </div>
+
+    <div class="cartao-corpo" style="padding-top:10px">
+      <div class="rolagem">
+        <table class="ponto">
+          <thead>
+            <tr>
+              <th rowspan="2">Data</th>
+              <th rowspan="2">Dia</th>
+              <th rowspan="2" class="nao-imprimir">Fer.</th>
+              <th colspan="2" class="agrupador">1º turno</th>
+              <th colspan="2" class="agrupador">2º turno</th>
+              <th rowspan="2">Interv.</th>
+              <th rowspan="2">Horas<br>trabalhadas</th>
+              <th rowspan="2">Diurnas<br>normais</th>
+              <th rowspan="2">Noturnas<br>normais</th>
+              <th rowspan="2">Extras<br>totais</th>
+              <th rowspan="2">Extras<br>diurnas</th>
+              <th rowspan="2">Extras<br>noturnas</th>
+              <th rowspan="2">Observação</th>
+            </tr>
+            <tr>
+              <th class="agrupador">Entrada</th>
+              <th class="agrupador">Saída</th>
+              <th class="agrupador">Entrada</th>
+              <th class="agrupador">Saída</th>
+            </tr>
+          </thead>
+          <tbody id="js-corpo-ponto"></tbody>
+          <tfoot id="js-rodape-ponto"></tfoot>
+        </table>
+      </div>
+      <p class="nota-legal" style="margin:12px 0 0">
+        Horários no formato hh:mm. Saída menor que a entrada indica virada de dia — das 22h às 5h
+        é apurado como jornada única. Quem trabalha em turno único preenche apenas o 1º turno.
+        A coluna <strong>Horas trabalhadas</strong> já traz a hora noturna ficta quando ela incide.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ RESULTADO ============ -->
+  <section class="cartao">
+    <div class="cartao-cabeca">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="3" y1="21" x2="21" y2="21"/><rect x="6" y="12" width="3" height="9"/>
+        <rect x="11" y="8" width="3" height="13"/><rect x="16" y="5" width="3" height="16"/>
+      </svg>
+      <h2>Apuração do período</h2>
+      <span class="apoio" id="js-resumo-cabeca">—</span>
+    </div>
+
+    <div class="abas nao-imprimir" role="tablist">
+      <button type="button" class="aba ativa" data-painel="js-painel-resumo">Resumo</button>
+      <button type="button" class="aba" data-painel="js-painel-semanas">Semanas</button>
+      <button type="button" class="aba" data-painel="js-painel-valores">Valores</button>
+      <button type="button" class="aba" data-painel="js-painel-alertas">Alertas</button>
+      <button type="button" class="aba" data-painel="js-painel-base">Base legal</button>
+    </div>
+
+    <div class="painel-aba ativa" id="js-painel-resumo">
+      <div class="painel" id="js-indicadores"></div>
+      <div id="js-detalhe-resumo" style="margin-top:16px"></div>
+    </div>
+
+    <div class="painel-aba" id="js-painel-semanas">
+      <div id="js-tabela-semanas"></div>
+    </div>
+
+    <div class="painel-aba" id="js-painel-valores">
+      <div id="js-tabela-valores"></div>
+    </div>
+
+    <div class="painel-aba" id="js-painel-alertas">
+      <div id="js-lista-alertas"></div>
+    </div>
+
+    <div class="painel-aba" id="js-painel-base">
+      <div class="nota-legal" id="js-base-legal"></div>
+    </div>
+  </section>
+
+  <p class="rodape">
+    Ferramenta de apuração. Os resultados dependem integralmente dos parâmetros informados e não
+    substituem a análise de norma coletiva aplicável nem parecer jurídico.
+  </p>
+
+</div>
+
+<script src="assets/js/nucleo.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
