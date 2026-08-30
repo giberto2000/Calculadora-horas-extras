@@ -22,6 +22,17 @@
             quinta: '08:00', sexta: '08:00', sabado: '04:00', feriado: '00:00'
         },
         limiteSemanal: '44:00', semanalAutomatico: true,
+        modelo: {
+            domingo: [{ entrada: '', saida: '' }, { entrada: '', saida: '' }],
+            segunda: [{ entrada: '', saida: '' }, { entrada: '', saida: '' }],
+            terca: [{ entrada: '', saida: '' }, { entrada: '', saida: '' }],
+            quarta: [{ entrada: '', saida: '' }, { entrada: '', saida: '' }],
+            quinta: [{ entrada: '', saida: '' }, { entrada: '', saida: '' }],
+            sexta: [{ entrada: '', saida: '' }, { entrada: '', saida: '' }],
+            sabado: [{ entrada: '', saida: '' }, { entrada: '', saida: '' }],
+            feriado: [{ entrada: '', saida: '' }, { entrada: '', saida: '' }]
+        },
+        preservarPreenchidos: true,
         remuneracao: {
             salario: 0, divisor: 220, divisorLivre: 220,
             adicionalExtra: 50, adicionalExtraEspecial: 100, adicionalNoturno: 20,
@@ -67,6 +78,27 @@
         return String(valor === null || valor === undefined ? '' : valor)
             .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;');
+    }
+
+    /*
+     * Mascara aplicada a cada tecla: o usuario digita so numeros e os dois-pontos
+     * aparecem sozinhos. Com dois digitos o valor continua "22", sem os dois-pontos
+     * ao final — e isso que faz o backspace funcionar.
+     */
+    function mascararAoDigitar(campo) {
+        var digitos = String(campo.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+        campo.value = digitos.length > 2 ? digitos.slice(0, 2) + ':' + digitos.slice(2) : digitos;
+        return digitos.length;
+    }
+
+    /* Leva o cursor ao proximo campo de horario da mesma tabela. */
+    function irParaProximaMarcacao(campo) {
+        var tabela = campo.closest('table');
+        if (!tabela) { return; }
+        var campos = tabela.querySelectorAll('input.marcacao');
+        for (var i = 0; i < campos.length - 1; i++) {
+            if (campos[i] === campo) { campos[i + 1].focus(); campos[i + 1].select(); return; }
+        }
     }
 
     /* Formata "2200" ou "22" como "22:00"; devolve '' se nao houver digito. */
@@ -179,6 +211,8 @@
         el('js-adicional-noturno').value = r.adicionalNoturno;
         el('js-dsr').checked = r.calcularDsr;
         el('js-fgts').checked = r.calcularFgts;
+        el('js-preservar-preenchidos').checked = estado.preservarPreenchidos !== false;
+        montarModelo();
         atualizarFundamentoNoturno();
     }
 
@@ -238,6 +272,111 @@
             ? 'Limite diário inválido em: ' + limitesInvalidos.join(', ') + '. Use hh:mm.' : '');
         if (limitesInvalidos.length) { ok = false; }
         return ok;
+    }
+
+    /* ---------------------------------------------------------------- *
+     * Jornada padrao por dia da semana
+     * ---------------------------------------------------------------- */
+
+    var ROTULOS_MODELO = [
+        ['domingo', 'Domingo'], ['segunda', 'Segunda-feira'], ['terca', 'Terça-feira'],
+        ['quarta', 'Quarta-feira'], ['quinta', 'Quinta-feira'], ['sexta', 'Sexta-feira'],
+        ['sabado', 'Sábado'], ['feriado', 'Feriado']
+    ];
+
+    function garantirModelo(dia) {
+        if (!estado.modelo) { estado.modelo = {}; }
+        if (!estado.modelo[dia]) { estado.modelo[dia] = []; }
+        var turnos = estado.modelo[dia];
+        while (turnos.length < 2) { turnos.push({ entrada: '', saida: '' }); }
+        return turnos;
+    }
+
+    /* Duracao de relogio de uma jornada modelo, so para conferencia visual. */
+    function duracaoModelo(turnos) {
+        var montagem = N.montarIntervalos(turnos);
+        if (!montagem.intervalos.length) { return ''; }
+        var total = 0;
+        for (var i = 0; i < montagem.intervalos.length; i++) {
+            total += montagem.intervalos[i].fim - montagem.intervalos[i].inicio;
+        }
+        return N.paraHoraMinuto(total);
+    }
+
+    function montarModelo() {
+        var partes = [];
+        for (var i = 0; i < ROTULOS_MODELO.length; i++) {
+            var dia = ROTULOS_MODELO[i][0];
+            var turnos = garantirModelo(dia);
+            partes.push('<tr' + (dia === 'feriado' ? ' class="linha-feriado"' : '') + '>' +
+                '<td class="dia-nome">' + ROTULOS_MODELO[i][1] + '</td>' +
+                celulaModelo(dia, 0, 'entrada', turnos[0].entrada) +
+                celulaModelo(dia, 0, 'saida', turnos[0].saida) +
+                celulaModelo(dia, 1, 'entrada', turnos[1].entrada) +
+                celulaModelo(dia, 1, 'saida', turnos[1].saida) +
+                '<td class="total-modelo" data-total-modelo="' + dia + '">' +
+                    (duracaoModelo(turnos) || '—') + '</td></tr>');
+        }
+        el('js-corpo-modelo').innerHTML = partes.join('');
+    }
+
+    function atualizarTotalModelo(dia) {
+        var celula = el('js-corpo-modelo').querySelector('[data-total-modelo="' + dia + '"]');
+        if (celula) { celula.textContent = duracaoModelo(garantirModelo(dia)) || '—'; }
+    }
+
+    function celulaModelo(dia, turno, papel, valor) {
+        return '<td><input type="text" class="marcacao" inputmode="numeric" maxlength="5"' +
+            ' data-papel="modelo" data-dia="' + dia + '" data-turno="' + turno + '"' +
+            ' data-campo="' + papel + '" value="' + escapar(valor) + '"' +
+            ' aria-label="' + papel + ' do turno ' + (turno + 1) + ' de ' + dia + '"></td>';
+    }
+
+    function linhaTemMarcacao(registro) {
+        for (var i = 0; i < registro.turnos.length; i++) {
+            if (registro.turnos[i].entrada || registro.turnos[i].saida) { return true; }
+        }
+        return false;
+    }
+
+    /*
+     * Aplica a jornada padrao ao periodo. O feriado tem linha propria e nao recebe
+     * a jornada do dia da semana em que caiu.
+     */
+    function aplicarModelo() {
+        var preservar = el('js-preservar-preenchidos').checked;
+        var aplicados = 0;
+        for (var i = 0; i < chavesVisiveis.length; i++) {
+            var chave = chavesVisiveis[i];
+            var registro = garantirLinha(chave);
+            if (preservar && linhaTemMarcacao(registro)) { continue; }
+            var partes = chave.split('-');
+            var data = N.criarData(+partes[0], +partes[1], +partes[2]);
+            var dia = registro.feriado ? 'feriado' : N.DIAS_SEMANA[data.getDay()];
+            var modelo = garantirModelo(dia);
+            registro.turnos = [
+                { entrada: modelo[0].entrada, saida: modelo[0].saida },
+                { entrada: modelo[1].entrada, saida: modelo[1].saida }
+            ];
+            aplicados++;
+        }
+        montarTabela();
+        recalcular();
+        return aplicados;
+    }
+
+    /* Copia a jornada de um dia para o dia seguinte do periodo. */
+    function copiarParaDiaSeguinte(chave) {
+        var indice = chavesVisiveis.indexOf(chave);
+        if (indice < 0 || indice + 1 >= chavesVisiveis.length) { return; }
+        var origem = garantirLinha(chave);
+        var destino = garantirLinha(chavesVisiveis[indice + 1]);
+        destino.turnos = [
+            { entrada: origem.turnos[0].entrada, saida: origem.turnos[0].saida },
+            { entrada: origem.turnos[1].entrada, saida: origem.turnos[1].saida }
+        ];
+        montarTabela();
+        recalcular();
     }
 
     /* ---------------------------------------------------------------- *
@@ -314,6 +453,10 @@
                 '<td><input type="text" class="observacao" data-papel="observacao" value="' +
                     escapar(linha.observacao) + '" aria-label="Observação de ' + N.formatarData(data) + '">' +
                 '<span data-saida="aviso"></span></td>' +
+                '<td class="nao-imprimir"><button type="button" class="btn-copiar" data-papel="copiar"' +
+                    (i === periodo.dias.length - 1 ? ' disabled' : '') +
+                    ' title="Copiar esta jornada para o dia seguinte"' +
+                    ' aria-label="Copiar a jornada de ' + N.formatarData(data) + ' para o dia seguinte">⇩</button></td>' +
                 '</tr>');
         }
         corpo.innerHTML = partes.join('');
@@ -375,7 +518,7 @@
             tr.classList.toggle('com-extra', a.extrasTotais > 0);
 
             var vazio = !a.temMarcacao;
-            preencher(tr, 'intervalo', vazio || a.intervalo === 0 ? '—' : horas(a.intervalo));
+            preencher(tr, 'intervalo', vazio || a.quantidadeTurnos < 2 ? '—' : horas(a.intervalo));
             preencher(tr, 'trabalhadas', vazio ? '—' : horas(a.minutosComputados));
             preencher(tr, 'diurnas', vazio ? '—' : horas(a.normaisDiurnas));
             preencher(tr, 'noturnas', vazio ? '—' : horas(a.normaisNoturnas));
@@ -417,7 +560,7 @@
             '<td>' + horas(t.extrasTotais) + '</td>' +
             '<td>' + horas(t.extrasDiurnas) + '</td>' +
             '<td>' + horas(t.extrasNoturnas) + '</td>' +
-            '<td></td></tr>';
+            '<td></td><td class="nao-imprimir"></td></tr>';
     }
 
     function indicador(rotulo, valor, nota, modificador) {
@@ -847,13 +990,24 @@
             var registro = garantirLinha(tr.getAttribute('data-chave'));
             var papel = alvo.getAttribute('data-papel');
             if (papel === 'marcacao') {
+                var digitados = mascararAoDigitar(alvo);
                 registro.turnos[parseInt(alvo.getAttribute('data-turno'), 10)][alvo.getAttribute('data-campo')] = alvo.value;
-                recalcular();
+                /* Recalcula so com o horario inteiro ou com o campo vazio: recalcular a
+                   cada digito exibiria totais sem sentido no meio da digitacao. */
+                if (digitados === 0 || digitados === 4) { recalcular(); } else { salvar(); }
+                if (digitados === 4) { irParaProximaMarcacao(alvo); }
             } else if (papel === 'observacao') {
                 registro.observacao = alvo.value;
                 salvar();
             }
         });
+        corpo.addEventListener('click', function (evento) {
+            var alvo = evento.target;
+            if (alvo.getAttribute && alvo.getAttribute('data-papel') === 'copiar') {
+                copiarParaDiaSeguinte(alvo.closest('tr').getAttribute('data-chave'));
+            }
+        });
+
         corpo.addEventListener('change', function (evento) {
             var alvo = evento.target;
             if (alvo.getAttribute('data-papel') !== 'feriado') { return; }
@@ -877,22 +1031,48 @@
             }
         }, true);
 
-        el('js-replicar').addEventListener('click', function () {
-            var modelo = [
-                { entrada: formatarMarcacao(el('js-modelo-e1').value), saida: formatarMarcacao(el('js-modelo-s1').value) },
-                { entrada: formatarMarcacao(el('js-modelo-e2').value), saida: formatarMarcacao(el('js-modelo-s2').value) }
-            ];
+        var corpoModelo = el('js-corpo-modelo');
+        corpoModelo.addEventListener('input', function (evento) {
+            var alvo = evento.target;
+            if (alvo.getAttribute('data-papel') !== 'modelo') { return; }
+            var digitados = mascararAoDigitar(alvo);
+            var dia = alvo.getAttribute('data-dia');
+            garantirModelo(dia)[parseInt(alvo.getAttribute('data-turno'), 10)][alvo.getAttribute('data-campo')] = alvo.value;
+            atualizarTotalModelo(dia);
+            salvar();
+            if (digitados === 4) { irParaProximaMarcacao(alvo); }
+        });
+        corpoModelo.addEventListener('blur', function (evento) {
+            var alvo = evento.target;
+            if (alvo.getAttribute('data-papel') !== 'modelo') { return; }
+            var formatado = formatarMarcacao(alvo.value);
+            if (formatado !== alvo.value) { alvo.value = formatado; }
+            var dia = alvo.getAttribute('data-dia');
+            garantirModelo(dia)[parseInt(alvo.getAttribute('data-turno'), 10)][alvo.getAttribute('data-campo')] = formatado;
+            atualizarTotalModelo(dia);
+            salvar();
+        }, true);
+
+        el('js-aplicar-modelo').addEventListener('click', aplicarModelo);
+        el('js-preservar-preenchidos').addEventListener('change', function () {
+            estado.preservarPreenchidos = this.checked;
+            salvar();
+        });
+
+        el('js-marcar-feriados').addEventListener('click', function () {
             for (var i = 0; i < chavesVisiveis.length; i++) {
-                var chave = chavesVisiveis[i];
-                var registro = garantirLinha(chave);
-                var partes = chave.split('-');
-                var data = N.criarData(+partes[0], +partes[1], +partes[2]);
-                var limite = registro.feriado ? estado.limites.feriado : estado.limites[N.DIAS_SEMANA[data.getDay()]];
-                if ((N.paraMinutos(limite) || 0) === 0) { continue; }   /* nao replica em folga */
-                registro.turnos = [
-                    { entrada: modelo[0].entrada, saida: modelo[0].saida },
-                    { entrada: modelo[1].entrada, saida: modelo[1].saida }
-                ];
+                garantirLinha(chavesVisiveis[i]).marcadoManualmente = false;
+            }
+            montarTabela();
+            recalcular();
+        });
+
+        el('js-desmarcar-feriados').addEventListener('click', function () {
+            for (var j = 0; j < chavesVisiveis.length; j++) {
+                var registro = garantirLinha(chavesVisiveis[j]);
+                registro.feriado = false;
+                registro.nomeFeriado = '';
+                registro.marcadoManualmente = true;
             }
             montarTabela();
             recalcular();

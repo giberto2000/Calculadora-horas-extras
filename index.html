@@ -246,12 +246,42 @@
     </div>
 
     <div class="cartao-corpo nao-imprimir" style="padding-bottom:0">
-      <div class="btn-linha" style="margin-bottom:14px">
-        <input type="text" id="js-modelo-e1" class="marcacao" placeholder="E1" style="width:70px" aria-label="Entrada 1 do modelo">
-        <input type="text" id="js-modelo-s1" class="marcacao" placeholder="S1" style="width:70px" aria-label="Saída 1 do modelo">
-        <input type="text" id="js-modelo-e2" class="marcacao" placeholder="E2" style="width:70px" aria-label="Entrada 2 do modelo">
-        <input type="text" id="js-modelo-s2" class="marcacao" placeholder="S2" style="width:70px" aria-label="Saída 2 do modelo">
-        <button type="button" class="btn" id="js-replicar">Aplicar aos dias úteis</button>
+      <details class="bloco-modelo" id="js-bloco-modelo" open>
+        <summary>Jornada padrão por dia da semana</summary>
+        <p class="nota-legal" style="margin:4px 0 12px">
+          Digite uma vez o horário de cada dia da semana e aplique ao período inteiro. Os dias
+          marcados como feriado recebem a linha <strong>Feriado</strong>, e não a do dia da semana
+          em que caem. Dia deixado em branco aqui é tratado como folga e não recebe marcação.
+        </p>
+        <div class="rolagem">
+          <table class="ponto modelo" style="min-width:560px">
+            <thead>
+              <tr>
+                <th rowspan="2">Dia</th>
+                <th colspan="2" class="agrupador">1º turno</th>
+                <th colspan="2" class="agrupador">2º turno</th>
+                <th rowspan="2">Total</th>
+              </tr>
+              <tr>
+                <th class="agrupador">Entrada</th><th class="agrupador">Saída</th>
+                <th class="agrupador">Entrada</th><th class="agrupador">Saída</th>
+              </tr>
+            </thead>
+            <tbody id="js-corpo-modelo"></tbody>
+          </table>
+        </div>
+        <div class="btn-linha" style="margin-top:12px">
+          <button type="button" class="btn btn-principal" id="js-aplicar-modelo">Aplicar ao período</button>
+          <div class="linha-opcao" style="padding:0">
+            <input type="checkbox" id="js-preservar-preenchidos" checked>
+            <label for="js-preservar-preenchidos">Preservar dias já preenchidos</label>
+          </div>
+        </div>
+      </details>
+
+      <div class="btn-linha" style="margin:14px 0 0">
+        <button type="button" class="btn btn-neutro" id="js-marcar-feriados">Marcar feriados nacionais</button>
+        <button type="button" class="btn btn-neutro" id="js-desmarcar-feriados">Desmarcar feriados</button>
         <button type="button" class="btn btn-neutro" id="js-limpar-marcacoes">Limpar marcações</button>
         <button type="button" class="btn btn-neutro" id="js-exportar-csv">Exportar CSV</button>
         <button type="button" class="btn btn-neutro" id="js-exportar-json">Salvar arquivo</button>
@@ -271,7 +301,7 @@
               <th rowspan="2" class="nao-imprimir">Fer.</th>
               <th colspan="2" class="agrupador">1º turno</th>
               <th colspan="2" class="agrupador">2º turno</th>
-              <th rowspan="2">Interv.</th>
+              <th rowspan="2" title="Tempo entre a saída do 1º turno e a entrada do 2º — o intervalo intrajornada do art. 71 da CLT">Interv.</th>
               <th rowspan="2">Horas<br>trabalhadas</th>
               <th rowspan="2">Diurnas<br>normais</th>
               <th rowspan="2">Noturnas<br>normais</th>
@@ -279,6 +309,7 @@
               <th rowspan="2">Extras<br>diurnas</th>
               <th rowspan="2">Extras<br>noturnas</th>
               <th rowspan="2">Observação</th>
+              <th rowspan="2" class="nao-imprimir" title="Copiar a jornada do dia para o dia seguinte">Copiar</th>
             </tr>
             <tr>
               <th class="agrupador">Entrada</th>
@@ -292,9 +323,13 @@
         </table>
       </div>
       <p class="nota-legal" style="margin:12px 0 0">
-        Horários no formato hh:mm. Saída menor que a entrada indica virada de dia — das 22h às 5h
-        é apurado como jornada única. Quem trabalha em turno único preenche apenas o 1º turno.
-        A coluna <strong>Horas trabalhadas</strong> já traz a hora noturna ficta quando ela incide.
+        Digite só os números: <strong>2200</strong> vira 22:00 sozinho, e o cursor pula para o campo
+        seguinte. Saída menor que a entrada indica virada de dia — das 22h às 5h é apurado como
+        jornada única. Quem trabalha em turno único preenche apenas o 1º turno.<br>
+        A coluna <strong>Interv.</strong> é o tempo entre a saída do 1º turno e a entrada do 2º:
+        serve para conferir o intervalo intrajornada do art. 71 da CLT e não é contado como tempo
+        trabalhado. A coluna <strong>Horas trabalhadas</strong> já traz a hora noturna ficta quando
+        ela incide. A seta <strong>⇩</strong> copia a jornada da linha para o dia seguinte.
       </p>
     </div>
   </section>

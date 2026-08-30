@@ -246,3 +246,35 @@ table.memoria tr.total td { font-weight: 700; border-top: 2px solid var(--azul);
     .abas { padding: 0 12px; }
     .painel-aba { padding: 14px 12px; }
 }
+
+/* ---------- Jornada padrão por dia da semana ---------- */
+
+.bloco-modelo {
+    border: 1px solid var(--borda); border-radius: 9px; padding: 12px 14px;
+    background: var(--fundo);
+}
+.bloco-modelo > summary {
+    cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--navy);
+    list-style: none; display: flex; align-items: center; gap: 7px;
+}
+html[data-tema="escuro"] .bloco-modelo > summary { color: #cfe0f5; }
+.bloco-modelo > summary::-webkit-details-marker { display: none; }
+.bloco-modelo > summary::before {
+    content: "▸"; font-size: 12px; transition: transform .15s; display: inline-block;
+}
+.bloco-modelo[open] > summary::before { transform: rotate(90deg); }
+table.ponto.modelo tbody td { padding: 3px 6px; }
+table.ponto.modelo tbody tr.linha-feriado { background: rgba(240, 192, 64, .16); }
+table.ponto.modelo tbody td.dia-nome { text-align: left; font-weight: 600; white-space: nowrap; }
+table.ponto.modelo tbody td.total-modelo { font-variant-numeric: tabular-nums; color: var(--texto-suave); }
+
+.btn-copiar {
+    width: 26px; height: 26px; padding: 0; border-radius: 6px; font-size: 14px; line-height: 1;
+    border: 1px solid var(--borda-forte); background: transparent; color: var(--texto-suave);
+    cursor: pointer;
+}
+.btn-copiar:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
+.btn-copiar:disabled { opacity: .3; cursor: default; }
+.btn-copiar:disabled:hover { background: transparent; border-color: var(--borda-forte); color: var(--texto-suave); }
+
+table.ponto td.nome-feriado { font-size: 11px; color: var(--texto-suave); }

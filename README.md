@@ -46,13 +46,46 @@ node build.js                 # gera dist/cartao-de-ponto.html
 
 Uma linha por dia do período, com data, dia da semana, marcador de feriado, **quatro colunas
 de horário** (entrada e saída do 1º turno, entrada e saída do 2º) e as colunas apuradas.
-Quem trabalha em turno único preenche apenas o 1º turno; o intervalo é o vão entre a saída
-do primeiro turno e a entrada do segundo.
+Quem trabalha em turno único preenche apenas o 1º turno.
 
 Saída menor que a entrada significa virada de dia: das 22h às 5h é lido como jornada única.
 
-Os feriados nacionais são marcados automaticamente, inclusive os móveis (Sexta-feira Santa
-é calculada pela Páscoa). A marcação manual do usuário prevalece sobre a automática.
+**Digitação.** Só números: `2200` vira `22:00` sozinho e o cursor pula para o campo seguinte,
+de modo que uma jornada inteira sai em dezesseis toques, sem tocar na tecla de dois-pontos.
+O apagar funciona: com dois dígitos o campo guarda `22`, nunca `22:`.
+
+**Coluna Intervalo.** É o tempo entre a saída do 1º turno e a entrada do 2º. Não entra na
+conta das horas trabalhadas — serve para conferir o intervalo intrajornada do art. 71 da CLT,
+e é dela que sai o alerta quando a pausa fica abaixo de 1 hora em jornada acima de 6 horas.
+Em turno único a coluna mostra um traço, porque não há intervalo a apurar.
+
+### Preenchimento em lote
+
+**Jornada padrão por dia da semana.** Um quadro com oito linhas — domingo a sábado, mais uma
+para feriados. Digita-se uma vez o horário de cada dia e o botão **Aplicar ao período** o
+espalha pelo mês inteiro. Atende a jornada britânica e as que dela se aproximam, em que o
+horário muda de um dia da semana para o outro mas se repete todo mês.
+
+Os dias marcados como feriado recebem a linha **Feriado**, não a do dia da semana em que
+caíram: a sexta-feira santa não pega o horário das sextas. Dia deixado em branco no quadro é
+tratado como folga e fica sem marcação. A opção **Preservar dias já preenchidos** evita que a
+aplicação apague ajustes manuais já feitos no cartão.
+
+**Copiar para o dia seguinte.** A seta ⇩ ao final de cada linha repete a jornada daquele dia
+no dia seguinte. Para uma jornada que se repete por cinco dias, são cinco cliques descendo a
+coluna — sem redigitar nada.
+
+### Feriados
+
+Os feriados nacionais vêm marcados de saída, inclusive os móveis (a Sexta-feira Santa é
+calculada pela Páscoa). A marcação continua sendo **por linha, editável**, e é de propósito:
+feriado compensado com folga em outro dia deve ser desmarcado, para que o trabalho naquele dia
+seja apurado como dia útil, com o limite diário e o adicional de dia comum. Automatizar sem
+deixar desmarcar quebraria justamente esse caso.
+
+Dois botões acompanham: **Marcar feriados nacionais**, que restaura a marcação automática do
+período, e **Desmarcar feriados**, que limpa todas. Feriado estadual ou municipal se marca na
+própria linha.
 
 ### Resultado
 
@@ -66,8 +99,9 @@ Os feriados nacionais são marcados automaticamente, inclusive os móveis (Sexta
 
 ### Entrada e saída de dados
 
-Salvamento automático no navegador, arquivo `.json` para guardar e reabrir o cartão,
-exportação em CSV (abre no Excel) e impressão em folha limpa, que também serve de PDF.
+Salvamento automático no navegador, arquivo `.json` para guardar e reabrir o cartão — a
+jornada padrão vai junto —, exportação em CSV (abre no Excel) e impressão em folha limpa,
+que também serve de PDF.
 
 ---
 

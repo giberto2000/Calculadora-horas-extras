@@ -283,6 +283,7 @@
             erros: montagem.erros,
             avisos: [],
             temMarcacao: intervalos.length > 0,
+            quantidadeTurnos: intervalos.length,
             minutosRelogio: 0,
             minutosRelogioNoturnos: 0,
             minutosRelogioDiurnos: 0,
