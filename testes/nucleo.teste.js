@@ -86,7 +86,9 @@ verificar('caso 4b — noturnas computadas (22h-4h)', caso4b.noturnasComputadas,
 /* ---- Caso 5: dois turnos com intervalo ----------------------------- */
 var caso5 = dia([{ entrada: '08:00', saida: '12:00' }, { entrada: '13:00', saida: '18:00' }]);
 verificar('caso 5 — horas de relogio', caso5.minutosRelogio, 540);
-verificar('caso 5 — intervalo', caso5.intervalo, 60);
+verificar('caso 5 — intervalo concedido', caso5.intervalo, 60);
+verificar('caso 5 — intervalo devido', caso5.intervaloDevido, 60);
+verificar('caso 5 — nada suprimido', caso5.intervaloSuprimido, 0);
 verificar('caso 5 — extras diurnas', caso5.extrasDiurnas, 60);
 verificar('caso 5 — noturnas', caso5.noturnasComputadas, 0);
 
@@ -183,6 +185,11 @@ verificar('caso 12 — extras diurnas em reais', valores.valorExtrasDiurnas, 80)
 /* 21h noturnas dentro da jornada normal: 21 x 10 x 0,20 = 42,00 */
 verificar('caso 12 — adicional noturno em reais', valores.valorAdicionalNoturno, 42);
 verificar('caso 12 — variaveis', valores.variaveis, 176);
+/* Os tres dias de 21h as 5h sao 8h de relogio sem intervalo: 60 min suprimidos
+   por dia. 3h x R$ 10,00 x 1,50 = R$ 45,00, de natureza indenizatoria. */
+verificar('caso 12 — intervalo suprimido no periodo', resultado.totais.intervaloSuprimido, 180);
+verificar('caso 12 — indenizacao do intervalo', valores.valorIntervalo, 45);
+verificar('caso 12 — total pago', valores.totalDireto, 176 + 45);
 
 /* ---- Caso 13: DSR sobre as variaveis ------------------------------- */
 var comDsr = N.apurarValores(resultado, {
@@ -196,10 +203,94 @@ verificar('caso 13 — dias de descanso', comDsr.diasDescanso, 5);
 verificar('caso 13 — dias uteis', comDsr.diasUteis, 25);
 verificar('caso 13 — DSR', comDsr.dsr, (176 / 25) * 5);
 verificar('caso 13 — FGTS de 8%', comDsr.fgts, (176 + (176 / 25) * 5) * 0.08);
+/* A indenizacao do intervalo fica fora da base do DSR e do FGTS (art. 71, §4º). */
+verificar('caso 13 — subtotal salarial', comDsr.subtotalSalarial, 176 + (176 / 25) * 5);
+verificar('caso 13 — total com a indenizacao', comDsr.totalDireto, 176 + (176 / 25) * 5 + 45);
+var semIntervalo = N.apurarValores(resultado, {
+    salario: 2200, divisor: 220, adicionalExtra: 50, adicionalExtraDsr: 100,
+    adicionalNoturno: 20, calcularDsr: true, calcularFgts: true, calcularIntervalo: false
+});
+verificar('caso 13 — indenizacao desligada', semIntervalo.valorIntervalo, 0);
 
 /* ---- Caso 14: avisos de conformidade ------------------------------- */
 var caso14 = dia([{ entrada: '08:00', saida: '13:00' }, { entrada: '13:30', saida: '18:00' }]);
 verificar('caso 14 — aviso de intervalo insuficiente', caso14.avisos.length >= 1 ? 1 : 0, 1);
+
+/* ---- Caso 15: supressao do intervalo intrajornada (CLT art. 71) ---- */
+/* O exemplo do enunciado: 08h-12h e 12h20-17h. Devido 60, concedido 20,
+   suprimido 40 minutos. */
+var caso15 = dia([{ entrada: '08:00', saida: '12:00' }, { entrada: '12:20', saida: '17:00' }]);
+verificar('caso 15 — jornada de relogio', caso15.minutosRelogio, 520);
+verificar('caso 15 — intervalo concedido', caso15.intervalo, 20);
+verificar('caso 15 — intervalo devido', caso15.intervaloDevido, 60);
+verificar('caso 15 — intervalo suprimido', caso15.intervaloSuprimido, 40);
+
+/* Faixas do art. 71 pelo tempo efetivamente trabalhado. */
+verificar('caso 15a — ate 4h nao exige intervalo', N.intervaloDevido(240), 0);
+verificar('caso 15b — 4h01 exige 15 min', N.intervaloDevido(241), 15);
+verificar('caso 15c — 6h exige 15 min', N.intervaloDevido(360), 15);
+verificar('caso 15d — 6h01 exige 1h', N.intervaloDevido(361), 60);
+
+/* Jornada de 4 horas: nada devido, nada suprimido. */
+var caso15e = dia([{ entrada: '08:00', saida: '12:00' }]);
+verificar('caso 15e — 4h sem intervalo nao gera supressao', caso15e.intervaloSuprimido, 0);
+
+/* Jornada de 5 horas sem intervalo: 15 minutos suprimidos. */
+var caso15f = dia([{ entrada: '08:00', saida: '13:00' }]);
+verificar('caso 15f — 5h sem intervalo suprime 15 min', caso15f.intervaloSuprimido, 15);
+var caso15g = dia([{ entrada: '08:00', saida: '11:00' }, { entrada: '11:05', saida: '13:00' }]);
+verificar('caso 15g — 5h com 5 min concedidos suprime 10 min', caso15g.intervaloSuprimido, 10);
+
+/* Intervalo acima de 2 horas gera aviso proprio. */
+var caso15h = dia([{ entrada: '08:00', saida: '12:00' }, { entrada: '14:30', saida: '18:00' }]);
+verificar('caso 15h — nada suprimido', caso15h.intervaloSuprimido, 0);
+verificar('caso 15h — aviso do limite de 2h', caso15h.avisos.length >= 1 ? 1 : 0, 1);
+
+/* ---- Caso 16: as tres formas de lancar o trabalho direto ----------- */
+/* Turno unico no primeiro par, turno unico no segundo par e dois turnos com
+   horarios identicos na saida e no retorno devem dar o mesmo resultado. */
+var direto1 = dia([{ entrada: '22:00', saida: '05:00' }]);
+var direto2 = dia([{}, { entrada: '22:00', saida: '05:00' }]);
+var direto3 = dia([{ entrada: '22:00', saida: '01:00' }, { entrada: '01:00', saida: '05:00' }]);
+verificar('caso 16 — turno unico no 2º par: horas iguais', direto2.minutosComputados, direto1.minutosComputados);
+verificar('caso 16 — turno unico no 2º par: supressao igual', direto2.intervaloSuprimido, direto1.intervaloSuprimido);
+verificar('caso 16 — horarios identicos: horas iguais', direto3.minutosComputados, direto1.minutosComputados);
+verificar('caso 16 — horarios identicos: intervalo concedido zero', direto3.intervalo, 0);
+verificar('caso 16 — horarios identicos: supressao integral', direto3.intervaloSuprimido, 60);
+verificar('caso 16 — noturnas iguais', direto3.noturnasComputadas, direto1.noturnasComputadas);
+
+/* ---- Caso 17: a conta em dinheiro nao arredonda a hora ------------- */
+/* 35 minutos extras valem 35/60 x valor-hora x 1,5. Arredondar para 0,58h
+   antes de multiplicar produziria R$ 8,70 em vez de R$ 8,75. */
+var cfg17 = {
+    ano: 2026, mes: 9, diaFechamento: 0,
+    inicioNoturno: '22:00', fimNoturno: '05:00',
+    horaReduzida: true, prorrogacao: false, tolerancia: false,
+    limites: { domingo: '00:00', segunda: '08:00', terca: '08:00', quarta: '08:00',
+        quinta: '08:00', sexta: '08:00', sabado: '08:00', feriado: '00:00' },
+    limiteSemanal: '44:00'
+};
+var linhas17 = {};
+linhas17['2026-09-01'] = { turnos: [{ entrada: '08:00', saida: '12:00' }, { entrada: '13:00', saida: '17:35' }] };
+var res17 = N.apurarPeriodo(cfg17, linhas17);
+verificar('caso 17 — 35 minutos extras', res17.totais.extrasTotais, 35);
+var val17 = N.apurarValores(res17, {
+    salario: 2200, divisor: 220, adicionalExtra: 50, adicionalExtraDsr: 100,
+    adicionalNoturno: 20, calcularDsr: false, calcularFgts: false, calcularIntervalo: false
+});
+verificar('caso 17 — valor sem arredondar a hora', val17.valorExtrasDiurnas, (35 / 60) * 10 * 1.5);
+verificar('caso 17 — confere em reais', Math.round(val17.valorExtrasDiurnas * 100) / 100, 8.75);
+
+/* Indenizacao do intervalo com fracao de minuto: 3h55 = 3,9166...h */
+var linhas17b = {};
+linhas17b['2026-09-01'] = { turnos: [{ entrada: '08:00', saida: '12:00' }, { entrada: '12:05', saida: '17:00' }] };
+var res17b = N.apurarPeriodo(cfg17, linhas17b);
+verificar('caso 17b — 55 minutos suprimidos', res17b.totais.intervaloSuprimido, 55);
+var val17b = N.apurarValores(res17b, {
+    salario: 2200, divisor: 220, adicionalExtra: 50, adicionalExtraDsr: 100,
+    adicionalNoturno: 20, calcularDsr: false, calcularFgts: false, calcularIntervalo: true
+});
+verificar('caso 17b — indenizacao exata', val17b.valorIntervalo, (55 / 60) * 10 * 1.5);
 
 /* ---- Relatorio ------------------------------------------------------ */
 if (falhas.length === 0) {

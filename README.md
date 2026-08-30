@@ -54,10 +54,26 @@ Saída menor que a entrada significa virada de dia: das 22h às 5h é lido como 
 de modo que uma jornada inteira sai em dezesseis toques, sem tocar na tecla de dois-pontos.
 O apagar funciona: com dois dígitos o campo guarda `22`, nunca `22:`.
 
-**Coluna Intervalo.** É o tempo entre a saída do 1º turno e a entrada do 2º. Não entra na
-conta das horas trabalhadas — serve para conferir o intervalo intrajornada do art. 71 da CLT,
-e é dela que sai o alerta quando a pausa fica abaixo de 1 hora em jornada acima de 6 horas.
-Em turno único a coluna mostra um traço, porque não há intervalo a apurar.
+**Colunas de intervalo.** São duas. *Concedido* é o tempo entre a saída do 1º turno e a
+entrada do 2º, que não conta como tempo trabalhado. *Suprimido* é a diferença para o intervalo
+devido, e é essa que interessa à folha: é o período que se indeniza com acréscimo de 50%.
+
+O intervalo devido sai do tempo efetivamente trabalhado no dia (CLT, art. 71):
+
+| Jornada | Intervalo devido |
+|---|---|
+| até 4 horas | nenhum |
+| acima de 4 até 6 horas | 15 minutos |
+| acima de 6 horas | 1 hora (máximo de 2) |
+
+Trabalhando das 8h às 12h e das 12h20 às 17h, o devido é 1 hora, o concedido é 20 minutos e a
+coluna apura **40 minutos suprimidos**. Intervalo acima de 2 horas gera aviso próprio, porque
+só vale por acordo escrito ou norma coletiva.
+
+**Trabalho direto, sem intervalo.** Duas formas, e as duas chegam ao mesmo resultado: lançar a
+jornada inteira em um único turno — tanto faz o 1º ou o 2º — ou repetir o horário na saída e no
+retorno, 22:00 às 01:00 e 01:00 às 05:00. Nos dois casos o concedido é zero e a supressão é
+integral.
 
 ### Preenchimento em lote
 
@@ -92,7 +108,9 @@ própria linha.
 - **Resumo** — indicadores e a composição completa das horas, separando o tempo de relógio
   do tempo computado com a hora ficta
 - **Semanas** — horas por semana civil contra o limite semanal, para conferir o teto de 44h
-- **Valores** — memória de cálculo verba por verba, com a fórmula ao lado de cada valor
+- **Valores** — memória de cálculo verba por verba, com a fórmula ao lado de cada valor. As
+  horas entram na conta sem arredondamento: 3h55 valem 3,9167h, não 3,92h — arredondar antes
+  de multiplicar acumula centavos ao longo do mês
 - **Alertas** — intervalo insuficiente, interjornada abaixo de 11h, mais de 2 horas extras
   no dia, sétimo dia consecutivo, semana acima do limite
 - **Base legal** — o fundamento de cada regra aplicada, indicando quais opções estão ligadas
@@ -142,7 +160,7 @@ das 21h às 5h dá 8 horas, sem extra (Lei 5.889/73, art. 7º).
 |---|---|
 | Jornada normal e hora extra | CLT, arts. 58 e 59; CF, art. 7º, XIII e XVI |
 | Tolerância de marcação | CLT, art. 58, §1º (Súmula 366 do TST cancelada em 30/06/2025) |
-| Intervalo intrajornada | CLT, art. 71 e §4º |
+| Intervalo intrajornada e indenização da supressão | CLT, art. 71 e §4º |
 | Intervalo interjornada | CLT, art. 66; Súmula 110 do TST |
 | Noturno urbano, adicional e hora reduzida | CLT, art. 73, caput e §§ 1º e 2º |
 | Noturno rural | Lei 5.889/73, art. 7º — lavoura 21h/5h, pecuária 20h/4h, adicional de 25% |
@@ -166,6 +184,10 @@ diverso (Tema 1046 do STF).
   diário é declarado pelo usuário, dia a dia
 - Não calcula reflexos das horas extras em férias, 13º e aviso prévio
 - Não faz descontos de INSS e IRRF
+- A indenização do intervalo segue o regime posterior à Lei 13.467/2017 — período suprimido,
+  natureza indenizatória. Para fatos anteriores a 11/11/2017 valia o regime antigo: intervalo
+  integral e natureza salarial, com reflexos
+- A supressão de até 5 minutos (IRR Tema 14 do TST) não é descontada automaticamente
 - Feriados estaduais e municipais são marcados manualmente
 - A base de cálculo é o salário informado; adicionais de natureza salarial (insalubridade,
   periculosidade, gratificações) precisam ser somados a ele pelo usuário (Súmula 264 do TST)

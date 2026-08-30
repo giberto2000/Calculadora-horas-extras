@@ -29,6 +29,20 @@
     var MINUTOS_HORA_NOTURNA_URBANA = 52.5;   // CLT art. 73 §1º
     var TOLERANCIA_DIARIA = 10;               // CLT art. 58 §1º
     var TOLERANCIA_POR_MARCACAO = 5;          // CLT art. 58 §1º
+    var INTERVALO_MAXIMO = 120;               // CLT art. 71, caput
+
+    /*
+     * Intervalo intrajornada devido, em minutos, conforme o tempo efetivamente
+     * trabalhado no dia (CLT, art. 71):
+     *   ate 4 horas ............... nenhum
+     *   acima de 4 ate 6 horas .... 15 minutos
+     *   acima de 6 horas .......... 60 minutos (maximo de 2 horas)
+     */
+    function intervaloDevido(minutosTrabalhados) {
+        if (minutosTrabalhados > 360) { return 60; }
+        if (minutosTrabalhados > 240) { return 15; }
+        return 0;
+    }
 
     /* Perfis de trabalho. O usuario pode sobrescrever qualquer campo. */
     var PERFIS = {
@@ -92,9 +106,18 @@
         return (negativo ? '-' : '') + pad(horas) + ':' + pad(resto);
     }
 
-    /* 1350 -> 22.5 (horas decimais, duas casas) */
+    /* 1350 -> 22.5 (horas decimais arredondadas, para exibicao) */
     function paraDecimal(minutos) {
         return Math.round(((Number(minutos) || 0) / 60) * 100) / 100;
+    }
+
+    /*
+     * Horas decimais SEM arredondamento — e esta que entra na conta em dinheiro.
+     * Arredondar a hora antes de multiplicar pelo valor-hora introduz diferenca de
+     * centavos em cada verba, que se acumula ao longo do mes.
+     */
+    function emHoras(minutos) {
+        return (Number(minutos) || 0) / 60;
     }
 
     function pad(numero) {
@@ -297,6 +320,8 @@
             noturnasComputadas: 0,
             horaFicta: 0,
             intervalo: 0,
+            intervaloDevido: 0,
+            intervaloSuprimido: 0,
             entradaAbsoluta: null,
             saidaAbsoluta: null,
             prorrogacaoAplicada: false,
@@ -387,17 +412,31 @@
             resultado.extrasTotais = 0;
         }
 
+        /*
+         * Intervalo intrajornada. O que importa a folha e ao calculo trabalhista e o
+         * tempo SUPRIMIDO — a diferenca entre o intervalo devido e o efetivamente
+         * concedido —, porque e ele que se indeniza com o acrescimo de 50%
+         * (CLT, art. 71, §4º, na redacao da Lei 13.467/2017).
+         *
+         * Trabalho direto, sem intervalo, pode ser lancado de duas formas, e as duas
+         * chegam ao mesmo resultado: um unico turno com a jornada inteira, ou dois
+         * turnos com horarios identicos na saida e no retorno (22:00-01:00 e 01:00-05:00).
+         * Nos dois casos o intervalo concedido e zero e a supressao e integral.
+         */
+        resultado.intervaloDevido = intervaloDevido(resultado.minutosRelogio);
+        resultado.intervaloSuprimido = Math.max(0, resultado.intervaloDevido - resultado.intervalo);
+
         /* Avisos de conformidade do dia. */
-        if (resultado.minutosRelogio > 360 && intervalos.length > 1 && resultado.intervalo < 60) {
+        if (resultado.intervaloSuprimido > 0) {
+            resultado.avisos.push('Intervalo suprimido em ' + paraHoraMinuto(resultado.intervaloSuprimido) +
+                ': jornada de ' + paraHoraMinuto(resultado.minutosRelogio) + ' exige ' +
+                paraHoraMinuto(resultado.intervaloDevido) + ' e foram concedidos ' +
+                paraHoraMinuto(resultado.intervalo) + ' (CLT, art. 71 e §4º).');
+        }
+        if (resultado.intervalo > INTERVALO_MAXIMO) {
             resultado.avisos.push('Intervalo de ' + paraHoraMinuto(resultado.intervalo) +
-                ' para jornada superior a 6h — mínimo de 1h (CLT, art. 71).');
-        }
-        if (resultado.minutosRelogio > 360 && intervalos.length === 1) {
-            resultado.avisos.push('Jornada acima de 6h sem intervalo registrado (CLT, art. 71).');
-        }
-        if (resultado.minutosRelogio > 240 && resultado.minutosRelogio <= 360 &&
-            intervalos.length > 1 && resultado.intervalo < 15) {
-            resultado.avisos.push('Jornada entre 4h e 6h exige intervalo de 15 minutos (CLT, art. 71).');
+                ' acima do limite de 2 horas — só é válido por acordo escrito ou norma coletiva ' +
+                '(CLT, art. 71, caput).');
         }
         if (resultado.extrasTotais > 120) {
             resultado.avisos.push('Mais de 2 horas extras no dia — limite do art. 59 da CLT.');
@@ -416,7 +455,8 @@
             normaisDiurnas: 0, normaisNoturnas: 0, normaisTotais: 0,
             extrasDiurnas: 0, extrasNoturnas: 0, extrasTotais: 0,
             noturnasComputadas: 0, intervalo: 0,
-            diasTrabalhados: 0, diasComExtra: 0
+            intervaloDevido: 0, intervaloSuprimido: 0,
+            diasTrabalhados: 0, diasComExtra: 0, diasComSupressao: 0
         };
     }
 
@@ -434,8 +474,11 @@
         totais.extrasTotais += dia.extrasTotais;
         totais.noturnasComputadas += dia.noturnasComputadas;
         totais.intervalo += dia.intervalo;
+        totais.intervaloDevido += dia.intervaloDevido;
+        totais.intervaloSuprimido += dia.intervaloSuprimido;
         if (dia.temMarcacao) { totais.diasTrabalhados += 1; }
         if (dia.extrasTotais > 0) { totais.diasComExtra += 1; }
+        if (dia.intervaloSuprimido > 0) { totais.diasComSupressao += 1; }
     }
 
     /*
@@ -586,7 +629,7 @@
         var horas = {
             extrasDiurnasComuns: 0, extrasNoturnasComuns: 0,
             extrasDiurnasEspeciais: 0, extrasNoturnasEspeciais: 0,
-            noturnasNormais: 0
+            noturnasNormais: 0, intervaloSuprimido: 0
         };
         var diasUteis = 0;
         var diasDescanso = 0;
@@ -603,6 +646,7 @@
                 horas.extrasNoturnasComuns += linha.apuracao.extrasNoturnas;
             }
             horas.noturnasNormais += linha.apuracao.normaisNoturnas;
+            horas.intervaloSuprimido += linha.apuracao.intervaloSuprimido;
         }
 
         var fatorNoturno = 1 + percentualNoturno / 100;
@@ -610,21 +654,34 @@
         var fatorExtraEspecial = 1 + percentualExtraEspecial / 100;
 
         /* IRR Tema 288 do TST: o adicional noturno integra a base da hora extra noturna. */
-        var valorExtrasDiurnas = paraDecimal(horas.extrasDiurnasComuns) * valorHora * fatorExtra +
-            paraDecimal(horas.extrasDiurnasEspeciais) * valorHora * fatorExtraEspecial;
-        var valorExtrasNoturnas = paraDecimal(horas.extrasNoturnasComuns) * valorHora * fatorNoturno * fatorExtra +
-            paraDecimal(horas.extrasNoturnasEspeciais) * valorHora * fatorNoturno * fatorExtraEspecial;
+        var valorExtrasDiurnas = emHoras(horas.extrasDiurnasComuns) * valorHora * fatorExtra +
+            emHoras(horas.extrasDiurnasEspeciais) * valorHora * fatorExtraEspecial;
+        var valorExtrasNoturnas = emHoras(horas.extrasNoturnasComuns) * valorHora * fatorNoturno * fatorExtra +
+            emHoras(horas.extrasNoturnasEspeciais) * valorHora * fatorNoturno * fatorExtraEspecial;
         /* Sobre as horas noturnas dentro da jornada normal paga-se so o adicional,
            porque a hora em si ja esta no salario do mes. */
-        var valorAdicionalNoturno = paraDecimal(horas.noturnasNormais) * valorHora * (percentualNoturno / 100);
+        var valorAdicionalNoturno = emHoras(horas.noturnasNormais) * valorHora * (percentualNoturno / 100);
 
         var variaveis = valorExtrasDiurnas + valorExtrasNoturnas + valorAdicionalNoturno;
         var dsr = 0;
         if (r.calcularDsr && diasUteis > 0) {
             dsr = (variaveis / diasUteis) * diasDescanso;
         }
-        var totalDireto = variaveis + dsr;
-        var fgts = r.calcularFgts ? totalDireto * 0.08 : 0;
+        var subtotalSalarial = variaveis + dsr;
+
+        /*
+         * Indenizacao do intervalo suprimido: periodo suprimido acrescido de 50%
+         * (CLT, art. 71, §4º). Desde a Lei 13.467/2017 a parcela tem natureza
+         * INDENIZATORIA — nao gera reflexos nem base de FGTS —, por isso fica fora
+         * do subtotal salarial e da base do DSR.
+         */
+        var percentualIntervalo = r.adicionalIntervalo === undefined || r.adicionalIntervalo === null
+            ? 50 : Number(r.adicionalIntervalo);
+        var valorIntervalo = r.calcularIntervalo === false ? 0
+            : emHoras(horas.intervaloSuprimido) * valorHora * (1 + percentualIntervalo / 100);
+
+        var totalDireto = subtotalSalarial + valorIntervalo;
+        var fgts = r.calcularFgts ? subtotalSalarial * 0.08 : 0;
 
         return {
             valorHora: valorHora,
@@ -636,6 +693,9 @@
             valorAdicionalNoturno: valorAdicionalNoturno,
             variaveis: variaveis,
             dsr: dsr,
+            subtotalSalarial: subtotalSalarial,
+            valorIntervalo: valorIntervalo,
+            percentualIntervalo: percentualIntervalo,
             totalDireto: totalDireto,
             fgts: fgts,
             percentualExtra: percentualExtra,
@@ -649,12 +709,15 @@
         MINUTOS_HORA_NOTURNA_URBANA: MINUTOS_HORA_NOTURNA_URBANA,
         TOLERANCIA_DIARIA: TOLERANCIA_DIARIA,
         TOLERANCIA_POR_MARCACAO: TOLERANCIA_POR_MARCACAO,
+        INTERVALO_MAXIMO: INTERVALO_MAXIMO,
+        intervaloDevido: intervaloDevido,
         PERFIS: PERFIS,
         DIAS_SEMANA: DIAS_SEMANA,
         DIAS_SEMANA_CURTO: DIAS_SEMANA_CURTO,
         paraMinutos: paraMinutos,
         paraHoraMinuto: paraHoraMinuto,
         paraDecimal: paraDecimal,
+        emHoras: emHoras,
         minutoDoRelogio: minutoDoRelogio,
         criarData: criarData,
         somarDias: somarDias,

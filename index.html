@@ -225,6 +225,12 @@
             <span class="ajuda">Lei 605/49 e Súmula 172 do TST.</span></label>
         </div>
         <div class="linha-opcao">
+          <input type="checkbox" id="js-intervalo" checked>
+          <label for="js-intervalo">Indenizar o intervalo suprimido
+            <span class="ajuda">CLT, art. 71, §4º: período suprimido com acréscimo de 50%,
+              de natureza indenizatória.</span></label>
+        </div>
+        <div class="linha-opcao">
           <input type="checkbox" id="js-fgts">
           <label for="js-fgts">Informar o FGTS de 8%
             <span class="ajuda">Exibido em quadro apartado — não é pago ao empregado.</span></label>
@@ -301,7 +307,8 @@
               <th rowspan="2" class="nao-imprimir">Fer.</th>
               <th colspan="2" class="agrupador">1º turno</th>
               <th colspan="2" class="agrupador">2º turno</th>
-              <th rowspan="2" title="Tempo entre a saída do 1º turno e a entrada do 2º — o intervalo intrajornada do art. 71 da CLT">Interv.</th>
+              <th rowspan="2" title="Intervalo intrajornada efetivamente concedido — o tempo entre a saída do 1º turno e a entrada do 2º">Interv.<br>concedido</th>
+              <th rowspan="2" title="Diferença entre o intervalo devido pelo art. 71 da CLT e o concedido — é o que se indeniza com acréscimo de 50%">Interv.<br>suprimido</th>
               <th rowspan="2">Horas<br>trabalhadas</th>
               <th rowspan="2">Diurnas<br>normais</th>
               <th rowspan="2">Noturnas<br>normais</th>
@@ -326,10 +333,15 @@
         Digite só os números: <strong>2200</strong> vira 22:00 sozinho, e o cursor pula para o campo
         seguinte. Saída menor que a entrada indica virada de dia — das 22h às 5h é apurado como
         jornada única. Quem trabalha em turno único preenche apenas o 1º turno.<br>
-        A coluna <strong>Interv.</strong> é o tempo entre a saída do 1º turno e a entrada do 2º:
-        serve para conferir o intervalo intrajornada do art. 71 da CLT e não é contado como tempo
-        trabalhado. A coluna <strong>Horas trabalhadas</strong> já traz a hora noturna ficta quando
-        ela incide. A seta <strong>⇩</strong> copia a jornada da linha para o dia seguinte.
+<strong>Intervalo.</strong> A coluna <em>concedido</em> é o tempo entre a saída do 1º turno e a
+        entrada do 2º, que não conta como tempo trabalhado. A coluna <em>suprimido</em> é a diferença
+        para o intervalo devido pelo art. 71 da CLT — nenhum até 4h de trabalho, 15 minutos acima de
+        4h até 6h, 1 hora acima de 6h — e é ela que se indeniza com acréscimo de 50%.<br>
+        <strong>Trabalho direto, sem intervalo:</strong> lance a jornada inteira em um único turno
+        (o 1º ou o 2º), ou repita o horário na saída e no retorno — 22:00 às 01:00 e 01:00 às 05:00.
+        As duas formas dão o mesmo resultado.<br>
+        A coluna <strong>Horas trabalhadas</strong> já traz a hora noturna ficta quando ela incide.
+        A seta <strong>⇩</strong> copia a jornada da linha para o dia seguinte.
       </p>
     </div>
   </section>

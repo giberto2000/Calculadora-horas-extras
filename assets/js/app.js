@@ -36,7 +36,7 @@
         remuneracao: {
             salario: 0, divisor: 220, divisorLivre: 220,
             adicionalExtra: 50, adicionalExtraEspecial: 100, adicionalNoturno: 20,
-            calcularDsr: true, calcularFgts: false
+            calcularDsr: true, calcularFgts: false, calcularIntervalo: true
         },
         linhas: {}
     };
@@ -63,6 +63,17 @@
     }
 
     function horas(minutos) { return N.paraHoraMinuto(minutos); }
+
+    /*
+     * Horas decimais como entram na conta: ate 4 casas, sem zeros inuteis.
+     * 3h55 vira 3,9167 — e nao 3,92 —, para que a formula exibida na memoria de
+     * calculo chegue exatamente ao valor apresentado ao lado.
+     */
+    function decimalExato(minutos) {
+        var valor = N.emHoras(minutos);
+        var texto = (Math.round(valor * 10000) / 10000).toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+        return texto.replace('.', ',');
+    }
 
     function horasComDecimal(minutos) {
         return N.paraHoraMinuto(minutos) + ' (' + numero(N.paraDecimal(minutos), 2) + 'h)';
@@ -177,6 +188,7 @@
         r.adicionalExtraEspecial = parseFloat(el('js-adicional-extra-especial').value) || 0;
         r.adicionalNoturno = parseFloat(el('js-adicional-noturno').value) || 0;
         r.calcularDsr = el('js-dsr').checked;
+        r.calcularIntervalo = el('js-intervalo').checked;
         r.calcularFgts = el('js-fgts').checked;
     }
 
@@ -210,6 +222,7 @@
         el('js-adicional-extra-especial').value = r.adicionalExtraEspecial;
         el('js-adicional-noturno').value = r.adicionalNoturno;
         el('js-dsr').checked = r.calcularDsr;
+        el('js-intervalo').checked = r.calcularIntervalo !== false;
         el('js-fgts').checked = r.calcularFgts;
         el('js-preservar-preenchidos').checked = estado.preservarPreenchidos !== false;
         montarModelo();
@@ -444,6 +457,7 @@
                 celulaMarcacao(chave, 1, 'entrada', linha.turnos[1].entrada) +
                 celulaMarcacao(chave, 1, 'saida', linha.turnos[1].saida) +
                 '<td class="apurado" data-saida="intervalo">—</td>' +
+                '<td class="apurado" data-saida="intervalo-suprimido">—</td>' +
                 '<td class="apurado destaque" data-saida="trabalhadas">—</td>' +
                 '<td class="apurado" data-saida="diurnas">—</td>' +
                 '<td class="apurado" data-saida="noturnas">—</td>' +
@@ -519,6 +533,8 @@
 
             var vazio = !a.temMarcacao;
             preencher(tr, 'intervalo', vazio || a.quantidadeTurnos < 2 ? '—' : horas(a.intervalo));
+            preencher(tr, 'intervalo-suprimido', vazio ? '—' : horas(a.intervaloSuprimido));
+            marcarExtra(tr, 'intervalo-suprimido', a.intervaloSuprimido > 0);
             preencher(tr, 'trabalhadas', vazio ? '—' : horas(a.minutosComputados));
             preencher(tr, 'diurnas', vazio ? '—' : horas(a.normaisDiurnas));
             preencher(tr, 'noturnas', vazio ? '—' : horas(a.normaisNoturnas));
@@ -554,6 +570,7 @@
         el('js-rodape-ponto').innerHTML =
             '<tr><td colspan="7" style="text-align:right">Totais do período</td>' +
             '<td>' + horas(t.intervalo) + '</td>' +
+            '<td>' + horas(t.intervaloSuprimido) + '</td>' +
             '<td>' + horas(t.minutosComputados) + '</td>' +
             '<td>' + horas(t.normaisDiurnas) + '</td>' +
             '<td>' + horas(t.normaisNoturnas) + '</td>' +
@@ -580,7 +597,9 @@
             indicador('Horas extras totais', horas(t.extrasTotais),
                 'em ' + t.diasComExtra + ' dias', 'laranja') +
             indicador('Extras diurnas', horas(t.extrasDiurnas), numero(N.paraDecimal(t.extrasDiurnas), 2) + 'h') +
-            indicador('Extras noturnas', horas(t.extrasNoturnas), numero(N.paraDecimal(t.extrasNoturnas), 2) + 'h');
+            indicador('Extras noturnas', horas(t.extrasNoturnas), numero(N.paraDecimal(t.extrasNoturnas), 2) + 'h') +
+            indicador('Intervalo suprimido', horas(t.intervaloSuprimido),
+                'em ' + t.diasComSupressao + ' dias', t.intervaloSuprimido > 0 ? 'laranja' : '');
 
         var linhas = [
             ['Horas de relógio efetivamente trabalhadas', horasComDecimal(t.minutosRelogio)],
@@ -591,7 +610,9 @@
             ['Horas noturnas computadas (base do adicional noturno)', horasComDecimal(t.noturnasComputadas)],
             ['Horas normais (dentro do limite diário)', horasComDecimal(t.normaisTotais)],
             ['Horas extraordinárias', horasComDecimal(t.extrasTotais)],
-            ['Intervalos registrados', horasComDecimal(t.intervalo)]
+            ['Intervalos concedidos', horasComDecimal(t.intervalo)],
+            ['Intervalos devidos (CLT, art. 71)', horasComDecimal(t.intervaloDevido)],
+            ['Intervalo suprimido', horasComDecimal(t.intervaloSuprimido)]
         ];
         var html = '<table class="memoria"><thead><tr><th>Composição das horas</th>' +
             '<th class="numero">Total</th></tr></thead><tbody>';
@@ -651,7 +672,8 @@
             salario: r.salario, divisor: divisorEfetivo(),
             adicionalExtra: r.adicionalExtra, adicionalExtraDsr: r.adicionalExtraEspecial,
             adicionalNoturno: r.adicionalNoturno,
-            calcularDsr: r.calcularDsr, calcularFgts: r.calcularFgts
+            calcularDsr: r.calcularDsr, calcularFgts: r.calcularFgts,
+            calcularIntervalo: r.calcularIntervalo
         });
         var h = valores.horas;
 
@@ -671,31 +693,31 @@
         var fatorNoturno = 1 + valores.percentualNoturno / 100;
         if (h.extrasDiurnasComuns > 0) {
             html += linhaValor('Horas extras diurnas — dia comum', horas(h.extrasDiurnasComuns),
-                numero(N.paraDecimal(h.extrasDiurnasComuns), 2) + 'h × ' + moeda(valores.valorHora) +
+                decimalExato(h.extrasDiurnasComuns) + 'h × ' + moeda(valores.valorHora) +
                 ' × ' + numero(1 + valores.percentualExtra / 100, 2),
-                moeda(N.paraDecimal(h.extrasDiurnasComuns) * valores.valorHora * (1 + valores.percentualExtra / 100)));
+                moeda(N.emHoras(h.extrasDiurnasComuns) * valores.valorHora * (1 + valores.percentualExtra / 100)));
         }
         if (h.extrasNoturnasComuns > 0) {
             html += linhaValor('Horas extras noturnas — dia comum', horas(h.extrasNoturnasComuns),
-                numero(N.paraDecimal(h.extrasNoturnasComuns), 2) + 'h × ' + moeda(valores.valorHora) +
+                decimalExato(h.extrasNoturnasComuns) + 'h × ' + moeda(valores.valorHora) +
                 ' × ' + numero(fatorNoturno, 2) + ' × ' + numero(1 + valores.percentualExtra / 100, 2),
-                moeda(N.paraDecimal(h.extrasNoturnasComuns) * valores.valorHora * fatorNoturno * (1 + valores.percentualExtra / 100)));
+                moeda(N.emHoras(h.extrasNoturnasComuns) * valores.valorHora * fatorNoturno * (1 + valores.percentualExtra / 100)));
         }
         if (h.extrasDiurnasEspeciais > 0) {
             html += linhaValor('Horas extras diurnas — domingo e feriado', horas(h.extrasDiurnasEspeciais),
-                numero(N.paraDecimal(h.extrasDiurnasEspeciais), 2) + 'h × ' + moeda(valores.valorHora) +
+                decimalExato(h.extrasDiurnasEspeciais) + 'h × ' + moeda(valores.valorHora) +
                 ' × ' + numero(1 + valores.percentualExtraEspecial / 100, 2),
-                moeda(N.paraDecimal(h.extrasDiurnasEspeciais) * valores.valorHora * (1 + valores.percentualExtraEspecial / 100)));
+                moeda(N.emHoras(h.extrasDiurnasEspeciais) * valores.valorHora * (1 + valores.percentualExtraEspecial / 100)));
         }
         if (h.extrasNoturnasEspeciais > 0) {
             html += linhaValor('Horas extras noturnas — domingo e feriado', horas(h.extrasNoturnasEspeciais),
-                numero(N.paraDecimal(h.extrasNoturnasEspeciais), 2) + 'h × ' + moeda(valores.valorHora) +
+                decimalExato(h.extrasNoturnasEspeciais) + 'h × ' + moeda(valores.valorHora) +
                 ' × ' + numero(fatorNoturno, 2) + ' × ' + numero(1 + valores.percentualExtraEspecial / 100, 2),
-                moeda(N.paraDecimal(h.extrasNoturnasEspeciais) * valores.valorHora * fatorNoturno * (1 + valores.percentualExtraEspecial / 100)));
+                moeda(N.emHoras(h.extrasNoturnasEspeciais) * valores.valorHora * fatorNoturno * (1 + valores.percentualExtraEspecial / 100)));
         }
         if (h.noturnasNormais > 0) {
             html += linhaValor('Adicional noturno sobre as horas noturnas normais', horas(h.noturnasNormais),
-                numero(N.paraDecimal(h.noturnasNormais), 2) + 'h × ' + moeda(valores.valorHora) +
+                decimalExato(h.noturnasNormais) + 'h × ' + moeda(valores.valorHora) +
                 ' × ' + numero(valores.percentualNoturno / 100, 2),
                 moeda(valores.valorAdicionalNoturno));
         }
@@ -705,15 +727,32 @@
             html += linhaValor('DSR sobre as variáveis', '',
                 moeda(valores.variaveis) + ' ÷ ' + valores.diasUteis + ' dias úteis × ' +
                 valores.diasDescanso + ' de descanso', moeda(valores.dsr));
+            html += '<tr><td colspan="3">Subtotal de natureza salarial</td>' +
+                '<td class="numero">' + moeda(valores.subtotalSalarial) + '</td></tr>';
+        }
+        if (r.calcularIntervalo && h.intervaloSuprimido > 0) {
+            html += linhaValor('Intervalo suprimido — indenização do art. 71, §4º',
+                horas(h.intervaloSuprimido),
+                decimalExato(h.intervaloSuprimido) + 'h × ' + moeda(valores.valorHora) +
+                ' × ' + numero(1 + valores.percentualIntervalo / 100, 2),
+                moeda(valores.valorIntervalo));
         }
         html += '<tr class="total"><td colspan="3">Total a pagar ao empregado</td>' +
             '<td class="numero">' + moeda(valores.totalDireto) + '</td></tr>';
         html += '</tbody></table>';
+        if (r.calcularIntervalo && h.intervaloSuprimido > 0) {
+            html += '<p class="nota-legal" style="margin-top:10px">A indenização do intervalo ' +
+                'suprimido tem natureza <strong>indenizatória</strong> desde a Lei 13.467/2017 ' +
+                '(CLT, art. 71, §4º): não integra a base do DSR, não gera reflexos em férias, 13º ' +
+                'e aviso prévio, e não compõe a base do FGTS. Por isso aparece fora do subtotal ' +
+                'salarial. Para o período anterior a 11/11/2017 a parcela era salarial e gerava ' +
+                'reflexos.</p>';
+        }
 
         if (r.calcularFgts) {
             html += '<div class="caixa-fgts"><strong>Recolhimento ao FGTS — conta vinculada (CEF)</strong>' +
                 '<table class="memoria" style="margin-top:6px"><tbody>' +
-                '<tr><td>FGTS de 8% sobre as parcelas variáveis</td>' +
+                '<tr><td>FGTS de 8% sobre as parcelas de natureza salarial</td>' +
                 '<td class="numero">' + moeda(valores.fgts) + '</td></tr></tbody></table>' +
                 '<p class="nota-legal" style="margin:6px 0 0">Valor recolhido à conta vinculada do FGTS ' +
                 'na Caixa Econômica Federal. Não integra o valor pago diretamente ao trabalhador.</p></div>';
@@ -780,7 +819,8 @@
             ['Tolerância de marcação', 'CLT, art. 58, §1º: variações de até 5 minutos por marcação, limitadas a 10 minutos diários, não são computadas como jornada extraordinária. ' +
                 (estado.tolerancia ? 'Aplicada neste cartão.' : 'Não aplicada neste cartão.') +
                 ' A Súmula 366 do TST foi cancelada em 30/06/2025.'],
-            ['Intervalo intrajornada', 'CLT, art. 71: mínimo de 1 hora para jornadas acima de 6 horas e de 15 minutos para jornadas entre 4 e 6 horas. A supressão tem natureza indenizatória desde a Lei 13.467/2017 (art. 71, §4º).'],
+            ['Intervalo intrajornada', 'CLT, art. 71: nenhum intervalo para jornada de até 4 horas, 15 minutos para jornada acima de 4 até 6 horas e no mínimo 1 hora, no máximo 2, para jornada acima de 6 horas. A calculadora apura o tempo SUPRIMIDO — a diferença entre o devido e o concedido —, medindo a faixa pelo tempo efetivamente trabalhado no dia.'],
+            ['Indenização do intervalo suprimido', 'CLT, art. 71, §4º, na redação da Lei 13.467/2017: paga-se apenas o período suprimido, com acréscimo de no mínimo 50%, e a parcela tem natureza indenizatória — sem reflexos e fora da base do FGTS. A Súmula 437 do TST, que mandava pagar o intervalo integral com natureza salarial, foi cancelada em 30/06/2025. Para períodos anteriores a 11/11/2017 aplica-se o regime antigo. O IRR Tema 14 do TST trata da supressão de até 5 minutos — não aplicada automaticamente aqui.'],
             ['Intervalo interjornada', 'CLT, art. 66, e Súmula 110 do TST: mínimo de 11 horas consecutivas entre duas jornadas.'],
             ['DSR sobre as variáveis', 'Lei 605/49 e Súmula 172 do TST. Divide-se o total das variáveis pelos dias úteis do período e multiplica-se pelos domingos e feriados. O sábado é dia útil.'],
             ['Controle de jornada', 'CLT, art. 74, §2º: obrigatório o registro para estabelecimentos com mais de 20 empregados. Súmula 338 do TST quanto ao ônus da prova.']
@@ -857,7 +897,8 @@
         linhas.push(['Horário noturno', estado.inicioNoturno + ' às ' + estado.fimNoturno].map(campo).join(';'));
         linhas.push('');
         linhas.push(['Data', 'Dia', 'Feriado', 'Entrada 1', 'Saída 1', 'Entrada 2', 'Saída 2',
-            'Intervalo', 'Horas trabalhadas', 'Diurnas normais', 'Noturnas normais',
+            'Intervalo concedido', 'Intervalo devido', 'Intervalo suprimido',
+            'Horas trabalhadas', 'Diurnas normais', 'Noturnas normais',
             'Extras totais', 'Extras diurnas', 'Extras noturnas', 'Observação'].map(campo).join(';'));
 
         for (var i = 0; i < ultimaApuracao.dias.length; i++) {
@@ -869,6 +910,8 @@
                 registro.turnos[0].entrada || '', registro.turnos[0].saida || '',
                 registro.turnos[1].entrada || '', registro.turnos[1].saida || '',
                 a.temMarcacao ? horas(a.intervalo) : '',
+                a.temMarcacao ? horas(a.intervaloDevido) : '',
+                a.temMarcacao ? horas(a.intervaloSuprimido) : '',
                 a.temMarcacao ? horas(a.minutosComputados) : '',
                 a.temMarcacao ? horas(a.normaisDiurnas) : '',
                 a.temMarcacao ? horas(a.normaisNoturnas) : '',
@@ -879,7 +922,8 @@
             ].map(campo).join(';'));
         }
         var t = ultimaApuracao.totais;
-        linhas.push(['TOTAL', '', '', '', '', '', '', horas(t.intervalo), horas(t.minutosComputados),
+        linhas.push(['TOTAL', '', '', '', '', '', '', horas(t.intervalo), horas(t.intervaloDevido),
+            horas(t.intervaloSuprimido), horas(t.minutosComputados),
             horas(t.normaisDiurnas), horas(t.normaisNoturnas), horas(t.extrasTotais),
             horas(t.extrasDiurnas), horas(t.extrasNoturnas), ''].map(campo).join(';'));
 
@@ -940,7 +984,8 @@
                 recalcular();
             });
         }
-        var alternadores = ['js-hora-reduzida', 'js-prorrogacao', 'js-tolerancia', 'js-dsr', 'js-fgts'];
+        var alternadores = ['js-hora-reduzida', 'js-prorrogacao', 'js-tolerancia', 'js-dsr',
+            'js-intervalo', 'js-fgts'];
         for (var k = 0; k < alternadores.length; k++) {
             el(alternadores[k]).addEventListener('change', recalcular);
         }
