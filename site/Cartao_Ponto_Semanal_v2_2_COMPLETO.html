@@ -1,0 +1,2800 @@
+<!-- CALTRAB | Ferramentas do DP e RH | Cartão de Ponto Semanal | v2.2 | dez/2026 -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartão de Ponto Semanal | DP e RH | CALTRAB</title>
+<meta name="description" content="Cartão de ponto semanal: apure horas extras diurnas e noturnas, folgas e feriados, com hora noturna reduzida e o valor devido pelos dois métodos. Grátis.">
+<meta name="keywords" content="cartão de ponto, cartão de ponto semanal, horas extras, hora noturna reduzida, adicional noturno, prorrogação do horário noturno, Súmula 60 TST, controle de jornada, DP e RH">
+<meta name="robots" content="index, follow">
+<meta name="author" content="CALTRAB - Calculadoras Trabalhistas">
+<link rel="canonical" href="https://caltrab.com/calculadoras/cartao-de-ponto-semanal/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cartão de Ponto Semanal: Horas Normais, Extras e Noturnas">
+<meta property="og:description" content="Cartão de ponto semanal: apure horas extras diurnas e noturnas, folgas e feriados, com hora noturna reduzida e o valor devido pelos dois métodos. Grátis.">
+<meta property="og:url" content="https://caltrab.com/calculadoras/cartao-de-ponto-semanal/">
+<meta property="og:image" content="https://caltrab.com/wp-content/uploads/2026/11/cartao-de-ponto-semanal-og.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cartão de Ponto Semanal: Horas Normais, Extras e Noturnas">
+<meta name="twitter:description" content="Cartão de ponto semanal: apure horas extras diurnas e noturnas, folgas e feriados, com hora noturna reduzida e o valor devido pelos dois métodos. Grátis.">
+<meta name="twitter:image" content="https://caltrab.com/wp-content/uploads/2026/11/cartao-de-ponto-semanal-og.webp">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ===== RESET ESCOPADO (especificidade zero) ===== */
+:where(#caltrab-wrapper, .calculator-container) :where(*, *::before, *::after) { box-sizing: border-box; }
+
+#caltrab-wrapper,
+.calculator-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  font-family: 'Inter', 'Roboto', Arial, sans-serif;
+  color: #1f2933;
+  line-height: 1.65;
+  font-size: 16px;
+}
+#caltrab-wrapper .caltrab-header,
+#caltrab-wrapper .caltrab-footer,
+.calculator-container .caltrab-header,
+.calculator-container .caltrab-footer { width: 100%; max-width: 100%; }
+
+/* ===== BANNER / HERO (padrão Intervalo Interjornada v4.2) ===== */
+#caltrab-wrapper .caltrab-header,
+.calculator-container > .caltrab-header {
+  background: radial-gradient(ellipse at 70% 20%, #1e3a5f 0%, #0d1f35 55%, #0a1828 100%);
+  color: #fff; margin: 16px 0 25px 0; padding: 48px 40px 36px; text-align: left;
+  position: relative; overflow: hidden; border-radius: 12px; box-sizing: border-box;
+  box-shadow: 0 8px 25px rgba(26, 54, 93, 0.25);
+}
+#caltrab-wrapper .caltrab-header::before,
+.calculator-container > .caltrab-header::before {
+  content: ""; position: absolute; top: -60px; right: -80px; width: 340px; height: 340px;
+  background: radial-gradient(circle, rgba(100,160,255,0.10) 0%, transparent 70%); pointer-events: none;
+}
+#caltrab-wrapper .caltrab-header::after,
+.calculator-container > .caltrab-header::after {
+  content: ""; position: absolute; bottom: -40px; left: -60px; width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(80,140,220,0.08) 0%, transparent 70%); pointer-events: none;
+}
+#caltrab-wrapper .caltrab-header-inner,
+.calculator-container > .caltrab-header .caltrab-header-inner { max-width: 1160px; margin: 0 auto; position: relative; z-index: 1; }
+#caltrab-wrapper .caltrab-badge,
+.calculator-container > .caltrab-header .caltrab-badge {
+  display: inline-block; background: #f0c040; color: #0d1f35; font-size: 11.5px; font-weight: 800;
+  letter-spacing: 1.4px; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; margin-bottom: 20px;
+}
+#caltrab-wrapper .caltrab-version-pill,
+.calculator-container > .caltrab-header .caltrab-version-pill {
+  position: absolute; top: 0; right: 0; background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.86);
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 6px 14px; font-size: 11.5px;
+  font-weight: 700; letter-spacing: 0.2px; backdrop-filter: blur(8px);
+}
+#caltrab-wrapper .caltrab-header h1,
+.calculator-container > .caltrab-header h1 {
+  font-size: clamp(26px, 4.5vw, 46px); font-weight: 800; line-height: 1.15; margin: 0 0 16px 0; color: #fff;
+  text-align: left; max-width: 780px; letter-spacing: -0.5px; text-shadow: none;
+}
+#caltrab-wrapper .caltrab-header .caltrab-subtitulo,
+.calculator-container > .caltrab-header .caltrab-subtitulo {
+  font-size: 1.0em; color: rgba(255,255,255,0.78); max-width: 760px; margin: 0 0 32px 0; text-align: left; line-height: 1.65;
+}
+#caltrab-wrapper .hero-stats,
+.calculator-container > .caltrab-header .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 940px; }
+#caltrab-wrapper .hero-stat,
+.calculator-container > .caltrab-header .hero-stat {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 16px 18px; transition: background 0.2s;
+}
+#caltrab-wrapper .hero-stat:hover,
+.calculator-container > .caltrab-header .hero-stat:hover { background: rgba(255,255,255,0.11); }
+#caltrab-wrapper .hero-stat-value,
+.calculator-container > .caltrab-header .hero-stat-value {
+  font-size: clamp(18px, 2.4vw, 26px); font-weight: 800; color: #f0c040; line-height: 1.1; margin-bottom: 7px;
+}
+#caltrab-wrapper .hero-stat-label,
+.calculator-container > .caltrab-header .hero-stat-label { font-size: 12.5px; color: rgba(255,255,255,0.68); line-height: 1.45; }
+#caltrab-wrapper .caltrab-header .header-actions,
+.calculator-container > .caltrab-header .header-actions { position: absolute; top: 38px; right: 0; display: flex; gap: 10px; z-index: 3; }
+#caltrab-wrapper .caltrab-header .header-actions button,
+.calculator-container > .caltrab-header .header-actions button {
+  background-color: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.16); color: #fff; width: 36px; height: 36px;
+  border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background-color 0.3s; padding: 0;
+}
+#caltrab-wrapper .caltrab-header .header-actions button:hover,
+.calculator-container > .caltrab-header .header-actions button:hover { background-color: rgba(255,255,255,0.28); }
+@media (max-width: 900px) {
+  #caltrab-wrapper .caltrab-version-pill,
+  .calculator-container > .caltrab-header .caltrab-version-pill { position: static; display: inline-block; margin: 0 0 16px 0; }
+  #caltrab-wrapper .caltrab-header .header-actions,
+  .calculator-container > .caltrab-header .header-actions { top: 24px; right: 20px; }
+  #caltrab-wrapper .hero-stats,
+  .calculator-container > .caltrab-header .hero-stats { grid-template-columns: repeat(2, 1fr); max-width: 100%; }
+}
+@media (max-width: 520px) {
+  #caltrab-wrapper .caltrab-header,
+  .calculator-container > .caltrab-header { padding: 36px 20px 28px; }
+  #caltrab-wrapper .hero-stats,
+  .calculator-container > .caltrab-header .hero-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #caltrab-wrapper .hero-stat,
+  .calculator-container > .caltrab-header .hero-stat { padding: 12px 12px; }
+  #caltrab-wrapper .hero-stat-value,
+  .calculator-container > .caltrab-header .hero-stat-value { font-size: 17px; }
+}
+
+/* ===== ÍCONES CALTRAB ===== */
+#caltrab-wrapper .caltrab-icon,
+.calculator-container .caltrab-icon {
+  display: inline-flex; width: 20px; height: 20px; vertical-align: middle; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; transition: transform 0.2s ease;
+}
+#caltrab-wrapper .caltrab-icon-lg,
+.calculator-container .caltrab-icon-lg { width: 24px; height: 24px; }
+#caltrab-wrapper button:hover .caltrab-icon,
+.calculator-container button:hover .caltrab-icon { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  #caltrab-wrapper .caltrab-icon,
+  .calculator-container .caltrab-icon { transition: none !important; animation: none !important; }
+}
+
+/* ===== SEÇÕES ===== */
+#caltrab-wrapper .caltrab-secao,
+.calculator-container .caltrab-secao {
+  background: #fff; border: 1px solid #e3e9f2; border-radius: 12px; padding: 28px 30px; margin: 0 0 26px 0;
+  box-shadow: 0 2px 10px rgba(26, 54, 93, 0.06);
+}
+#caltrab-wrapper .caltrab-secao h2,
+.calculator-container .caltrab-secao h2 { color: #1A365D; font-size: 1.5rem; line-height: 1.3; margin: 0 0 14px 0; font-weight: 800; }
+#caltrab-wrapper .caltrab-secao h3,
+.calculator-container .caltrab-secao h3 { color: #2A4C80; font-size: 1.15rem; margin: 22px 0 10px 0; font-weight: 700; }
+#caltrab-wrapper .caltrab-secao p,
+.calculator-container .caltrab-secao p { margin: 0 0 14px 0; }
+#caltrab-wrapper .caltrab-secao ul,
+#caltrab-wrapper .caltrab-secao ol,
+.calculator-container .caltrab-secao ul,
+.calculator-container .caltrab-secao ol { margin: 0 0 14px 0; padding-left: 22px; }
+#caltrab-wrapper .caltrab-secao li,
+.calculator-container .caltrab-secao li { margin-bottom: 6px; }
+#caltrab-wrapper .caltrab-secao a,
+.calculator-container .caltrab-secao a { color: #2A4C80; text-decoration: underline; }
+#caltrab-wrapper .texto-teorico,
+.calculator-container .texto-teorico { max-width: 960px; }
+#caltrab-wrapper .sec-titulo,
+.calculator-container .sec-titulo { display: flex; align-items: center; gap: 10px; }
+
+/* ===== CALCULADORA ===== */
+#caltrab-wrapper .calc-section,
+.calculator-container .calc-section { border-top: 4px solid #f0c040; }
+#caltrab-wrapper .calc-intro,
+.calculator-container .calc-intro { color: #44515f; margin-bottom: 18px; }
+#caltrab-wrapper .calc-linha,
+.calculator-container .calc-linha { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 6px; }
+#caltrab-wrapper .calc-grupo,
+.calculator-container .calc-grupo { margin-bottom: 14px; }
+#caltrab-wrapper .calc-label,
+.calculator-container .calc-label { display: block; font-weight: 700; color: #1A365D; margin-bottom: 6px; font-size: 0.95rem; }
+#caltrab-wrapper .calc-ajuda,
+.calculator-container .calc-ajuda { display: block; font-size: 0.84rem; color: #5b6b7c; margin-top: 5px; line-height: 1.5; }
+#caltrab-wrapper .calc-input,
+#caltrab-wrapper .calc-select,
+.calculator-container .calc-input,
+.calculator-container .calc-select {
+  width: 100%; padding: 11px 12px; border: 1.5px solid #c9d6e8; border-radius: 8px; background: #eef5ff;
+  color: #1f2933; font-size: 1rem; font-family: inherit; min-height: 44px;
+}
+#caltrab-wrapper .calc-input:focus,
+#caltrab-wrapper .calc-select:focus,
+.calculator-container .calc-input:focus,
+.calculator-container .calc-select:focus { outline: none; border-color: #2A4C80; box-shadow: 0 0 0 3px rgba(42, 76, 128, 0.18); background: #fff; }
+#caltrab-wrapper .calc-input-erro,
+.calculator-container .calc-input-erro { border-color: #dc2626 !important; background: #fff5f5 !important; }
+#caltrab-wrapper .msg-erro,
+.calculator-container .msg-erro { color: #dc2626; font-size: 0.85rem; margin-top: 5px; font-weight: 600; }
+#caltrab-wrapper .msg-erro:empty,
+.calculator-container .msg-erro:empty { display: none; }
+#caltrab-wrapper .calc-check-grupo,
+.calculator-container .calc-check-grupo { background: #f5f8fc; border: 1px solid #dce6f3; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+#caltrab-wrapper .calc-check-label,
+.calculator-container .calc-check-label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-weight: 700; color: #1A365D; }
+#caltrab-wrapper .calc-check,
+.calculator-container .calc-check { width: 20px; height: 20px; margin-top: 3px; accent-color: #2A4C80; flex-shrink: 0; }
+#caltrab-wrapper .calc-nota,
+.calculator-container .calc-nota { font-size: 0.85rem; color: #5b6b7c; margin-top: 10px; }
+
+#caltrab-wrapper .calc-aviso,
+.calculator-container .calc-aviso { border-radius: 10px; padding: 12px 16px; margin: 12px 0; font-size: 0.92rem; border-left: 4px solid; }
+#caltrab-wrapper .calc-aviso-info,
+.calculator-container .calc-aviso-info { background: #eef5ff; border-color: #2A4C80; color: #1A365D; }
+#caltrab-wrapper .calc-aviso-ok,
+.calculator-container .calc-aviso-ok { background: #e9fbf5; border-color: #059669; color: #065f46; }
+#caltrab-wrapper .calc-aviso-atencao,
+.calculator-container .calc-aviso-atencao { background: #fff8e6; border-color: #d97706; color: #7c4a03; }
+#caltrab-wrapper .calc-aviso ul,
+.calculator-container .calc-aviso ul { margin: 6px 0 0 0; padding-left: 20px; }
+
+/* Grade de marcações do cartão de ponto */
+#caltrab-wrapper .ponto-grade,
+.calculator-container .ponto-grade { margin: 18px 0 8px 0; border: 1px solid #dce6f3; border-radius: 10px; overflow: hidden; }
+#caltrab-wrapper .ponto-cab,
+#caltrab-wrapper .ponto-linha,
+.calculator-container .ponto-cab,
+.calculator-container .ponto-linha {
+  display: grid; grid-template-columns: 1.25fr 0.7fr repeat(5, 1fr); gap: 10px; align-items: center; padding: 10px 14px;
+}
+#caltrab-wrapper .calc-atalho,
+.calculator-container .calc-atalho { display: flex; gap: 10px; align-items: stretch; max-width: 360px; }
+#caltrab-wrapper .calc-atalho .calc-input,
+.calculator-container .calc-atalho .calc-input { max-width: 120px; text-align: center; }
+#caltrab-wrapper .calc-atalho .btn,
+.calculator-container .calc-atalho .btn { white-space: nowrap; }
+#caltrab-wrapper .ponto-cab,
+.calculator-container .ponto-cab { background: #1A365D; color: #fff; font-weight: 700; font-size: 0.85rem; }
+#caltrab-wrapper .ponto-linha,
+.calculator-container .ponto-linha { border-top: 1px solid #e3e9f2; background: #fff; }
+#caltrab-wrapper .ponto-linha:nth-child(odd),
+.calculator-container .ponto-linha:nth-child(odd) { background: #fafcff; }
+#caltrab-wrapper .ponto-linha.repouso,
+#caltrab-wrapper .ponto-linha.repouso:nth-child(odd),
+.calculator-container .ponto-linha.repouso,
+.calculator-container .ponto-linha.repouso:nth-child(odd) { background: #fff8e1; }
+#caltrab-wrapper .ponto-marcas,
+.calculator-container .ponto-marcas { display: flex; flex-direction: column; gap: 6px; }
+#caltrab-wrapper .valores-grid,
+.calculator-container .valores-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#caltrab-wrapper .valores-grid .result-tabela,
+.calculator-container .valores-grid .result-tabela { min-width: 0; font-size: 0.86rem; }
+#caltrab-wrapper .valores-grid .result-tabela td:first-child,
+.calculator-container .valores-grid .result-tabela td:first-child { white-space: normal; }
+#caltrab-wrapper .valores-grid .result-tabela td:nth-child(2),
+#caltrab-wrapper .valores-grid .result-tabela td:nth-child(3),
+.calculator-container .valores-grid .result-tabela td:nth-child(2),
+.calculator-container .valores-grid .result-tabela td:nth-child(3) { white-space: nowrap; }
+#caltrab-wrapper .valores-grid .result-tabela td:last-child,
+.calculator-container .valores-grid .result-tabela td:last-child { text-align: right; white-space: nowrap; }
+@media (max-width: 900px) {
+  #caltrab-wrapper .valores-grid,
+  .calculator-container .valores-grid { grid-template-columns: 1fr; }
+}
+#caltrab-wrapper .ponto-folga,
+.calculator-container .ponto-folga { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #1A365D; cursor: pointer; font-size: 0.88rem; }
+#caltrab-wrapper .ponto-folga .calc-check,
+.calculator-container .ponto-folga .calc-check { margin-top: 0; }
+#caltrab-wrapper .result-tabela tr.repouso td,
+.calculator-container .result-tabela tr.repouso td { background: #fff8e1; }
+#caltrab-wrapper .result-linha.destaque,
+.calculator-container .result-linha.destaque { background: #fff8e1; padding-left: 10px; padding-right: 10px; border-radius: 6px; }
+#caltrab-wrapper .ponto-data,
+.calculator-container .ponto-data { font-weight: 700; color: #1A365D; line-height: 1.3; }
+#caltrab-wrapper .ponto-data small,
+.calculator-container .ponto-data small { display: block; font-weight: 500; color: #5b6b7c; }
+#caltrab-wrapper .ponto-linha .calc-input,
+.calculator-container .ponto-linha .calc-input { text-align: center; padding: 9px 6px; min-height: 42px; }
+#caltrab-wrapper .ponto-rotulo,
+.calculator-container .ponto-rotulo { display: none; font-size: 0.75rem; color: #5b6b7c; font-weight: 600; margin-bottom: 3px; }
+#caltrab-wrapper .ponto-linha .msg-erro,
+.calculator-container .ponto-linha .msg-erro { grid-column: 1 / -1; margin-top: 0; }
+#caltrab-wrapper .ponto-vazio,
+.calculator-container .ponto-vazio { padding: 22px; text-align: center; color: #5b6b7c; background: #fafcff; }
+@media (max-width: 760px) {
+  #caltrab-wrapper .calc-linha,
+  .calculator-container .calc-linha { grid-template-columns: 1fr; gap: 0; }
+  #caltrab-wrapper .ponto-cab,
+  .calculator-container .ponto-cab { display: none; }
+  #caltrab-wrapper .ponto-linha,
+  .calculator-container .ponto-linha { grid-template-columns: 1fr 1fr; }
+  #caltrab-wrapper .ponto-linha .ponto-data,
+  #caltrab-wrapper .ponto-linha .ponto-marcas,
+  .calculator-container .ponto-linha .ponto-data,
+  .calculator-container .ponto-linha .ponto-marcas { grid-column: 1 / -1; flex-direction: row; gap: 18px; }
+  #caltrab-wrapper .ponto-rotulo,
+  .calculator-container .ponto-rotulo { display: block; }
+  #caltrab-wrapper .caltrab-secao,
+  .calculator-container .caltrab-secao { padding: 22px 18px; }
+}
+
+/* Botões */
+#caltrab-wrapper .btn-row,
+.calculator-container .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 6px 0; }
+#caltrab-wrapper .btn,
+.calculator-container .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 12px 22px;
+  font-size: 1rem; font-weight: 700; cursor: pointer; border: 2px solid transparent; font-family: inherit; line-height: 1.2;
+  min-height: 46px; transition: background 0.2s, color 0.2s, border-color 0.2s; text-decoration: none;
+}
+#caltrab-wrapper .btn-primary,
+.calculator-container .btn-primary { background: #1A365D; color: #fff !important; border-color: #1A365D; }
+#caltrab-wrapper .btn-primary:hover,
+.calculator-container .btn-primary:hover { background: #2A4C80; border-color: #2A4C80; }
+#caltrab-wrapper .btn-secondary,
+.calculator-container .btn-secondary { background: #fff; color: #1A365D !important; border-color: #1A365D; }
+#caltrab-wrapper .btn-secondary:hover,
+.calculator-container .btn-secondary:hover { background: #eef5ff; }
+#caltrab-wrapper .btn-row-acao,
+.calculator-container .btn-row-acao { background: #00b894; color: #fff !important; border-color: #00b894; }
+#caltrab-wrapper .btn-row-acao:hover,
+.calculator-container .btn-row-acao:hover { background: #00a383; border-color: #00a383; }
+#caltrab-wrapper .btn[disabled],
+.calculator-container .btn[disabled] { opacity: 0.6; cursor: wait; }
+
+/* ===== RESULTADO ===== */
+#caltrab-wrapper .result-block,
+.calculator-container .result-block { margin-top: 26px; border-top: 2px dashed #dce6f3; padding-top: 22px; }
+#caltrab-wrapper .result-oculto,
+.calculator-container .result-oculto { display: none; }
+#caltrab-wrapper .result-titulo,
+.calculator-container .result-titulo { color: #1A365D; font-size: 1.15rem; font-weight: 800; margin: 18px 0 10px 0; }
+#caltrab-wrapper .result-grid,
+.calculator-container .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#caltrab-wrapper .result-total,
+.calculator-container .result-total { background: #f5f8fc; border: 1px solid #dce6f3; border-radius: 10px; padding: 14px 16px; }
+#caltrab-wrapper .result-total.destaque,
+.calculator-container .result-total.destaque { background: #1A365D; border-color: #1A365D; }
+#caltrab-wrapper .result-total.destaque .result-total-label,
+#caltrab-wrapper .result-total.destaque .result-total-valor,
+.calculator-container .result-total.destaque .result-total-label,
+.calculator-container .result-total.destaque .result-total-valor { color: #fff; }
+#caltrab-wrapper .result-total-label,
+.calculator-container .result-total-label { font-size: 0.82rem; color: #5b6b7c; font-weight: 600; }
+#caltrab-wrapper .result-total-valor,
+.calculator-container .result-total-valor { font-size: 1.6rem; font-weight: 800; color: #1A365D; line-height: 1.2; }
+#caltrab-wrapper .result-total-valor small,
+.calculator-container .result-total-valor small { font-size: 0.8rem; font-weight: 600; opacity: 0.75; margin-left: 4px; }
+#caltrab-wrapper .result-tabela-wrap,
+.calculator-container .result-tabela-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #dce6f3; border-radius: 10px; }
+#caltrab-wrapper .result-tabela,
+.calculator-container .result-tabela { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 820px; margin: 0; }
+#caltrab-wrapper .result-tabela th,
+.calculator-container .result-tabela th { background: #1A365D; color: #fff; padding: 9px 8px; text-align: center; font-weight: 700; border: none; }
+#caltrab-wrapper .result-tabela td,
+.calculator-container .result-tabela td { padding: 8px; text-align: center; border-top: 1px solid #e3e9f2; color: #1f2933; }
+#caltrab-wrapper .result-tabela td:first-child,
+.calculator-container .result-tabela td:first-child { text-align: left; white-space: nowrap; }
+#caltrab-wrapper .result-tabela tr.destaque td,
+.calculator-container .result-tabela tr.destaque td { background: #e8f0fb; font-weight: 800; color: #1A365D; }
+#caltrab-wrapper .result-linha,
+.calculator-container .result-linha { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e3e9f2; }
+#caltrab-wrapper .result-label,
+.calculator-container .result-label { color: #44515f; }
+#caltrab-wrapper .result-valor,
+.calculator-container .result-valor { font-weight: 800; color: #1A365D; white-space: nowrap; }
+#caltrab-wrapper .result-nota,
+.calculator-container .result-nota { font-size: 0.85rem; color: #5b6b7c; margin-top: 12px; }
+@media (max-width: 760px) {
+  #caltrab-wrapper .result-grid,
+  .calculator-container .result-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== CAIXAS DIDÁTICAS ===== */
+#caltrab-wrapper .caixa-formula,
+.calculator-container .caixa-formula { background: #e9fbf5; border-radius: 8px; padding: 14px 16px; font-family: Consolas, 'Courier New', monospace; margin: 0 0 14px 0; color: #065f46; }
+#caltrab-wrapper .caixa-exemplo,
+.calculator-container .caixa-exemplo { background: #f5f8fc; border-left: 4px solid #2A4C80; border-radius: 8px; padding: 14px 18px; margin: 0 0 14px 0; }
+#caltrab-wrapper .caixa-ressalva,
+.calculator-container .caixa-ressalva { background: #fffbea; border-left: 4px solid #f0c040; border-radius: 8px; padding: 14px 18px; margin: 0 0 14px 0; }
+
+/* ===== BASE LEGAL ===== */
+#caltrab-wrapper .base-legal-section,
+.calculator-container .base-legal-section { background: #f5f8fc; border-left: 4px solid #1A365D; border-radius: 8px; padding: 24px; margin: 0 0 26px 0; }
+#caltrab-wrapper .base-legal-section h2,
+.calculator-container .base-legal-section h2 { color: #1A365D; font-size: 1.4rem; margin: 0 0 10px 0; font-weight: 800; }
+#caltrab-wrapper .base-legal-titulo,
+.calculator-container .base-legal-titulo { color: #1A365D; font-size: 1.05rem; margin: 18px 0 8px; }
+#caltrab-wrapper .base-legal-lista,
+.calculator-container .base-legal-lista { list-style: none; padding-left: 0; margin: 0; }
+#caltrab-wrapper .base-legal-lista li,
+.calculator-container .base-legal-lista li { padding: 6px 0 6px 20px; position: relative; }
+#caltrab-wrapper .base-legal-lista li::before,
+.calculator-container .base-legal-lista li::before { content: "\2197"; position: absolute; left: 0; color: #00b894; }
+#caltrab-wrapper .base-legal-lista a,
+.calculator-container .base-legal-lista a { color: #2A4C80; }
+#caltrab-wrapper .base-legal-nota,
+.calculator-container .base-legal-nota { font-size: 0.85rem; color: #5b6b7c; margin-top: 14px; }
+
+/* ===== FAQ ===== */
+#caltrab-wrapper .faq-item,
+.calculator-container .faq-item { border: 1px solid #dce6f3; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+#caltrab-wrapper .faq-pergunta,
+.calculator-container .faq-pergunta {
+  background: #e8f0fb; padding: 14px 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; font-weight: 700; color: #1A365D; margin: 0; font-size: 1rem;
+}
+#caltrab-wrapper .faq-pergunta:focus-visible,
+.calculator-container .faq-pergunta:focus-visible { outline: 3px solid #2A4C80; outline-offset: -3px; }
+#caltrab-wrapper .faq-seta,
+.calculator-container .faq-seta { transition: transform 0.3s; flex-shrink: 0; display: inline-flex; }
+#caltrab-wrapper .faq-pergunta.aberta .faq-seta,
+.calculator-container .faq-pergunta.aberta .faq-seta { transform: rotate(180deg); }
+#caltrab-wrapper .faq-resposta,
+.calculator-container .faq-resposta { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; background: #fff; }
+#caltrab-wrapper .faq-resposta-inner,
+.calculator-container .faq-resposta-inner { padding: 14px 18px; }
+#caltrab-wrapper .faq-resposta-inner p:last-child,
+.calculator-container .faq-resposta-inner p:last-child { margin-bottom: 0; }
+
+/* ===== QUIZ ===== */
+#caltrab-wrapper .quiz-section,
+.calculator-container .quiz-section { background: #f1fcf1; }
+#caltrab-wrapper .quiz-item,
+.calculator-container .quiz-item { background: #fff; border: 1px solid #dce6f3; border-radius: 10px; margin-bottom: 16px; overflow: hidden; }
+#caltrab-wrapper .quiz-pergunta,
+.calculator-container .quiz-pergunta { background: #e8f0fb; padding: 14px 18px; font-weight: 700; color: #1A365D; }
+#caltrab-wrapper .quiz-num,
+.calculator-container .quiz-num { color: #2A4C80; margin-right: 6px; }
+#caltrab-wrapper .quiz-nivel,
+.calculator-container .quiz-nivel { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; padding: 2px 10px; border-radius: 12px; margin-bottom: 6px; font-weight: 800; }
+#caltrab-wrapper .quiz-nivel-basica,
+.calculator-container .quiz-nivel-basica { background: #d1fae5; color: #065f46; }
+#caltrab-wrapper .quiz-nivel-intermediaria,
+.calculator-container .quiz-nivel-intermediaria { background: #fef3c7; color: #7c4a03; }
+#caltrab-wrapper .quiz-nivel-avancada,
+.calculator-container .quiz-nivel-avancada { background: #fee2e2; color: #991b1b; }
+#caltrab-wrapper .quiz-opcoes,
+.calculator-container .quiz-opcoes { display: grid; gap: 8px; padding: 14px 18px; }
+#caltrab-wrapper .quiz-opcao,
+.calculator-container .quiz-opcao {
+  padding: 12px; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; text-align: left; background: #fff; width: 100%;
+  color: #2d3436; font-family: inherit; font-size: 0.95rem; display: flex; gap: 10px; align-items: flex-start; line-height: 1.45;
+}
+#caltrab-wrapper .quiz-opcao:hover,
+.calculator-container .quiz-opcao:hover { background: #f5f8fc; border-color: #2A4C80; }
+#caltrab-wrapper .quiz-opcao[disabled],
+.calculator-container .quiz-opcao[disabled] { cursor: default; }
+#caltrab-wrapper .quiz-opcao.correta,
+.calculator-container .quiz-opcao.correta { background: #d1fae5 !important; border-color: #059669 !important; }
+#caltrab-wrapper .quiz-opcao.errada,
+.calculator-container .quiz-opcao.errada { background: #fee2e2 !important; border-color: #dc2626 !important; }
+#caltrab-wrapper .quiz-opcao-letra,
+.calculator-container .quiz-opcao-letra { font-weight: 800; color: #2A4C80; }
+#caltrab-wrapper .quiz-explicacao,
+.calculator-container .quiz-explicacao { display: none; margin: 0 18px 16px 18px; padding: 12px 14px; border-radius: 8px; background: #f5f8fc; font-size: 0.92rem; color: #1f2933; }
+#caltrab-wrapper .quiz-explicacao.visivel,
+.calculator-container .quiz-explicacao.visivel { display: block; }
+#caltrab-wrapper .quiz-explicacao-veredito,
+.calculator-container .quiz-explicacao-veredito { font-weight: 800; margin-right: 4px; }
+#caltrab-wrapper .quiz-resultado,
+.calculator-container .quiz-resultado { display: none; background: #1A365D; color: #fff; border-radius: 10px; padding: 16px 18px; font-weight: 600; }
+#caltrab-wrapper .quiz-resultado.visivel,
+.calculator-container .quiz-resultado.visivel { display: block; }
+/* Fix Astra: garantir cor visível do texto dos botões do quiz */
+#caltrab-wrapper .quiz-opcao,
+#caltrab-wrapper .quiz-opcao *,
+.calculator-container .quiz-opcao,
+.calculator-container .quiz-opcao * { color: #2d3436 !important; }
+#caltrab-wrapper .quiz-opcao .quiz-opcao-letra,
+.calculator-container .quiz-opcao .quiz-opcao-letra { color: #2A4C80 !important; }
+
+/* ===== FLASHCARDS (grade, máx. 3 colunas) ===== */
+#caltrab-wrapper .flashcard-grid,
+.calculator-container .flashcard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) {
+  #caltrab-wrapper .flashcard-grid,
+  .calculator-container .flashcard-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  #caltrab-wrapper .flashcard-grid,
+  .calculator-container .flashcard-grid { grid-template-columns: 1fr; }
+}
+#caltrab-wrapper .flashcard,
+.calculator-container .flashcard { perspective: 1000px; min-height: 230px; cursor: pointer; }
+#caltrab-wrapper .flashcard:focus-visible,
+.calculator-container .flashcard:focus-visible { outline: 3px solid #00b894; outline-offset: 3px; border-radius: 12px; }
+#caltrab-wrapper .flashcard-inner,
+.calculator-container .flashcard-inner { position: relative; width: 100%; height: 100%; min-height: 230px; transition: transform 0.6s; transform-style: preserve-3d; }
+#caltrab-wrapper .flashcard.virado .flashcard-inner,
+.calculator-container .flashcard.virado .flashcard-inner { transform: rotateY(180deg); }
+#caltrab-wrapper .flashcard-face,
+.calculator-container .flashcard-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px;
+  padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+}
+#caltrab-wrapper .flashcard-frente,
+.calculator-container .flashcard-frente { background: #2A4C80; color: #fff; }
+#caltrab-wrapper .flashcard-frente p,
+.calculator-container .flashcard-frente p { color: #fff; font-weight: 700; font-size: 1.05rem; margin: 0; line-height: 1.4; }
+#caltrab-wrapper .flashcard-verso,
+.calculator-container .flashcard-verso { background: #d9f7ee; color: #1f2933; transform: rotateY(180deg); }
+#caltrab-wrapper .flashcard-verso p,
+.calculator-container .flashcard-verso p { margin: 0; font-size: 0.93rem; line-height: 1.5; color: #1f2933; }
+#caltrab-wrapper .flashcard-tema,
+.calculator-container .flashcard-tema { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; color: #f0c040; }
+#caltrab-wrapper .flashcard-verso .flashcard-tema,
+.calculator-container .flashcard-verso .flashcard-tema { color: #065f46; }
+#caltrab-wrapper .flashcard-dica,
+.calculator-container .flashcard-dica { font-size: 0.78rem; color: rgba(255,255,255,0.75); margin-top: auto; }
+
+/* ===== E-E-A-T ===== */
+#caltrab-wrapper .caltrab-eat,
+.calculator-container .caltrab-eat { background: #1A365D; color: #fff; border-radius: 12px; padding: 28px 30px; margin: 0 0 26px 0; }
+#caltrab-wrapper .caltrab-eat h2,
+.calculator-container .caltrab-eat h2 { color: #fff; font-size: 1.4rem; margin: 0 0 10px 0; font-weight: 800; }
+#caltrab-wrapper .eat-intro,
+.calculator-container .eat-intro { color: rgba(255,255,255,0.85); margin: 0 0 18px 0; }
+#caltrab-wrapper .eat-grid,
+.calculator-container .eat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#caltrab-wrapper .eat-autor,
+.calculator-container .eat-autor { display: flex; gap: 16px; align-items: flex-start; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 16px; }
+#caltrab-wrapper .eat-avatar,
+.calculator-container .eat-avatar {
+  position: relative; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #2A4C80;
+  display: flex; align-items: center; justify-content: center; border: 2px solid #00b894;
+}
+#caltrab-wrapper .eat-iniciais,
+.calculator-container .eat-iniciais { font-weight: 800; font-size: 1.3rem; color: #fff; }
+#caltrab-wrapper .eat-foto,
+.calculator-container .eat-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#caltrab-wrapper .eat-nome,
+.calculator-container .eat-nome { font-weight: 800; font-size: 1.05rem; color: #fff; margin: 0; }
+#caltrab-wrapper .eat-oab,
+.calculator-container .eat-oab { color: #00b894; font-weight: 700; font-size: 0.88rem; margin: 2px 0 6px 0; }
+#caltrab-wrapper .eat-bio,
+.calculator-container .eat-bio { color: rgba(255,255,255,0.85); font-size: 0.9rem; margin: 0; line-height: 1.55; }
+#caltrab-wrapper .caltrab-eat .eat-rodape,
+.calculator-container .caltrab-eat .eat-rodape { margin: 18px 0 0 0; font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+@media (max-width: 760px) {
+  #caltrab-wrapper .eat-grid,
+  .calculator-container .eat-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== FEEDBACK E COMPARTILHAMENTO ===== */
+#caltrab-wrapper .feedback-section,
+.calculator-container .feedback-section { text-align: center; }
+#caltrab-wrapper .feedback-pergunta,
+.calculator-container .feedback-pergunta { font-weight: 800; color: #1A365D; font-size: 1.2rem; margin: 0 0 14px 0; }
+#caltrab-wrapper .feedback-botoes,
+.calculator-container .feedback-botoes { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; transition: opacity 0.4s; }
+#caltrab-wrapper .feedback-btn,
+.calculator-container .feedback-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 8px; border: 2px solid #1A365D;
+  background: #fff; color: #1A365D !important; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.98rem;
+}
+#caltrab-wrapper .feedback-btn:hover,
+.calculator-container .feedback-btn:hover { background: #eef5ff; }
+#caltrab-wrapper .feedback-resposta,
+.calculator-container .feedback-resposta { display: none; opacity: 0; transition: opacity 0.5s; max-width: 720px; margin: 0 auto; text-align: left; border-radius: 10px; padding: 16px 18px; }
+#caltrab-wrapper .feedback-resposta.visivel,
+.calculator-container .feedback-resposta.visivel { display: block; }
+#caltrab-wrapper .feedback-resposta.positiva,
+.calculator-container .feedback-resposta.positiva { background: #e9fbf5; border-left: 4px solid #00b894; }
+#caltrab-wrapper .feedback-resposta.negativa,
+.calculator-container .feedback-resposta.negativa { background: #fff8e6; border-left: 4px solid #f0c040; }
+#caltrab-wrapper .feedback-cross,
+.calculator-container .feedback-cross { margin: 8px 0 0 0; padding-left: 20px; }
+#caltrab-wrapper .share-block,
+.calculator-container .share-block { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e3e9f2; }
+#caltrab-wrapper .share-titulo,
+.calculator-container .share-titulo { font-weight: 700; color: #1A365D; margin: 0 0 10px 0; }
+#caltrab-wrapper .share-botoes,
+.calculator-container .share-botoes { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+#caltrab-wrapper .share-btn,
+.calculator-container .share-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; color: #fff !important;
+  text-decoration: none !important; font-weight: 700; font-size: 0.92rem;
+}
+#caltrab-wrapper .share-facebook,
+.calculator-container .share-facebook { background: #1877f2; }
+#caltrab-wrapper .share-linkedin,
+.calculator-container .share-linkedin { background: #0a66c2; }
+#caltrab-wrapper .share-whatsapp,
+.calculator-container .share-whatsapp { background: #128c4b; }
+
+/* ===== RELACIONADAS ===== */
+#caltrab-wrapper .relacionadas-grid,
+.calculator-container .relacionadas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#caltrab-wrapper .relacionadas-card,
+.calculator-container .relacionadas-card {
+  display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid #dce6f3; border-radius: 10px;
+  text-decoration: none !important; background: #fafcff; transition: border-color 0.2s, transform 0.2s;
+}
+#caltrab-wrapper .relacionadas-card:hover,
+.calculator-container .relacionadas-card:hover { border-color: #2A4C80; transform: translateY(-2px); }
+#caltrab-wrapper .relacionadas-ico,
+.calculator-container .relacionadas-ico { color: #2A4C80; flex-shrink: 0; }
+#caltrab-wrapper .relacionadas-titulo,
+.calculator-container .relacionadas-titulo { display: block; font-weight: 700; color: #1A365D; line-height: 1.35; }
+#caltrab-wrapper .relacionadas-serie,
+.calculator-container .relacionadas-serie { display: block; font-size: 0.8rem; color: #5b6b7c; margin-top: 3px; }
+@media (max-width: 900px) {
+  #caltrab-wrapper .relacionadas-grid,
+  .calculator-container .relacionadas-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  #caltrab-wrapper .relacionadas-grid,
+  .calculator-container .relacionadas-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== BLOCO DE CONVERSÃO — semanal gratuita x mensal completa ===== */
+#caltrab-wrapper .conversao-section,
+.calculator-container .conversao-section {
+  background: radial-gradient(ellipse at 75% 15%, #1e3a5f 0%, #0d1f35 60%, #0a1828 100%);
+  color: #fff; border-radius: 12px; padding: 34px 30px 30px; margin: 0 0 25px 0;
+  box-shadow: 0 8px 25px rgba(26, 54, 93, 0.25); overflow: hidden; position: relative;
+}
+#caltrab-wrapper .conversao-section::before,
+.calculator-container .conversao-section::before {
+  content: ""; position: absolute; top: -70px; right: -70px; width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(100,160,255,0.10) 0%, transparent 70%); pointer-events: none;
+}
+#caltrab-wrapper .conversao-interno,
+.calculator-container .conversao-interno { position: relative; z-index: 1; }
+#caltrab-wrapper .conversao-selo,
+.calculator-container .conversao-selo {
+  display: inline-block; background: #f0c040; color: #0d1f35; font-size: 11.5px; font-weight: 800;
+  letter-spacing: 1.4px; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; margin-bottom: 16px;
+}
+#caltrab-wrapper .conversao-section .conversao-titulo,
+.calculator-container .conversao-section .conversao-titulo {
+  font-size: clamp(21px, 3vw, 29px); font-weight: 800; line-height: 1.2; color: #fff;
+  margin: 0 0 12px 0; letter-spacing: -0.4px; border: none; padding: 0;
+}
+#caltrab-wrapper .conversao-texto,
+.calculator-container .conversao-texto {
+  color: rgba(255,255,255,0.80); max-width: 760px; margin: 0 0 24px 0; line-height: 1.65; font-size: 15px;
+}
+#caltrab-wrapper .conversao-rolagem,
+.calculator-container .conversao-rolagem { overflow-x: auto; margin-bottom: 24px; }
+#caltrab-wrapper .conversao-tabela,
+.calculator-container .conversao-tabela {
+  width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px;
+}
+#caltrab-wrapper .conversao-tabela th,
+.calculator-container .conversao-tabela th {
+  color: #f0c040; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+  text-align: center; padding: 0 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+#caltrab-wrapper .conversao-tabela th:first-child,
+.calculator-container .conversao-tabela th:first-child { text-align: left; }
+#caltrab-wrapper .conversao-tabela th:nth-child(2),
+#caltrab-wrapper .conversao-tabela td:nth-child(2),
+#caltrab-wrapper .conversao-tabela th:nth-child(3),
+#caltrab-wrapper .conversao-tabela td:nth-child(3),
+.calculator-container .conversao-tabela th:nth-child(2),
+.calculator-container .conversao-tabela td:nth-child(2),
+.calculator-container .conversao-tabela th:nth-child(3),
+.calculator-container .conversao-tabela td:nth-child(3) { width: 148px; }
+#caltrab-wrapper .conversao-tabela td,
+.calculator-container .conversao-tabela td {
+  padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.09);
+  color: rgba(255,255,255,0.88); text-align: center; vertical-align: top;
+}
+#caltrab-wrapper .conversao-tabela td:first-child,
+.calculator-container .conversao-tabela td:first-child { text-align: left; line-height: 1.45; }
+#caltrab-wrapper .conversao-grupo td,
+.calculator-container .conversao-grupo td {
+  color: rgba(255,255,255,0.55); font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; padding-top: 20px; border-bottom: none; text-align: left;
+}
+#caltrab-wrapper .conversao-valor,
+.calculator-container .conversao-valor { color: rgba(255,255,255,0.78); font-size: 13px; }
+#caltrab-wrapper .conversao-sim,
+.calculator-container .conversao-sim { color: #00d9a8; display: inline-flex; }
+#caltrab-wrapper .conversao-nao,
+.calculator-container .conversao-nao { color: rgba(255,255,255,0.30); font-weight: 700; }
+#caltrab-wrapper .conversao-oculto,
+.calculator-container .conversao-oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+#caltrab-wrapper .conversao-acoes,
+.calculator-container .conversao-acoes { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+#caltrab-wrapper .conversao-botao,
+.calculator-container .conversao-botao {
+  display: inline-flex; align-items: center; gap: 9px; background: #00b894; color: #fff !important;
+  text-decoration: none !important; font-weight: 700; font-size: 15px; padding: 13px 26px;
+  border-radius: 9px; transition: filter 0.2s, transform 0.2s;
+}
+#caltrab-wrapper .conversao-botao:hover,
+.calculator-container .conversao-botao:hover { filter: brightness(1.08); transform: translateY(-1px); }
+#caltrab-wrapper .conversao-nota,
+.calculator-container .conversao-nota { color: rgba(255,255,255,0.62); font-size: 13px; margin: 0; }
+@media (max-width: 560px) {
+  #caltrab-wrapper .conversao-section,
+  .calculator-container .conversao-section { padding: 26px 16px 24px; }
+  /* No celular a tabela cabe inteira: sem rolagem lateral, a coluna da versão
+     completa — que é o ponto do bloco — não pode ficar fora da tela. */
+  #caltrab-wrapper .conversao-tabela,
+  .calculator-container .conversao-tabela { font-size: 12.5px; min-width: 0; }
+  #caltrab-wrapper .conversao-tabela th,
+  .calculator-container .conversao-tabela th { font-size: 10.5px; padding: 0 4px 8px; letter-spacing: 0.3px; }
+  #caltrab-wrapper .conversao-tabela td,
+  .calculator-container .conversao-tabela td { padding: 8px 4px; }
+  #caltrab-wrapper .conversao-tabela th:nth-child(2),
+  #caltrab-wrapper .conversao-tabela td:nth-child(2),
+  #caltrab-wrapper .conversao-tabela th:nth-child(3),
+  #caltrab-wrapper .conversao-tabela td:nth-child(3),
+  .calculator-container .conversao-tabela th:nth-child(2),
+  .calculator-container .conversao-tabela td:nth-child(2),
+  .calculator-container .conversao-tabela th:nth-child(3),
+  .calculator-container .conversao-tabela td:nth-child(3) { width: 58px; }
+  #caltrab-wrapper .conversao-valor,
+  .calculator-container .conversao-valor { font-size: 11.5px; }
+  #caltrab-wrapper .conversao-botao,
+  .calculator-container .conversao-botao { width: 100%; justify-content: center; }
+}
+
+/* ===== RODAPÉ ===== */
+#caltrab-wrapper .caltrab-footer,
+.calculator-container .caltrab-footer { background: #1A365D; color: rgba(255,255,255,0.85); border-radius: 12px; padding: 30px; margin: 0 0 30px 0; }
+#caltrab-wrapper .footer-grid,
+.calculator-container .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+#caltrab-wrapper .footer-titulo,
+.calculator-container .footer-titulo { color: #fff; font-weight: 800; font-size: 1.05rem; margin: 0 0 10px 0; }
+#caltrab-wrapper .footer-col p,
+.calculator-container .footer-col p { margin: 0 0 8px 0; font-size: 0.9rem; }
+#caltrab-wrapper .footer-link,
+.calculator-container .footer-link { display: block; color: #9fd8ff !important; text-decoration: none; font-size: 0.9rem; margin-bottom: 6px; }
+#caltrab-wrapper .footer-link:hover,
+.calculator-container .footer-link:hover { text-decoration: underline; }
+#caltrab-wrapper .footer-oab,
+.calculator-container .footer-oab { color: #00b894; font-weight: 600; }
+#caltrab-wrapper .footer-aviso,
+.calculator-container .footer-aviso { font-size: 0.85rem; line-height: 1.55; }
+#caltrab-wrapper .footer-copy,
+.calculator-container .footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.65); margin-top: 10px; }
+@media (max-width: 760px) {
+  #caltrab-wrapper .footer-grid,
+  .calculator-container .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== VOLTAR AO TOPO ===== */
+#caltrab-wrapper .scroll-top,
+.calculator-container .scroll-top {
+  position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: none; background: #1A365D;
+  color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s; z-index: 999; padding: 0;
+}
+#caltrab-wrapper .scroll-top.visivel,
+.calculator-container .scroll-top.visivel { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* ===== MODO ESCURO (escopado no wrapper) ===== */
+#caltrab-wrapper.dark-mode { color: #e6edf5; }
+#caltrab-wrapper.dark-mode .caltrab-secao { background: #16202c; border-color: #2a3a4f; box-shadow: none; }
+#caltrab-wrapper.dark-mode .caltrab-secao h2,
+#caltrab-wrapper.dark-mode .calc-label,
+#caltrab-wrapper.dark-mode .ponto-data,
+#caltrab-wrapper.dark-mode .result-titulo,
+#caltrab-wrapper.dark-mode .result-total-valor,
+#caltrab-wrapper.dark-mode .result-valor,
+#caltrab-wrapper.dark-mode .feedback-pergunta,
+#caltrab-wrapper.dark-mode .share-titulo,
+#caltrab-wrapper.dark-mode .relacionadas-titulo,
+#caltrab-wrapper.dark-mode .calc-check-label,
+#caltrab-wrapper.dark-mode .base-legal-section h2,
+#caltrab-wrapper.dark-mode .base-legal-titulo { color: #e6edf5; }
+#caltrab-wrapper.dark-mode .caltrab-secao h3 { color: #9fc3ff; }
+#caltrab-wrapper.dark-mode .caltrab-secao a,
+#caltrab-wrapper.dark-mode .base-legal-lista a { color: #9fc3ff; }
+#caltrab-wrapper.dark-mode .calc-intro,
+#caltrab-wrapper.dark-mode .calc-ajuda,
+#caltrab-wrapper.dark-mode .calc-nota,
+#caltrab-wrapper.dark-mode .result-nota,
+#caltrab-wrapper.dark-mode .result-label,
+#caltrab-wrapper.dark-mode .result-total-label,
+#caltrab-wrapper.dark-mode .ponto-data small,
+#caltrab-wrapper.dark-mode .ponto-rotulo,
+#caltrab-wrapper.dark-mode .relacionadas-serie,
+#caltrab-wrapper.dark-mode .base-legal-nota { color: #a9b8c9; }
+#caltrab-wrapper.dark-mode .calc-input,
+#caltrab-wrapper.dark-mode .calc-select { background: #0f1823; border-color: #34465d; color: #e6edf5; }
+#caltrab-wrapper.dark-mode .calc-input:focus,
+#caltrab-wrapper.dark-mode .calc-select:focus { background: #13202e; }
+#caltrab-wrapper.dark-mode .calc-check-grupo,
+#caltrab-wrapper.dark-mode .result-total,
+#caltrab-wrapper.dark-mode .base-legal-section,
+#caltrab-wrapper.dark-mode .caixa-exemplo,
+#caltrab-wrapper.dark-mode .relacionadas-card,
+#caltrab-wrapper.dark-mode .ponto-vazio { background: #1b2735; border-color: #2a3a4f; color: #e6edf5; }
+#caltrab-wrapper.dark-mode .caixa-ressalva { background: #2a2512; color: #f3e6bd; }
+#caltrab-wrapper.dark-mode .caixa-formula { background: #10302a; color: #b8f0dc; }
+#caltrab-wrapper.dark-mode .ponto-grade,
+#caltrab-wrapper.dark-mode .result-tabela-wrap { border-color: #2a3a4f; }
+#caltrab-wrapper.dark-mode .ponto-linha,
+#caltrab-wrapper.dark-mode .ponto-linha:nth-child(odd) { background: #16202c; border-color: #2a3a4f; }
+#caltrab-wrapper.dark-mode .result-tabela td { color: #e6edf5; border-color: #2a3a4f; }
+#caltrab-wrapper.dark-mode .result-tabela tr.destaque td { background: #233247; color: #fff; }
+#caltrab-wrapper.dark-mode .result-linha { border-color: #2a3a4f; }
+#caltrab-wrapper.dark-mode .calc-aviso-info { background: #15263d; color: #cfe0ff; }
+#caltrab-wrapper.dark-mode .calc-aviso-atencao { background: #2d2310; color: #f6dca5; }
+#caltrab-wrapper.dark-mode .calc-aviso-ok { background: #0f2a22; color: #b8f0dc; }
+#caltrab-wrapper.dark-mode .faq-item { border-color: #2a3a4f; }
+#caltrab-wrapper.dark-mode .ponto-linha.repouso,
+#caltrab-wrapper.dark-mode .ponto-linha.repouso:nth-child(odd),
+#caltrab-wrapper.dark-mode .result-tabela tr.repouso td,
+#caltrab-wrapper.dark-mode .result-linha.destaque { background: #2d2614; }
+#caltrab-wrapper.dark-mode .ponto-folga { color: #e6edf5; }
+#caltrab-wrapper.dark-mode .faq-pergunta { background: #1f3047; color: #e6edf5; }
+#caltrab-wrapper.dark-mode .calc-input-erro { background: #3a1818 !important; color: #ffd9d9; }
+#caltrab-wrapper.dark-mode .faq-resposta { background: #16202c; }
+#caltrab-wrapper.dark-mode .btn-secondary,
+#caltrab-wrapper.dark-mode .feedback-btn { background: #16202c; color: #e6edf5 !important; border-color: #9fc3ff; }
+#caltrab-wrapper.dark-mode .quiz-section { background: #f1fcf1; }
+#caltrab-wrapper.dark-mode .quiz-section h2 { color: #1A365D; }
+#caltrab-wrapper.dark-mode .quiz-section p { color: #1f2933; }
+#caltrab-wrapper.dark-mode .feedback-resposta.positiva { background: #0f2a22; color: #e6edf5; }
+#caltrab-wrapper.dark-mode .feedback-resposta.negativa { background: #2d2310; color: #e6edf5; }
+#caltrab-wrapper.dark-mode .share-block { border-color: #2a3a4f; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cartão de Ponto Semanal | CALTRAB",
+  "url": "https://caltrab.com/calculadoras/cartao-de-ponto-semanal/",
+  "description": "Cartão de ponto semanal: apure horas extras diurnas e noturnas, folgas e feriados, com hora noturna reduzida e o valor devido pelos dois métodos. Grátis.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "LegalApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "pt-BR",
+  "datePublished": "2026-11-22",
+  "dateModified": "2026-12-02",
+  "version": "2.2",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Gilberto Braga",
+    "identifier": "OAB/PR 111.943",
+    "jobTitle": "Advogado especializado em Direito do Trabalho",
+    "knowsAbout": [
+      "Direito do Trabalho",
+      "Cálculos trabalhistas",
+      "Auditoria trabalhista",
+      "Compliance trabalhista",
+      "Controle de jornada"
+    ],
+    "affiliation": {
+      "@type": "Organization",
+      "name": "CALTRAB",
+      "url": "https://caltrab.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CALTRAB",
+    "url": "https://caltrab.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O cartão de ponto é obrigatório em toda empresa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A obrigação legal alcança o estabelecimento com mais de 20 trabalhadores (art. 74, § 2º, da CLT). Abaixo disso o registro é facultativo, mas continua sendo a melhor prova da jornada. O § 4º do mesmo artigo admite o registro por exceção, em que só se anotam as horas fora da jornada regular, mediante acordo individual escrito, convenção ou acordo coletivo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como lançar no cartão de ponto uma jornada que passa da meia-noite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lance tudo na linha do dia em que a jornada começou. Uma entrada às 22h de segunda com saída às 6h é digitada na segunda: a ferramenta percebe que a saída é menor que a entrada e entende a virada do dia. O mesmo vale para o intervalo feito depois da meia-noite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Os minutos de atraso e de saída posterior podem ser desprezados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Até 5 minutos em cada marcação, com o máximo de 10 minutos por dia (art. 58, § 1º, da CLT). Ultrapassado esse limite, todo o tempo excedente é computado, e não só a diferença (Súmula 366 do TST). Esta calculadora não aplica a tolerância: se quiser usá-la, ajuste as marcações antes de calcular."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Troca de uniforme, café e higiene entram na jornada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de quem decide. Desde 11/11/2017, o art. 4º, § 2º, da CLT exclui do tempo à disposição as atividades particulares feitas por escolha própria, como alimentação, higiene pessoal e troca de roupa quando não há obrigação de trocar na empresa. Se a troca de uniforme é exigida no local, o tempo conta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que a base é a remuneração, e não só o salário-base?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A hora extra é calculada sobre a globalidade salarial: salário-base acrescido das parcelas salariais habituais, como adicional de insalubridade ou periculosidade, gratificação de função e comissões, conforme a Súmula 264 do TST. Parcelas indenizatórias, como vale-transporte e ajuda de custo, ficam fora. O adicional noturno é tratado à parte pela calculadora, pelos dois métodos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "E se o empregado trabalhar na folga ou no feriado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trabalho em dia de repouso sem folga compensatória é pago em dobro, sem prejuízo da remuneração do repouso (Súmula 146 do TST). Para o mensalista, a dobra paga o trabalho do dia além do salário. Na calculadora, você também pode tratar essas horas como extras a 100% ou somar dobra e extras, como fazem decisões que veem fatos geradores distintos; é o critério mais oneroso e não é pacífico."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quem trabalha 30 horas por semana pode fazer hora extra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No regime de tempo parcial de até 30 horas semanais, a lei não admite horas suplementares; elas só são permitidas no contrato de até 26 horas, com acréscimo máximo de 6 por semana (art. 58-A da CLT). Se o limite de 30 horas da calculadora corresponder a contrato de tempo parcial e aparecer extra, o resultado aponta irregularidade a corrigir na escala."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A prorrogação após as 5h vale também na escala 12x36?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Na 12x36 válida, o art. 59-A, parágrafo único, da CLT presume compensadas as prorrogações do trabalho noturno, embora o adicional e a hora reduzida continuem devidos entre 22h e 5h. Esta calculadora não contempla regimes excepcionais como a 12x36."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por quanto tempo guardar o cartão de ponto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CLT não fixa prazo próprio de guarda. Como o empregado pode cobrar horas extras até 2 anos depois do fim do contrato, alcançando os 5 anos anteriores à ação (art. 7º, XXIX, da Constituição e art. 11 da CLT), a prática segura é conservar os registros por todo o contrato e por pelo menos 2 anos após a rescisão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como informar no cartão de ponto uma jornada diferente em cada dia da semana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada linha da grade tem o campo \"Jornada prevista\", que funciona como o limite diário daquele dia. Escolha um dos modelos prontos de 44, 42, 40 ou 36 horas, ou use o atalho para repetir a mesma jornada em todos os dias sem folga, e depois ajuste o que for diferente. Se a soma dos dias não bater com o limite semanal escolhido, a calculadora avisa para você conferir a escala."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O intervalo suprimido entra nas férias, no 13º salário e no FGTS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para fatos a partir de 11/11/2017, a parcela tem natureza indenizatória (art. 71, § 4º, da CLT, na redação da Lei 13.467/2017) e não repercute em DSR, férias, 13º salário, aviso prévio nem FGTS. Por isso a calculadora mostra o intervalo em quadro separado das horas extras. Antes da Reforma, pagava-se o intervalo mínimo inteiro, com natureza salarial; como esta ferramenta apura semanas a partir de dezembro de 2026, só a regra atual se aplica."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Em qual semana começam a valer os novos limites da EC 141?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A emenda vale a partir de quarta-feira, 16/12/2026. Por segurança jurídica, o CALTRAB recomenda aplicar o limite de 42 horas e os dois repousos já na semana que contém essa data, iniciada no domingo 13/12 ou na segunda 14/12/2026. Semanas anteriores seguem o limite constitucional de 44 horas, e a calculadora avisa quando a semana escolhida é anterior à emenda."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CALTRAB",
+      "item": "https://caltrab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cartão de Ponto Semanal",
+      "item": "https://caltrab.com/calculadoras/cartao-de-ponto-semanal/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cartão de Ponto Semanal: Horas Normais, Extras e Noturnas",
+  "description": "Cartão de ponto semanal: apure horas extras diurnas e noturnas, folgas e feriados, com hora noturna reduzida e o valor devido pelos dois métodos. Grátis.",
+  "image": "https://caltrab.com/wp-content/uploads/2026/11/cartao-de-ponto-semanal-og.webp",
+  "inLanguage": "pt-BR",
+  "datePublished": "2026-11-22",
+  "dateModified": "2026-12-02",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://caltrab.com/calculadoras/cartao-de-ponto-semanal/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Gilberto Braga",
+    "identifier": "OAB/PR 111.943",
+    "jobTitle": "Advogado especializado em Direito do Trabalho",
+    "knowsAbout": [
+      "Direito do Trabalho",
+      "Cálculos trabalhistas",
+      "Auditoria trabalhista",
+      "Compliance trabalhista",
+      "Controle de jornada"
+    ],
+    "affiliation": {
+      "@type": "Organization",
+      "name": "CALTRAB",
+      "url": "https://caltrab.com"
+    }
+  },
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Flávia Braga",
+    "identifier": "OAB/PR 74.320",
+    "jobTitle": "Advogada, Mestre em Direito, Justiça e Desenvolvimento",
+    "knowsAbout": [
+      "Direito do Trabalho",
+      "Direito Previdenciário"
+    ],
+    "affiliation": {
+      "@type": "Organization",
+      "name": "CALTRAB",
+      "url": "https://caltrab.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CALTRAB",
+    "url": "https://caltrab.com"
+  }
+}
+</script>
+</head>
+<body>
+<div id="caltrab-wrapper" class="calculator-container">
+
+<header class="caltrab-header">
+  <div class="caltrab-header-inner">
+    <div class="header-actions">
+      <button type="button" id="js-dark-mode-toggle" aria-label="Alternar modo escuro" title="Alternar modo escuro">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button type="button" id="js-tutorial-btn" data-target="js-como-usar" aria-label="Como usar a calculadora" title="Como usar">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="caltrab-badge">Ferramentas do DP e RH</div>
+    <div class="caltrab-version-pill">Versão 2.2 — Atualizado em Dezembro/2026</div>
+    <h1 class="caltrab-titulo">Cartão de Ponto Semanal: Horas Normais, Extras e Noturnas</h1>
+    <p class="caltrab-subtitulo">Lance a jornada real de uma semana a partir de dezembro de 2026, com a jornada prevista de cada dia, e apure horas normais e extras, diurnas e noturnas, em dias comuns, folgas e feriados, o intervalo intrajornada suprimido, a hora noturna reduzida, a prorrogação da Súmula 60, II, do TST e o valor devido pelos dois métodos de cálculo da hora extra noturna.</p>
+    <div class="hero-stats" aria-label="Informações principais da calculadora">
+      <div class="hero-stat"><div class="hero-stat-value">22h às 5h</div><div class="hero-stat-label">período noturno urbano (art. 73, § 2º, da CLT)</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">52min30s</div><div class="hero-stat-label">hora noturna reduzida (art. 73, § 1º)</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">Súmula 60, II</div><div class="hero-stat-label">prorrogação após as 5h, em três modos</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">1,80 ou 1,60</div><div class="hero-stat-label">hora extra noturna pelos dois métodos (OJ 97)</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="caltrab-secao calc-section" id="js-calculadora" aria-labelledby="js-titulo-calc">
+  <h2 id="js-titulo-calc" class="sec-titulo">
+    <svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="13"/><rect x="2" y="2" width="6" height="8" rx="1"/><line x1="4" y1="5" x2="6" y2="5"/><line x1="4" y1="7" x2="6" y2="7"/></svg>
+    Calculadora do cartão de ponto semanal
+  </h2>
+  <p class="calc-intro" id="js-como-usar"><strong>Como usar:</strong> escolha uma data da semana e o dia em que ela começa, escolha um modelo de jornada ou informe a <strong>jornada prevista de cada dia</strong>, o limite semanal e, se quiser os valores, a remuneração. Marque os <strong>dois dias de folga</strong> e os feriados e digite as marcações reais de cada dia (hh:mm). Saída e retorno do intervalo no mesmo horário significam trabalho direto. Jornada que passa da meia-noite é lançada no dia da entrada.</p>
+
+  <div class="calc-linha">
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-data">Data de referência</label>
+      <input type="date" id="js-data" class="calc-input" min="2026-12-01" max="2099-12-31">
+      <span class="calc-ajuda">Qualquer dia da semana a apurar, de 01/12/2026 em diante.</span>
+      <div class="msg-erro" id="js-erro-data" role="alert"></div>
+    </div>
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-inicio-semana">A semana começa na</label>
+      <select id="js-inicio-semana" class="calc-select">
+        <option value="1" selected>Segunda-feira (segunda a domingo)</option>
+        <option value="0">Domingo (domingo a sábado)</option>
+      </select>
+      <span class="calc-ajuda">Use a semana adotada pela empresa ou pela norma coletiva.</span>
+    </div>
+  </div>
+
+  <div class="calc-linha">
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-modelo-jornada">Modelo de jornada</label>
+      <select id="js-modelo-jornada" class="calc-select">
+        <option value="" selected>Personalizada (preencher dia a dia)</option>
+        <option value="m44a">44h — 8h de segunda a sexta + 4h no sábado</option>
+        <option value="m44b">44h — 8h48 de segunda a sexta (sábado compensado)</option>
+        <option value="m42a">42h — 8h24 de segunda a sexta</option>
+        <option value="m42b">42h — 8h30 de segunda a quinta + 8h na sexta</option>
+        <option value="m42c">42h — 8h de segunda a quarta + 9h na quinta e na sexta</option>
+        <option value="m40">40h — 8h de segunda a sexta</option>
+        <option value="m36">36h — 7h12 de segunda a sexta</option>
+      </select>
+      <span class="calc-ajuda">Preenche a jornada prevista de cada dia na grade e o limite semanal. Depois você pode ajustar qualquer dia.</span>
+    </div>
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-limite-semanal">Limite semanal</label>
+      <select id="js-limite-semanal" class="calc-select">
+        <option value="">Selecione</option>
+        <option value="30">30 horas</option>
+        <option value="36">36 horas</option>
+        <option value="40">40 horas</option>
+        <option value="42">42 horas</option>
+        <option value="44">44 horas (semanas anteriores à EC 141/2026)</option>
+      </select>
+      <span class="calc-ajuda">Jornada semanal contratual ou da norma coletiva. A calculadora avisa quando a soma das jornadas previstas não fecha com ele.</span>
+      <div class="msg-erro" id="js-erro-limite-semanal" role="alert"></div>
+    </div>
+  </div>
+
+  <div class="calc-grupo">
+    <label class="calc-label" for="js-jornada-todos">Mesma jornada prevista em todos os dias sem folga (atalho)</label>
+    <div class="calc-atalho">
+      <input type="text" id="js-jornada-todos" class="calc-input caltrab-hora" inputmode="numeric" maxlength="5" placeholder="08:00" autocomplete="off">
+      <button type="button" id="js-btn-jornada-todos" class="btn btn-secondary">Aplicar na grade</button>
+    </div>
+    <span class="calc-ajuda">A jornada prevista é o limite diário de cada dia: o que passar dela é hora extra. Use 00:00 no dia sem jornada prevista, como o sábado compensado.</span>
+    <div class="msg-erro" id="js-erro-jornada-todos" role="alert"></div>
+  </div>
+
+  <div class="calc-linha">
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-remuneracao">Remuneração mensal (R$) — opcional</label>
+      <input type="text" id="js-remuneracao" class="calc-input" inputmode="decimal" placeholder="Ex.: 3.500,00" autocomplete="off">
+      <span class="calc-ajuda">Salário-base mais as parcelas salariais habituais que integram a base da hora extra (Súmula 264 do TST). Em branco, a calculadora mostra só as horas.</span>
+      <div class="msg-erro" id="js-erro-remuneracao" role="alert"></div>
+    </div>
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-divisor">Divisor</label>
+      <select id="js-divisor" class="calc-select">
+        <option value="auto" selected>Pelo limite semanal (44h = 220 · 42h = 210 · 40h = 200 · 36h = 180 · 30h = 150)</option>
+        <option value="220">220 (fixado em norma coletiva)</option>
+        <option value="personalizado">Outro divisor da norma coletiva</option>
+      </select>
+      <div class="result-oculto" id="js-divisor-grupo">
+        <input type="text" id="js-divisor-valor" class="calc-input" inputmode="decimal" placeholder="Ex.: 190" autocomplete="off" aria-label="Divisor personalizado">
+      </div>
+      <div class="msg-erro" id="js-erro-divisor" role="alert"></div>
+    </div>
+  </div>
+
+  <div class="calc-linha">
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-adicional-he">Adicional de horas extras (dias comuns)</label>
+      <select id="js-adicional-he" class="calc-select">
+        <option value="50" selected>50%</option><option value="55">55%</option><option value="60">60%</option><option value="65">65%</option>
+        <option value="70">70%</option><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option>
+        <option value="90">90%</option><option value="95">95%</option><option value="100">100%</option>
+      </select>
+      <span class="calc-ajuda">Mínimo constitucional de 50% ou o percentual da norma coletiva. Em folgas e feriados, a calculadora aplica 100%.</span>
+    </div>
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-adicional-noturno">Adicional noturno</label>
+      <select id="js-adicional-noturno" class="calc-select">
+        <option value="20" selected>20%</option><option value="25">25%</option><option value="30">30%</option><option value="35">35%</option>
+        <option value="40">40%</option><option value="45">45%</option><option value="50">50%</option>
+      </select>
+      <span class="calc-ajuda">Mínimo de 20% (art. 73 da CLT) ou o percentual da norma coletiva.</span>
+    </div>
+  </div>
+
+  <div class="calc-linha">
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-adicional-intervalo">Adicional do intervalo intrajornada suprimido</label>
+      <select id="js-adicional-intervalo" class="calc-select">
+        <option value="50" selected>50%</option><option value="55">55%</option><option value="60">60%</option><option value="65">65%</option><option value="70">70%</option><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option><option value="95">95%</option><option value="100">100%</option>
+      </select>
+      <span class="calc-ajuda">Mínimo de 50% sobre a hora normal (art. 71, § 4º, da CLT). Percentual maior só se previsto em norma coletiva.</span>
+    </div>
+    <div class="calc-grupo">
+      <label class="calc-label" for="js-sumula118">Intervalo maior que o máximo legal</label>
+      <select id="js-sumula118" class="calc-select">
+        <option value="aplicar" selected>Contar o excesso como tempo de trabalho (Súmula 118 do TST)</option>
+        <option value="nao">Há acordo escrito ou norma coletiva prevendo o intervalo maior</option>
+      </select>
+      <span class="calc-ajuda">Máximo sem previsão: nenhum intervalo em jornada de até 4h, 15 minutos acima de 4h até 6h e 2 horas acima de 6h, medidos pela jornada efetivamente trabalhada.</span>
+    </div>
+  </div>
+
+  <div class="calc-check-grupo">
+    <label class="calc-check-label" for="js-reducao">
+      <input type="checkbox" id="js-reducao" class="calc-check" checked>
+      <span>Aplicar a hora noturna reduzida (52min30s)</span>
+    </label>
+    <span class="calc-ajuda">Ligada, cada hora de relógio entre 22h e 5h vale 1h08min34s (fator 8/7), conforme o art. 73, § 1º, da CLT. Desligue só se houver norma coletiva válida que troque a redução por adicional maior.</span>
+  </div>
+
+  <div class="calc-grupo">
+    <label class="calc-label" for="js-prorrogacao">Prorrogação do horário noturno após as 5h (Súmula 60, II, do TST)</label>
+    <select id="js-prorrogacao" class="calc-select">
+      <option value="recomendacao" selected>Seguir a recomendação da ferramenta</option>
+      <option value="aplicar">Aplicar sempre que a jornada noturna passar das 5h</option>
+      <option value="nao">Não aplicar</option>
+    </select>
+    <span class="calc-ajuda">O TST nunca fixou percentual mínimo de jornada noturna nem horário-limite de entrada: o critério é a jornada predominantemente noturna. Para recomendar, a ferramenta usa um <strong>critério interno de triagem</strong>: mais da metade do tempo trabalhado no dia entre 22h e 5h. A decisão é sua. O Tema 92 do TST, sobre jornadas que não cobrem todo o período noturno, aguarda tese.</span>
+  </div>
+
+  <div class="calc-grupo">
+    <label class="calc-label" for="js-trabalho-folga">Trabalho em folga ou feriado</label>
+    <select id="js-trabalho-folga" class="calc-select">
+      <option value="dobra" selected>Pagamento do dia em dobro</option>
+      <option value="he100">Pagamento como horas extras a 100%</option>
+      <option value="ambos">Dia em dobro e horas extras a 100%</option>
+    </select>
+    <span class="calc-ajuda">Vale para folgas e feriados marcados na grade que tiverem marcações. As horas extras desses dias têm adicional de 100%; a dobra é a remuneração ÷ 30 × 2 por dia. As horas ficam fora dos limites diário e semanal, para não serem pagas também como extra comum.</span>
+  </div>
+
+  <div class="ponto-grade" id="js-ponto-grade">
+    <div class="ponto-cab" aria-hidden="true">
+      <span>Data e dia</span><span>Folga / Feriado</span><span>Jornada prevista</span><span>Entrada</span><span>Saída p/ intervalo</span><span>Retorno do intervalo</span><span>Saída</span>
+    </div>
+    <div id="js-ponto-linhas">
+      <div class="ponto-vazio">Escolha a data de referência para montar a semana.</div>
+    </div>
+  </div>
+  <div class="msg-erro" id="js-erro-folgas" role="alert"></div>
+  <p class="calc-nota">Marque os dois dias de folga (repouso) da semana; em semanas anteriores à EC 141/2026, uma ou duas. Feriado em dia de trabalho reduz o limite semanal pela jornada prevista desse dia. Horários em formato 24 horas. Sem intervalo, deixe saída e retorno em branco ou repita o mesmo horário.</p>
+
+  <div class="btn-row">
+    <button type="button" id="js-btn-calcular" class="btn btn-primary">
+      <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+      Calcular
+    </button>
+    <button type="button" id="js-btn-replicar" class="btn btn-secondary">
+      <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+      Repetir o 1º dia nos dias úteis
+    </button>
+    <button type="button" id="js-btn-limpar" class="btn btn-secondary">
+      <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7"/><polyline points="3 7 3 13 9 13"/></svg>
+      Limpar
+    </button>
+  </div>
+  <div class="msg-erro" id="js-erro-geral" role="alert"></div>
+
+  <div class="result-block result-oculto" id="js-resultado" aria-live="polite">
+    <div class="result-titulo" id="js-resultado-titulo">Resultado da semana</div>
+    <div class="result-grid">
+      <div class="result-total destaque"><div class="result-total-label">Horas trabalhadas</div><div class="result-total-valor" id="js-r-trab">—</div></div>
+      <div class="result-total"><div class="result-total-label">Normais diurnas</div><div class="result-total-valor" id="js-r-nd">—</div></div>
+      <div class="result-total"><div class="result-total-label">Normais noturnas</div><div class="result-total-valor" id="js-r-nn">—</div></div>
+      <div class="result-total"><div class="result-total-label">Extras diurnas</div><div class="result-total-valor" id="js-r-hd">—</div></div>
+      <div class="result-total"><div class="result-total-label">Extras noturnas</div><div class="result-total-valor" id="js-r-hn">—</div></div>
+      <div class="result-total"><div class="result-total-label">Horas em prorrogação (já incluídas nas noturnas)</div><div class="result-total-valor" id="js-r-prorrog">—</div></div>
+    </div>
+
+    <div class="result-titulo">Apuração dia a dia</div>
+    <div class="result-tabela-wrap">
+      <table class="result-tabela" id="js-tabela">
+        <thead>
+          <tr><th>Data</th><th>Marcações</th><th>Trabalhadas</th><th>Normais diurnas</th><th>Normais noturnas</th><th>Extras diurnas</th><th>Extras noturnas</th><th>Folga / feriado</th><th>Intervalo suprimido</th><th>Prorrogação</th></tr>
+        </thead>
+        <tbody id="js-tabela-corpo"></tbody>
+      </table>
+    </div>
+
+    <div class="result-titulo">Composição das horas extras e do intervalo</div>
+    <div id="js-composicao"></div>
+
+    <div id="js-valores"></div>
+
+    <div id="js-avisos"></div>
+
+    <p class="result-nota">Valores em horas e minutos, arredondados ao minuto em cada categoria; os totais somam os valores exibidos. As extras de cada dia são as horas que passam da jornada prevista; o excesso semanal é retirado das últimas horas normais da semana. As horas trabalhadas em folga ou feriado aparecem só na coluna própria e no quadro de folgas. O intervalo suprimido é apurado à parte e não se compensa com as horas extras. O descanso entre jornadas (art. 66) aparece só como ponto de atenção. A ferramenta não apura reflexos em DSR nem a tolerância de minutos (art. 58, § 1º, da CLT).</p>
+
+    <div class="btn-row" id="js-exportar-linha">
+      <button type="button" id="js-btn-pdf" class="btn btn-row-acao">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar PDF
+      </button>
+      <button type="button" id="js-btn-excel" class="btn btn-row-acao">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar Excel
+      </button>
+    </div>
+    <div class="calc-aviso calc-aviso-info result-oculto" id="js-exportar-status" role="status"></div>
+    <div class="msg-erro" id="js-erro-exportar" role="alert"></div>
+  </div>
+</section>
+
+<section class="conversao-section" aria-labelledby="js-titulo-conversao">
+  <div class="conversao-interno">
+    <div class="conversao-selo">Versão completa</div>
+    <h2 class="conversao-titulo" id="js-titulo-conversao">Precisa fechar o mês inteiro?</h2>
+    <p class="conversao-texto">Esta página apura uma semana. O <strong>Cartão de Ponto Mensal</strong> roda o
+      mesmo motor de cálculo sobre o período de fechamento da empresa — do dia 01 ao último dia, ou fechando no
+      dia 20, no dia 25, no que a folha usar — e ainda aponta os riscos de jornada que o cartão revela.</p>
+
+    <div class="conversao-rolagem">
+      <table class="conversao-tabela">
+        <thead>
+          <tr><th scope="col">Recurso</th><th scope="col">Semanal<br>(esta página)</th><th scope="col">Mensal<br>(completa)</th></tr>
+        </thead>
+        <tbody>
+    <tr><td><strong>Período apurado</strong></td><td class="conversao-valor">Uma semana</td><td class="conversao-valor">Mês inteiro, fechando em qualquer dia</td></tr>
+    <tr class="conversao-grupo"><td colspan="3">O mesmo motor de cálculo nas duas</td></tr>
+    <tr><td>Horas extras diurnas e noturnas, com a hora noturna reduzida de 52min30s</td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Prorrogação do horário noturno (Súmula 60, II) e tempo à disposição (Súmula 118)</td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Intervalo intrajornada e interjornada suprimidos</td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Dobra da folga e do feriado trabalhados</td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Valor das horas extras e do adicional noturno pelos dois métodos</td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Exportação em PDF e em Excel</td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr class="conversao-grupo"><td colspan="3">Só na versão completa</td></tr>
+    <tr><td>Reflexo no DSR e no FGTS sobre as parcelas variáveis</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Tolerância do art. 58, § 1º, nos três modos — inclusive a variação por marcação contra o horário contratual</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Trabalho rural: lavoura (21h às 5h) e pecuária (20h às 4h)</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Faixas escalonadas de adicional, com base diária ou mensal</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Critério da folha e critério da Justiça, com limite semanal proporcional</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Repouso semanal de 24h + 11h (Súmula 110 do TST)</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Feriados estaduais e municipais, Carnaval e Corpus Christi</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Preenchimento em lote e perfis de configuração salvos</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td><strong>Auditoria preventiva:</strong> 14 riscos de jornada apontados com fundamento, recomendação e valor estimado</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+    <tr><td>Planilha Excel para até 50 empregados, com escalas, feriados e resumo</td><td><span class="conversao-nao" aria-hidden="true">—</span><span class="conversao-oculto">não</span></td><td><span class="conversao-sim"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span><span class="conversao-oculto">sim</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conversao-acoes">
+      <a class="conversao-botao" href="https://caltrab.com/calculadoras/cartao-de-ponto-mensal/">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Conhecer o Cartão de Ponto Mensal
+      </a>
+      <p class="conversao-nota">O cartão semanal continua gratuito e sem cadastro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="caltrab-secao" aria-label="Introdução">
+  <p>O <strong>cartão de ponto</strong> semanal reúne as marcações de entrada, intervalo e saída de cada dia e mostra quanto do tempo trabalhado é jornada normal e quanto é hora extra, separando o período diurno do noturno. É o fechamento que o DP faz antes de lançar as rubricas na folha e no eSocial.</p>
+</section>
+
+<section class="caltrab-secao" id="js-texto-teorico">
+  <div class="texto-teorico">
+  <h2>Como o cartão de ponto é apurado nesta ferramenta</h2>
+  <p>O registro de entrada e saída é obrigatório para estabelecimentos com mais de 20 trabalhadores, nos termos do art. 74, § 2º, da <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">Consolidação das Leis do Trabalho (CLT)</a>. A calculadora apura a jornada real, como foi registrada, e não a jornada contratual: se saída e retorno do intervalo têm o mesmo horário, o dia é tratado como trabalho direto. A apuração segue esta ordem:</p>
+  <ol>
+    <li>separa o tempo trabalhado entre diurno e noturno, das 22h às 5h (art. 73, § 2º);</li>
+    <li>converte as horas noturnas pela hora reduzida de 52min30s, se a opção estiver ligada (art. 73, § 1º);</li>
+    <li>verifica a prorrogação do horário noturno depois das 5h, conforme o modo escolhido;</li>
+    <li>apura o intervalo intrajornada devido e o suprimido;</li>
+    <li>aplica a jornada prevista de cada dia: as primeiras horas são normais e as seguintes, extras;</li>
+    <li>aplica o limite semanal sobre as horas normais restantes, sem contar de novo o que já virou extra.</li>
+  </ol>
+
+  <h2>Hora noturna reduzida e prorrogação no cartão de ponto</h2>
+  <p>A hora noturna tem 52 minutos e 30 segundos: cada hora de relógio entre 22h e 5h vale 8/7 de hora, e sete horas de relógio viram oito computadas. Quando a jornada noturna continua depois das 5h, a <a href="https://jurisprudencia.tst.jus.br/?tipoJuris=SUM&amp;orgao=TST&amp;pesquisar=1" target="_blank" rel="noopener">Súmula 60, II, do TST</a> estende o tratamento noturno às horas prorrogadas. O TST não fixou percentual mínimo de jornada noturna nem horário de entrada; o critério é a jornada predominantemente noturna. Por isso a calculadora oferece três modos.</p>
+  <div class="caixa-ressalva">O Tema 92 dos recursos repetitivos do TST vai definir se a jornada iniciada no período noturno e prorrogada após as 5h gera adicional mesmo sem cobrir todo o horário noturno, e se a norma coletiva pode limitá-lo. Até a última verificação desta página, não havia tese firmada.</div>
+
+  <h2>Limites, folgas e feriados no cartão de ponto</h2>
+  <p>A jornada normal é de 8 horas diárias (art. 58 da CLT). A Emenda Constitucional 141/2026 reduziu o limite semanal para 42 horas a partir de 16/12/2026 e 40 horas a partir de 16/12/2027, com dois repousos semanais. Jornada diária acima de 8 horas para distribuir as 42 horas depende de norma coletiva, com a ressalva da liminar do STF nas ADIs 8041 e 8042 para jornadas uniformes de até 8h24.</p>
+  <p>A jornada prevista pode variar por dia. Feriado em dia de trabalho tira do limite semanal a jornada prevista daquele dia: 40 horas com feriado numa quarta de 8 horas viram 32. Trabalho em folga ou feriado sai dos limites e é pago com adicional de 100%, em dobro (<a href="https://www.planalto.gov.br/ccivil_03/leis/l0605.htm" target="_blank" rel="noopener">Lei 605/1949</a> e Súmula 146 do TST) ou pelas duas parcelas, conforme a opção escolhida.</p>
+
+  <h2>Valor da hora extra noturna: dois métodos</h2>
+  <p>O adicional noturno integra a base da hora extra noturna (OJ 97 da SDI-1 do TST). A folha pode lançar isso de duas formas, e a calculadora mostra ambas:</p>
+  <div class="caixa-formula">Método 1: adicional noturno só nas horas normais noturnas; hora extra noturna = 1,20 × 1,50 = 1,80<br>Método 2: adicional noturno em todas as horas noturnas; hora extra noturna = 1,80 − 0,20 = 1,60</div>
+  <p>No método 2 o adicional é descontado do fator da extra porque já foi pago em rubrica própria; sem isso, haveria pagamento em duplicidade. O total é o mesmo nos dois.</p>
+
+  <h3>Exemplo de cartão de ponto com jornada noturna</h3>
+  <div class="caixa-exemplo">
+    <p>Juliana trabalha de segunda a sexta, das 22h às 6h, com intervalo das 2h às 3h, e recebe R$ 2.520,00 por mês. Limites: 8 horas por dia e 40 por semana; divisor 200, hora de R$ 12,60. Na semana iniciada em 14/12/2026, na sexta-feira ela ficou até as 7h.</p>
+    <p>Com a prorrogação aplicada, cada noite fecha em exatas 8 horas normais noturnas, e a hora a mais da sexta vira <strong>1h09 de extra noturna</strong>. Pelo método 1: adicional de R$ 100,80 sobre 40 horas e extra de R$ 26,08 (fator 1,80). Pelo método 2: adicional de R$ 103,70 sobre 41h09 e extra de R$ 23,18 (fator 1,60). Total igual: <strong>R$ 126,88</strong>.</p>
+  </div>
+
+  <h2>Intervalo intrajornada no cartão de ponto</h2>
+  <p>O intervalo segue a jornada efetivamente trabalhada: nenhum até 4 horas, 15 minutos até 6 horas e 1 hora acima disso (art. 71 da CLT). O que faltar é pago à parte, com adicional mínimo de 50% (art. 71, § 4º). Já o intervalo maior que o legal, sem acordo ou norma coletiva, conta como trabalho (<a href="https://jurisprudencia.tst.jus.br/?tipoJuris=SUM&amp;orgao=TST&amp;pesquisar=1" target="_blank" rel="noopener">Súmula 118 do TST</a>): com 6 horas efetivas e 1 hora de pausa, 45 minutos viram hora extra.</p>
+
+  <h3>Cuidados do DP ao fechar o cartão de ponto</h3>
+  <ul>
+    <li>Use na folha o mesmo método nas rubricas de adicional noturno e de hora extra noturna, para não pagar o adicional duas vezes.</li>
+    <li>A calculadora sinaliza jornada acima de 10 horas, descanso inferior a 11 horas entre jornadas (art. 66) e trabalho em folga ou feriado.</li>
+    <li>Reflexos em DSR, férias, 13º salário e FGTS ficam fora desta apuração.</li>
+  </ul>
+  </div>
+</section>
+
+<section class="base-legal-section" aria-labelledby="js-titulo-base-legal">
+  <h2 id="js-titulo-base-legal">Base Legal e Fontes Oficiais</h2>
+  <p class="base-legal-intro">As normas citadas nesta página podem ser consultadas na íntegra nas fontes oficiais abaixo.</p>
+  <div class="base-legal-grupo">
+    <h3 class="base-legal-titulo">Legislação</h3>
+    <ul class="base-legal-lista">
+      <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">CLT — arts. 58, 59, 66, 71, 73 e 74 (Decreto-Lei 5.452/1943, texto compilado)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l0605.htm" target="_blank" rel="noopener">Lei 605/1949 — repouso semanal remunerado e pagamento em dobro</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener">Constituição Federal — art. 7º, XIII e XVI (duração do trabalho e adicional de horas extras)</a></li>
+      <li>Emenda Constitucional 141/2026 — redução da jornada semanal (fim da escala 6x1)</li>
+    </ul>
+  </div>
+  <div class="base-legal-grupo">
+    <h3 class="base-legal-titulo">Jurisprudência</h3>
+    <ul class="base-legal-lista">
+      <li><a href="https://jurisprudencia.tst.jus.br/?tipoJuris=SUM&amp;orgao=TST&amp;pesquisar=1" target="_blank" rel="noopener">Súmulas do TST — Súmula 60, II (prorrogação do horário noturno), Súmula 118 (intervalo não previsto em lei), Súmulas 146, 264, 338 e 366</a></li>
+      <li><a href="https://www.tst.jus.br/web/guest/orienta%C3%A7%C3%B5es-juriprudenciais" target="_blank" rel="noopener">Orientações Jurisprudenciais do TST — OJ 97 da SDI-1 (adicional noturno na base da hora extra)</a></li>
+      <li><a href="https://www.tst.jus.br/web/guest/presidencia-nurer/recursos-repetitivos" target="_blank" rel="noopener">Recursos repetitivos do TST — Tema 92 (prorrogação noturna) e Tema 285 (hora reduzida no intervalo)</a></li>
+      <li>STF — ADIs 8041 e 8042 (liminar sobre a transição da EC 141/2026)</li>
+    </ul>
+  </div>
+  <p class="base-legal-nota">Links para portais oficiais do Governo Federal e do Tribunal Superior do Trabalho. Última verificação das fontes: 11/2026.</p>
+</section>
+
+<section class="caltrab-secao faq-section" aria-labelledby="js-titulo-faq">
+  <h2 id="js-titulo-faq">Perguntas frequentes sobre o cartão de ponto</h2>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-1">O cartão de ponto é obrigatório em toda empresa?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-1"><div class="faq-resposta-inner"><p>A obrigação legal alcança o estabelecimento com mais de 20 trabalhadores (art. 74, § 2º, da CLT). Abaixo disso o registro é facultativo, mas continua sendo a melhor prova da jornada. O § 4º do mesmo artigo admite o registro por exceção, em que só se anotam as horas fora da jornada regular, mediante acordo individual escrito, convenção ou acordo coletivo.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-2">Como lançar no cartão de ponto uma jornada que passa da meia-noite?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-2"><div class="faq-resposta-inner"><p>Lance tudo na linha do dia em que a jornada começou. Uma entrada às 22h de segunda com saída às 6h é digitada na segunda: a ferramenta percebe que a saída é menor que a entrada e entende a virada do dia. O mesmo vale para o intervalo feito depois da meia-noite.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-3">Os minutos de atraso e de saída posterior podem ser desprezados?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-3"><div class="faq-resposta-inner"><p>Até 5 minutos em cada marcação, com o máximo de 10 minutos por dia (art. 58, § 1º, da CLT). Ultrapassado esse limite, todo o tempo excedente é computado, e não só a diferença (Súmula 366 do TST). Esta calculadora não aplica a tolerância: se quiser usá-la, ajuste as marcações antes de calcular.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-4">Troca de uniforme, café e higiene entram na jornada?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-4"><div class="faq-resposta-inner"><p>Depende de quem decide. Desde 11/11/2017, o art. 4º, § 2º, da CLT exclui do tempo à disposição as atividades particulares feitas por escolha própria, como alimentação, higiene pessoal e troca de roupa quando não há obrigação de trocar na empresa. Se a troca de uniforme é exigida no local, o tempo conta.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-5">Por que a base é a remuneração, e não só o salário-base?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-5"><div class="faq-resposta-inner"><p>A hora extra é calculada sobre a globalidade salarial: salário-base acrescido das parcelas salariais habituais, como adicional de insalubridade ou periculosidade, gratificação de função e comissões, conforme a Súmula 264 do TST. Parcelas indenizatórias, como vale-transporte e ajuda de custo, ficam fora. O adicional noturno é tratado à parte pela calculadora, pelos dois métodos.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-6">E se o empregado trabalhar na folga ou no feriado?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-6"><div class="faq-resposta-inner"><p>Trabalho em dia de repouso sem folga compensatória é pago em dobro, sem prejuízo da remuneração do repouso (Súmula 146 do TST). Para o mensalista, a dobra paga o trabalho do dia além do salário. Na calculadora, você também pode tratar essas horas como extras a 100% ou somar dobra e extras, como fazem decisões que veem fatos geradores distintos; é o critério mais oneroso e não é pacífico.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-7">Quem trabalha 30 horas por semana pode fazer hora extra?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-7"><div class="faq-resposta-inner"><p>No regime de tempo parcial de até 30 horas semanais, a lei não admite horas suplementares; elas só são permitidas no contrato de até 26 horas, com acréscimo máximo de 6 por semana (art. 58-A da CLT). Se o limite de 30 horas da calculadora corresponder a contrato de tempo parcial e aparecer extra, o resultado aponta irregularidade a corrigir na escala.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-8">A prorrogação após as 5h vale também na escala 12x36?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-8"><div class="faq-resposta-inner"><p>Na 12x36 válida, o art. 59-A, parágrafo único, da CLT presume compensadas as prorrogações do trabalho noturno, embora o adicional e a hora reduzida continuem devidos entre 22h e 5h. Esta calculadora não contempla regimes excepcionais como a 12x36.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-9">Por quanto tempo guardar o cartão de ponto?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-9"><div class="faq-resposta-inner"><p>A CLT não fixa prazo próprio de guarda. Como o empregado pode cobrar horas extras até 2 anos depois do fim do contrato, alcançando os 5 anos anteriores à ação (art. 7º, XXIX, da Constituição e art. 11 da CLT), a prática segura é conservar os registros por todo o contrato e por pelo menos 2 anos após a rescisão.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-10">Como informar no cartão de ponto uma jornada diferente em cada dia da semana?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-10"><div class="faq-resposta-inner"><p>Cada linha da grade tem o campo "Jornada prevista", que funciona como o limite diário daquele dia. Escolha um dos modelos prontos de 44, 42, 40 ou 36 horas, ou use o atalho para repetir a mesma jornada em todos os dias sem folga, e depois ajuste o que for diferente. Se a soma dos dias não bater com o limite semanal escolhido, a calculadora avisa para você conferir a escala.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-11">O intervalo suprimido entra nas férias, no 13º salário e no FGTS?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-11"><div class="faq-resposta-inner"><p>Para fatos a partir de 11/11/2017, a parcela tem natureza indenizatória (art. 71, § 4º, da CLT, na redação da Lei 13.467/2017) e não repercute em DSR, férias, 13º salário, aviso prévio nem FGTS. Por isso a calculadora mostra o intervalo em quadro separado das horas extras. Antes da Reforma, pagava-se o intervalo mínimo inteiro, com natureza salarial; como esta ferramenta apura semanas a partir de dezembro de 2026, só a regra atual se aplica.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-12">Em qual semana começam a valer os novos limites da EC 141?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-12"><div class="faq-resposta-inner"><p>A emenda vale a partir de quarta-feira, 16/12/2026. Por segurança jurídica, o CALTRAB recomenda aplicar o limite de 42 horas e os dois repousos já na semana que contém essa data, iniciada no domingo 13/12 ou na segunda 14/12/2026. Semanas anteriores seguem o limite constitucional de 44 horas, e a calculadora avisa quando a semana escolhida é anterior à emenda.</p></div></div>
+  </div>
+</section>
+
+<section class="caltrab-secao quiz-section" aria-labelledby="js-titulo-quiz">
+  <h2 id="js-titulo-quiz">Quiz: teste seus conhecimentos sobre cartão de ponto</h2>
+  <p>Seis questões, do básico ao avançado. A resposta aparece logo após a escolha.</p>
+
+  <div class="quiz-item" data-correta="b">
+    <div class="quiz-pergunta"><span class="quiz-nivel quiz-nivel-basica">Básica</span><br><span class="quiz-num">1.</span>No trabalho urbano, qual é o período noturno legal?</div>
+    <div class="quiz-opcoes">
+      <button type="button" class="quiz-opcao" data-opcao="a"><span class="quiz-opcao-letra">A)</span><span>Das 21h às 5h</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="b"><span class="quiz-opcao-letra">B)</span><span>Das 22h às 5h</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="c"><span class="quiz-opcao-letra">C)</span><span>Das 22h às 6h</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="d"><span class="quiz-opcao-letra">D)</span><span>Das 20h às 4h</span></button>
+    </div>
+    <div class="quiz-explicacao"><span class="quiz-explicacao-veredito"></span><span class="quiz-explicacao-texto">O art. 73, § 2º, da CLT considera noturno o trabalho urbano das 22h às 5h. Os horários de 21h às 5h e de 20h às 4h são do trabalho rural (lavoura e pecuária), pela Lei 5.889/1973.</span></div>
+  </div>
+
+  <div class="quiz-item" data-correta="c">
+    <div class="quiz-pergunta"><span class="quiz-nivel quiz-nivel-basica">Básica</span><br><span class="quiz-num">2.</span>Uma jornada das 22h às 5h, sem intervalo, corresponde a quantas horas computadas no cartão de ponto?</div>
+    <div class="quiz-opcoes">
+      <button type="button" class="quiz-opcao" data-opcao="a"><span class="quiz-opcao-letra">A)</span><span>7 horas</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="b"><span class="quiz-opcao-letra">B)</span><span>7 horas e 30 minutos</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="c"><span class="quiz-opcao-letra">C)</span><span>8 horas</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="d"><span class="quiz-opcao-letra">D)</span><span>8 horas e 24 minutos</span></button>
+    </div>
+    <div class="quiz-explicacao"><span class="quiz-explicacao-veredito"></span><span class="quiz-explicacao-texto">Com a hora de 52min30s (art. 73, § 1º, da CLT), 7 horas de relógio × 60 ÷ 52,5 = 8 horas computadas.</span></div>
+  </div>
+
+  <div class="quiz-item" data-correta="a">
+    <div class="quiz-pergunta"><span class="quiz-nivel quiz-nivel-intermediaria">Intermediária</span><br><span class="quiz-num">3.</span>Um empregado com limites de 8h por dia e 40h por semana trabalhou 9 horas diurnas de segunda a sexta. Quantas horas extras há na semana?</div>
+    <div class="quiz-opcoes">
+      <button type="button" class="quiz-opcao" data-opcao="a"><span class="quiz-opcao-letra">A)</span><span>5 horas</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="b"><span class="quiz-opcao-letra">B)</span><span>10 horas</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="c"><span class="quiz-opcao-letra">C)</span><span>Nenhuma, porque a média é de 9 horas</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="d"><span class="quiz-opcao-letra">D)</span><span>3 horas</span></button>
+    </div>
+    <div class="quiz-explicacao"><span class="quiz-explicacao-veredito"></span><span class="quiz-explicacao-texto">Há 1 hora extra por dia (art. 58 da CLT), 5 na semana. As horas normais somam 40, sem excesso semanal. Somar as 5 horas diárias com as 5 horas acima de 40 (45 trabalhadas) contaria a mesma hora duas vezes.</span></div>
+  </div>
+
+  <div class="quiz-item" data-correta="d">
+    <div class="quiz-pergunta"><span class="quiz-nivel quiz-nivel-intermediaria">Intermediária</span><br><span class="quiz-num">4.</span>Qual é a base de cálculo da hora extra noturna?</div>
+    <div class="quiz-opcoes">
+      <button type="button" class="quiz-opcao" data-opcao="a"><span class="quiz-opcao-letra">A)</span><span>Apenas o salário-hora, sem o adicional noturno</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="b"><span class="quiz-opcao-letra">B)</span><span>O salário-hora com 50%, e o adicional noturno não é devido nas extras</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="c"><span class="quiz-opcao-letra">C)</span><span>O salário-hora com 100%, sempre</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="d"><span class="quiz-opcao-letra">D)</span><span>O salário-hora acrescido do adicional noturno</span></button>
+    </div>
+    <div class="quiz-explicacao"><span class="quiz-explicacao-veredito"></span><span class="quiz-explicacao-texto">Pela OJ 97 da SDI-1 do TST, o adicional noturno integra a base de cálculo das horas extras prestadas no período noturno; sobre essa base incide o adicional de no mínimo 50% (art. 7º, XVI, da Constituição).</span></div>
+  </div>
+
+  <div class="quiz-item" data-correta="b">
+    <div class="quiz-pergunta"><span class="quiz-nivel quiz-nivel-intermediaria">Intermediária</span><br><span class="quiz-num">5.</span>Com jornada prevista de 6 horas, um empregado trabalhou 6 horas efetivas e usufruiu 1 hora de intervalo, sem acordo escrito nem norma coletiva. Quanto há de hora extra?</div>
+    <div class="quiz-opcoes">
+      <button type="button" class="quiz-opcao" data-opcao="a"><span class="quiz-opcao-letra">A)</span><span>Nenhuma, porque o intervalo não é computado na jornada</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="b"><span class="quiz-opcao-letra">B)</span><span>45 minutos</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="c"><span class="quiz-opcao-letra">C)</span><span>1 hora</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="d"><span class="quiz-opcao-letra">D)</span><span>15 minutos</span></button>
+    </div>
+    <div class="quiz-explicacao"><span class="quiz-explicacao-veredito"></span><span class="quiz-explicacao-texto">Jornada efetiva de 6 horas exige só 15 minutos de intervalo (art. 71, § 1º, da CLT). Os 45 minutos restantes, sem previsão em acordo ou norma coletiva, são tempo à disposição e se pagam como hora extra (Súmula 118 do TST).</span></div>
+  </div>
+
+  <div class="quiz-item" data-correta="c">
+    <div class="quiz-pergunta"><span class="quiz-nivel quiz-nivel-avancada">Avançada</span><br><span class="quiz-num">6.</span>Sobre a prorrogação do horário noturno após as 5h (Súmula 60, II, do TST), é correto afirmar:</div>
+    <div class="quiz-opcoes">
+      <button type="button" class="quiz-opcao" data-opcao="a"><span class="quiz-opcao-letra">A)</span><span>Só vale para quem entra exatamente às 22h</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="b"><span class="quiz-opcao-letra">B)</span><span>O TST fixou o mínimo de 50% da jornada no período noturno</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="c"><span class="quiz-opcao-letra">C)</span><span>O critério é a jornada predominantemente noturna, e o Tema 92 do TST discute a jornada que não cobre todo o período noturno</span></button>
+      <button type="button" class="quiz-opcao" data-opcao="d"><span class="quiz-opcao-letra">D)</span><span>A prorrogação foi abolida pela Reforma Trabalhista</span></button>
+    </div>
+    <div class="quiz-explicacao"><span class="quiz-explicacao-veredito"></span><span class="quiz-explicacao-texto">A Súmula 60, II, segue vigente, em exegese do art. 73, § 5º, da CLT. O TST não fixou percentual nem horário-limite de entrada, e há decisões que a aplicam a jornadas iniciadas depois das 22h. A Reforma só presumiu compensada a prorrogação na 12x36 (art. 59-A, parágrafo único). O Tema 92 aguarda tese.</span></div>
+  </div>
+
+  <div class="quiz-resultado" id="js-quiz-resultado" role="status"></div>
+</section>
+
+<section class="caltrab-secao flashcard-section" aria-labelledby="js-titulo-flash">
+  <h2 id="js-titulo-flash">Flashcards: revisão rápida do cartão de ponto</h2>
+  <p>Clique ou toque no cartão para ver a resposta.</p>
+  <div class="flashcard-grid">
+    <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-frente"><span class="flashcard-tema">Prova da jornada</span><p>O que acontece com cartões de ponto de horários sempre iguais?</p><span class="flashcard-dica">Clique para virar</span></div>
+        <div class="flashcard-face flashcard-verso"><span class="flashcard-tema">Súmula 338, III, do TST</span><p>Cartões com entrada e saída uniformes ("britânicos") são inválidos como prova. O ônus de provar a jornada passa ao empregador e prevalece a jornada alegada na inicial, se ele não se desincumbir.</p></div>
+      </div>
+    </div>
+    <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-frente"><span class="flashcard-tema">Registro</span><p>O que é o cartão de ponto por exceção?</p><span class="flashcard-dica">Clique para virar</span></div>
+        <div class="flashcard-face flashcard-verso"><span class="flashcard-tema">Art. 74, § 4º, da CLT</span><p>Sistema em que só se anotam as horas fora da jornada regular, como extras e faltas. Depende de acordo individual escrito, convenção ou acordo coletivo.</p></div>
+      </div>
+    </div>
+    <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-frente"><span class="flashcard-tema">Hora reduzida</span><p>Qual é o fator da hora noturna reduzida?</p><span class="flashcard-dica">Clique para virar</span></div>
+        <div class="flashcard-face flashcard-verso"><span class="flashcard-tema">Art. 73, § 1º, da CLT</span><p>60 ÷ 52,5 = 1,142857 (ou 8/7). Uma hora de relógio no período noturno vale 1h08min34s computada.</p></div>
+      </div>
+    </div>
+    <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-frente"><span class="flashcard-tema">Intervalo</span><p>A hora reduzida conta para definir o intervalo de quem trabalha à noite?</p><span class="flashcard-dica">Clique para virar</span></div>
+        <div class="flashcard-face flashcard-verso"><span class="flashcard-tema">IRR Tema 285 do TST</span><p>Sim. A redução ficta também vale para saber se a jornada passa de 6 horas e exige 1 hora de intervalo (art. 71 da CLT). Sete horas de relógio noturnas já superam 6 horas.</p></div>
+      </div>
+    </div>
+    <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-frente"><span class="flashcard-tema">Limite de extras</span><p>Quantas horas extras por dia o cartão de ponto pode registrar?</p><span class="flashcard-dica">Clique para virar</span></div>
+        <div class="flashcard-face flashcard-verso"><span class="flashcard-tema">Art. 59 da CLT</span><p>Até 2 horas por dia, como regra. Extras além disso continuam devidas, mas indicam infração administrativa sujeita a autuação.</p></div>
+      </div>
+    </div>
+    <div class="flashcard" role="button" tabindex="0" aria-pressed="false">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-frente"><span class="flashcard-tema">Interjornada</span><p>Qual descanso mínimo entre duas jornadas?</p><span class="flashcard-dica">Clique para virar</span></div>
+        <div class="flashcard-face flashcard-verso"><span class="flashcard-tema">Art. 66 da CLT</span><p>11 horas consecutivas entre o fim de uma jornada e o início da seguinte. A supressão é tema de cálculo próprio, separado das horas extras.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="caltrab-eat" aria-labelledby="js-titulo-eat">
+  <h2 id="js-titulo-eat">Responsabilidade Técnica</h2>
+  <p class="eat-intro">Metodologia de cálculo, textos e revisão jurídica feitos por advogados com atuação em Direito do Trabalho.</p>
+  <div class="eat-grid">
+    <div class="eat-autor">
+      <div class="eat-avatar"><span class="eat-iniciais">GB</span><img class="eat-foto" src="https://caltrab.com/wp-content/uploads/2026/06/foto-gilberto_1.jpg" alt="Foto de Gilberto Braga" width="72" height="72" loading="lazy"></div>
+      <div>
+        <p class="eat-nome">Gilberto Braga</p>
+        <p class="eat-oab">OAB/PR 111.943</p>
+        <p class="eat-bio">Advogado especializado em Direito do Trabalho, com mais de 30 anos de experiência em auditoria, compliance e consultoria para empregadores, trabalhadores e sindicatos. Fundador e administrador do CALTRAB, responsável pela metodologia de cálculo das ferramentas do site.</p>
+      </div>
+    </div>
+    <div class="eat-autor">
+      <div class="eat-avatar"><span class="eat-iniciais">FB</span><img class="eat-foto" src="https://caltrab.com/wp-content/uploads/2026/06/foto-flavia.jpg" alt="Foto de Flávia Braga" width="72" height="72" loading="lazy"></div>
+      <div>
+        <p class="eat-nome">Flávia Braga</p>
+        <p class="eat-oab">OAB/PR 74.320</p>
+        <p class="eat-bio">Mestre em Direito, Justiça e Desenvolvimento pelo Instituto Brasileiro de Ensino, Desenvolvimento e Pesquisa (IDP), advogada com atuação em Direito do Trabalho e Direito Previdenciário. Revisora jurídica do CALTRAB.</p>
+      </div>
+    </div>
+  </div>
+  <p class="eat-rodape">Conteúdo informativo; para o caso concreto, consulte um advogado. Dúvidas ou sugestões: contato@caltrab.com · Atualizado em novembro de 2026.</p>
+</section>
+
+<section class="caltrab-secao feedback-section" aria-labelledby="js-titulo-feedback">
+  <p class="feedback-pergunta" id="js-titulo-feedback">Esta calculadora foi útil?</p>
+  <div class="feedback-botoes" id="js-feedback-botoes">
+    <button type="button" class="feedback-btn" id="js-feedback-sim">
+      <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.4 22H7V10l4.3-7.4A1.6 1.6 0 0 1 14.2 3.5z"/><path d="M3 10h4v12H3z"/></svg>
+      Sim, muito útil!
+    </button>
+    <button type="button" class="feedback-btn" id="js-feedback-nao">
+      <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.1 10 14H4.2a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.6 2H17v12l-4.3 7.4A1.6 1.6 0 0 1 9.8 20.5z"/><path d="M21 2h-4v12h4z"/></svg>
+      Pode melhorar
+    </button>
+  </div>
+  <div class="feedback-resposta positiva" id="js-feedback-positiva">
+    <p><strong>Obrigado pelo retorno!</strong> Para fechar a jornada por completo, estas ferramentas costumam ajudar:</p>
+    <ul class="feedback-cross">
+      <li><a href="https://caltrab.com/calculadoras/simulacao-de-horas-extras-devidas/">Simulação de Horas Extras Devidas</a></li>
+      <li><a href="https://caltrab.com/calculadoras/calculadora-do-intervalo-intrajornada/">Calculadora do Intervalo Intrajornada</a></li>
+      <li><a href="https://caltrab.com/calculadoras/calculadora-do-intervalo-interjornada/">Calculadora do Intervalo Interjornada</a></li>
+    </ul>
+  </div>
+  <div class="feedback-resposta negativa" id="js-feedback-negativa">
+    <p>Conte para nós o que faltou ou o que não funcionou: escreva para <strong>contato@caltrab.com</strong>. Lemos todas as mensagens, e sugestões de novas calculadoras também são bem-vindas.</p>
+  </div>
+  <div class="share-block">
+    <p class="share-titulo">Compartilhe com sua equipe de DP</p>
+    <div class="share-botoes">
+      <a class="share-btn share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcaltrab.com%2Fcalculadoras%2Fcartao-de-ponto-semanal%2F" target="_blank" rel="noopener">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>
+      <a class="share-btn share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcaltrab.com%2Fcalculadoras%2Fcartao-de-ponto-semanal%2F" target="_blank" rel="noopener">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      <a class="share-btn share-whatsapp" href="https://wa.me/?text=Cart%C3%A3o%20de%20ponto%20semanal%20%E2%80%94%20CALTRAB%3A%20https%3A%2F%2Fcaltrab.com%2Fcalculadoras%2Fcartao-de-ponto-semanal%2F" target="_blank" rel="noopener">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="caltrab-secao" aria-labelledby="js-titulo-relacionadas">
+  <h2 id="js-titulo-relacionadas">Calculadoras e guias relacionados</h2>
+  <div class="relacionadas-grid">
+    <a class="relacionadas-card" href="https://caltrab.com/calculadoras/cartao-de-ponto-mensal/">
+      <span class="relacionadas-ico"><svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><rect x="7" y="13" width="3" height="3"/></svg></span>
+      <span><span class="relacionadas-titulo">Cartão de Ponto Mensal — versão completa</span><span class="relacionadas-serie">Ferramentas do DP e RH</span></span></a>
+    <a class="relacionadas-card" href="https://caltrab.com/calculadoras/calculo-de-jornada-normal/">
+      <span class="relacionadas-ico"><svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="13"/></svg></span>
+      <span><span class="relacionadas-titulo">Horário de Saída e Horas Trabalhadas</span><span class="relacionadas-serie">Ferramentas do DP e RH</span></span></a>
+    <a class="relacionadas-card" href="https://caltrab.com/calculadoras/simulacao-de-horas-extras-devidas/">
+      <span class="relacionadas-ico"><svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="12" x2="12" y2="7"/><line x1="12" y1="12" x2="15" y2="10"/></svg></span>
+      <span><span class="relacionadas-titulo">Simulação de Horas Extras Devidas</span><span class="relacionadas-serie">Ferramentas do DP e RH</span></span></a>
+    <a class="relacionadas-card" href="https://caltrab.com/calculadoras/calculadora-do-intervalo-intrajornada/">
+      <span class="relacionadas-ico"><svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="8" x2="4" y2="16"/><line x1="20" y1="8" x2="20" y2="16"/></svg></span>
+      <span><span class="relacionadas-titulo">Intervalo Intrajornada</span><span class="relacionadas-serie">Série Petição Inicial</span></span></a>
+    <a class="relacionadas-card" href="https://caltrab.com/calculadoras/calculadora-do-intervalo-interjornada/">
+      <span class="relacionadas-ico"><svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span><span class="relacionadas-titulo">Intervalo Interjornada</span><span class="relacionadas-serie">Série Petição Inicial</span></span></a>
+    <a class="relacionadas-card" href="https://caltrab.com/adicional-noturno-apos-as-5h/">
+      <span class="relacionadas-ico"><svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+      <span><span class="relacionadas-titulo">Adicional Noturno Após as 5h</span><span class="relacionadas-serie">Guia</span></span></a>
+    <a class="relacionadas-card" href="https://caltrab.com/horario-noturno/">
+      <span class="relacionadas-ico"><svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><line x1="12" y1="14" x2="12" y2="10"/><rect x="10" y="4" width="4" height="3" rx="1"/></svg></span>
+      <span><span class="relacionadas-titulo">Horário Noturno</span><span class="relacionadas-serie">Guia</span></span></a>
+  </div>
+</section>
+
+<footer class="caltrab-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <p class="footer-titulo">CALTRAB</p>
+      <p>Calculadoras trabalhistas gratuitas para advogados, profissionais de DP e RH e trabalhadores.</p>
+      <p>Gilberto Braga · <span class="footer-oab">OAB/PR 111.943</span><br>Flávia Braga · <span class="footer-oab">OAB/PR 74.320</span></p>
+      <p>contato@caltrab.com</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-titulo">Ferramentas</p>
+      <a class="footer-link" href="https://caltrab.com/calculadoras/calculo-de-jornada-normal/">Horário de Saída e Horas Trabalhadas</a>
+      <a class="footer-link" href="https://caltrab.com/calculadoras/simulacao-de-horas-extras-devidas/">Simulação de Horas Extras Devidas</a>
+      <a class="footer-link" href="https://caltrab.com/calculadoras/calculadora-do-intervalo-intrajornada/">Intervalo Intrajornada</a>
+      <a class="footer-link" href="https://caltrab.com/">Todas as calculadoras</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-titulo">Aviso Legal</p>
+      <p class="footer-aviso">As calculadoras e informações deste site têm fins exclusivamente informativos e educativos e não constituem consultoria jurídica, trabalhista ou contábil. Os resultados são estimativas baseadas nos dados informados e na legislação vigente na data de atualização. Para o caso concreto, consulte um profissional habilitado.</p>
+      <p class="footer-copy">© CALTRAB · Todos os direitos reservados</p>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="scroll-top" id="js-scroll-top" aria-label="Voltar ao topo">
+  <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+</div>
+
+<script>
+/* ===== MOTOR DE CÁLCULO — Cartão de Ponto Semanal (CALTRAB) =====
+   Unidade interna: 1/7 de minuto (inteiro, sem erro de arredondamento).
+   Minuto diurno = 7 unidades. Minuto noturno com redução = 8 unidades
+   (60 / 52,5 = 8/7). Sem redução, o minuto noturno também vale 7. */
+var MOTOR = (function () {
+  'use strict';
+  var U = 7;
+  var LIMITE_DIA_MAX = 600; // teto operacional da ferramenta: 10 horas
+
+  function lerHora(txt) {
+    if (txt === null || txt === undefined) return null;
+    var s = String(txt).trim();
+    if (s === '') return null;
+    var m = /^(\d{1,2}):(\d{2})$/.exec(s);
+    if (!m) return NaN;
+    var h = +m[1], mi = +m[2];
+    if (h > 23 || mi > 59) return NaN;
+    return h * 60 + mi;
+  }
+
+  function fmt(min) { // minutos inteiros -> "hh:mm"
+    var neg = min < 0; min = Math.abs(min);
+    var h = Math.floor(min / 60), m = min % 60;
+    return (neg ? '-' : '') + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function uParaMin(u) { return Math.round(u / U); }
+
+  // Janelas noturnas (22h–5h) relativas à meia-noite do dia da entrada
+  var JANELAS = [[-120, 300], [1320, 1740], [2760, 3180]];
+
+  function fatiar(ini, fim) {
+    // divide [ini,fim) em pedaços diurnos (D) e noturnos (N)
+    var cortes = [ini, fim];
+    JANELAS.forEach(function (j) {
+      if (j[0] > ini && j[0] < fim) cortes.push(j[0]);
+      if (j[1] > ini && j[1] < fim) cortes.push(j[1]);
+    });
+    cortes.sort(function (a, b) { return a - b; });
+    var out = [];
+    for (var i = 0; i < cortes.length - 1; i++) {
+      var a = cortes[i], b = cortes[i + 1];
+      if (b <= a) continue;
+      var meio = (a + b) / 2;
+      var noturno = JANELAS.some(function (j) { return meio > j[0] && meio < j[1]; });
+      out.push({ ini: a, fim: b, tipo: noturno ? 'N' : 'D' });
+    }
+    return out;
+  }
+
+  /* Intervalo intrajornada pela jornada EFETIVAMENTE trabalhada (art. 71 da CLT), em minutos
+     computados com a hora reduzida (IRR Tema 285 do TST). Devido: até 4h nenhum; acima de 4h
+     até 6h, 15 min; acima de 6h, 1 hora. Máximo sem acordo escrito ou norma coletiva: 0, 15 min
+     ou 2 horas; o que passar disso é tempo à disposição (Súmula 118 do TST). */
+  function intervaloDevido(u) { return u > 360 * U ? 60 : (u > 240 * U ? 15 : 0); }
+  function intervaloMaximo(u) { return u > 360 * U ? 120 : (u > 240 * U ? 15 : 0); }
+
+  /* Fatia os trechos trabalhados, marca a prorrogação (Súmula 60, II) e converte em unidades */
+  function montarPedacos(segs, op) {
+    var pedacos = [];
+    segs.forEach(function (sg) { pedacos = pedacos.concat(fatiar(sg[0], sg[1])); });
+    var relogio = 0, notRel = 0;
+    pedacos.forEach(function (p) { relogio += p.fim - p.ini; if (p.tipo === 'N') notRel += p.fim - p.ini; });
+    var pr = { candidata: false, recomendada: false, aplicada: false, u: 0 };
+    // trabalho após o fim de uma janela noturna em que houve trabalho
+    var candidatos = [];
+    JANELAS.forEach(function (j) {
+      var trabalhouNaJanela = pedacos.some(function (p) { return p.tipo === 'N' && p.ini >= j[0] && p.fim <= j[1]; });
+      if (!trabalhouNaJanela) return;
+      var proxInicio = j[1] + 1020; // próxima abertura de janela (22h seguinte)
+      pedacos.forEach(function (p) {
+        if (p.tipo === 'D' && p.ini >= j[1] && p.fim <= proxInicio) candidatos.push(p);
+      });
+    });
+    pr.candidata = candidatos.length > 0;
+    pr.percentualNoturno = relogio ? notRel / relogio : 0;
+    pr.recomendada = pr.candidata && (notRel * 2 > relogio); // triagem interna: mais da metade
+    var aplicar = pr.candidata && (op.prorrogModo === 'aplicar' || (op.prorrogModo === 'recomendacao' && pr.recomendada));
+    pr.aplicada = aplicar;
+    if (aplicar) candidatos.forEach(function (p) { p.tipo = 'P'; });
+    var fNot = op.reducao ? 8 : 7;
+    var total = 0;
+    pedacos.forEach(function (p) {
+      p.u = (p.fim - p.ini) * (p.tipo === 'D' ? 7 : fNot);
+      total += p.u;
+      if (p.tipo === 'P') pr.u += p.u;
+    });
+    return { pedacos: pedacos, relogio: relogio, notRel: notRel, prorrog: pr, total: total };
+  }
+
+  /* Calcula um dia. lim = jornada prevista do dia (min). Retorna {folga, erros[], avisos[], ...} */
+  function calcularDia(reg, op, lim) {
+    var r = { vazio: false, folga: !!reg.repouso, feriado: !!reg.feriado, repouso: !!(reg.repouso || reg.feriado), erros: [], avisos: [], pedacos: [], prorrog: { candidata: false, recomendada: false, aplicada: false, u: 0 },
+      intervalo: { devido: 0, usufruido: 0, suprimido: 0, excesso118: 0, maximo: 0 } };
+    var E = lerHora(reg.entrada), S1 = lerHora(reg.saidaInt), R1 = lerHora(reg.retornoInt), X = lerHora(reg.saida);
+    if (E === null && S1 === null && R1 === null && X === null) { r.vazio = true; return r; }
+    [['entrada', E], ['saída para o intervalo', S1], ['retorno do intervalo', R1], ['saída', X]].forEach(function (p) {
+      if (p[1] !== null && isNaN(p[1])) r.erros.push('Horário de ' + p[0] + ' inválido. Use hh:mm, de 00:00 a 23:59.');
+    });
+    if (r.erros.length) return r;
+    if (E === null) r.erros.push('Informe o horário de entrada.');
+    if (X === null) r.erros.push('Informe o horário de saída.');
+    if ((S1 === null) !== (R1 === null)) r.erros.push('Informe a saída e o retorno do intervalo, ou deixe os dois em branco.');
+    if (r.erros.length) return r;
+
+    // Normaliza a sequência: cada marcação posterior à anterior (virada da meia-noite)
+    var seq = [E];
+    var temInt = S1 !== null;
+    var crus = temInt ? [S1, R1, X] : [X];
+    for (var i = 0; i < crus.length; i++) {
+      var v = crus[i], ant = seq[seq.length - 1];
+      while (v < ant) v += 1440;
+      seq.push(v);
+    }
+    var e = seq[0], s1, r1, x;
+    if (temInt) { s1 = seq[1]; r1 = seq[2]; x = seq[3]; } else { x = seq[1]; }
+    if (x === e) { r.erros.push('Entrada e saída não podem ter o mesmo horário.'); return r; }
+    // Jornada real: saída = retorno do intervalo significa trabalho direto, sem intervalo
+    var semIntervaloReal = temInt && r1 === s1;
+    if (temInt && s1 === e && r1 === x) { r.erros.push('O intervalo ocupa toda a jornada: não há tempo trabalhado.'); return r; }
+    if (x - e >= 1440) { r.erros.push('Os horários somam 24 horas ou mais. Confira a sequência das marcações.'); return r; }
+
+    if (semIntervaloReal) temInt = false;
+    r.e = e; r.x = x; r.s1 = s1; r.r1 = r1; r.temInt = temInt;
+    var nasBordas = temInt && (s1 === e || x === r1);
+
+    // 1ª passagem: só o trabalho efetivo, para definir o intervalo devido
+    var ef = montarPedacos(temInt ? [[e, s1], [r1, x]] : [[e, x]], op);
+    var iv = r.intervalo;
+    iv.devido = intervaloDevido(ef.total);
+    iv.maximo = intervaloMaximo(ef.total);
+    iv.usufruido = temInt && !nasBordas ? r1 - s1 : 0;
+    iv.suprimido = Math.max(0, iv.devido - iv.usufruido);
+    var aplica118 = op.sumula118 !== false;
+    if (aplica118 && iv.usufruido > iv.maximo) iv.excesso118 = iv.usufruido - iv.maximo;
+    r.efetivoMin = uParaMin(ef.total);
+
+    // 2ª passagem: o excesso de intervalo (Súmula 118) vira tempo de trabalho, no fim da pausa
+    var fin = iv.excesso118 ? montarPedacos(iv.maximo ? [[e, s1], [s1 + iv.maximo, x]] : [[e, x]], op) : ef;
+    var pedacos = fin.pedacos;
+    r.relogioMin = fin.relogio;
+    r.noturnoRelogioMin = fin.notRel;
+    r.intervaloMin = temInt ? r1 - s1 : 0;
+    r.prorrog = fin.prorrog;
+    var total = fin.total;
+    r.totalU = total;
+    if (total > LIMITE_DIA_MAX * U) {
+      r.avisos.push('Jornada de ' + fmt(uParaMin(total)) + ': acima de 10 horas, ultrapassa o limite de 8 horas normais mais 2 extras do art. 59 da CLT. As horas foram calculadas normalmente.');
+    }
+
+    // Dia de repouso (folga) trabalhado: todas as horas ficam fora dos limites diário e semanal
+    if (r.repouso) {
+      pedacos.forEach(function (p) { p.classe = 'folga'; });
+      r.pedacos = pedacos;
+    }
+    // Classificação diária: primeiras horas computadas até a jornada prevista do dia = normais; o restante = extra
+    var cap = r.repouso ? 0 : lim * U;
+    var final = [];
+    if (!r.repouso) pedacos.forEach(function (p) {
+      if (cap >= p.u) { p.classe = 'normal'; cap -= p.u; final.push(p); return; }
+      if (cap > 0) {
+        var f = p.u / (p.fim - p.ini);
+        var corte = p.ini + cap / f;
+        final.push({ ini: p.ini, fim: corte, tipo: p.tipo, u: cap, classe: 'normal' });
+        final.push({ ini: corte, fim: p.fim, tipo: p.tipo, u: p.u - cap, classe: 'he' });
+        cap = 0; return;
+      }
+      p.classe = 'he'; final.push(p);
+    });
+    if (!r.repouso) r.pedacos = final;
+
+    // Avisos do intervalo intrajornada (art. 71 CLT)
+    var jorn = ' para jornada efetiva de ' + fmt(r.efetivoMin);
+    if (temInt) {
+      if (nasBordas) r.avisos.push('Intervalo no início ou no fim da jornada: para o TST equivale a intervalo não concedido (art. 71 da CLT). As horas foram apuradas pelo horário real e o intervalo devido (' + fmt(iv.devido) + ') foi lançado como suprimido.');
+      else {
+        if (s1 - e < 60 || x - r1 < 60) r.avisos.push('Intervalo muito próximo do início ou do fim da jornada: confira se cumpre a finalidade de descanso (art. 71 da CLT).');
+        if (iv.suprimido) r.avisos.push('Intervalo de ' + fmt(iv.usufruido) + jorn + ': o mínimo é ' + fmt(iv.devido) + ' (art. 71 da CLT). Os ' + fmt(iv.suprimido) + ' que faltaram foram lançados como intervalo suprimido (art. 71, § 4º).');
+        if (iv.excesso118) r.avisos.push('Intervalo de ' + fmt(iv.usufruido) + jorn + ': ' + (iv.maximo ? 'o máximo sem acordo escrito ou norma coletiva é ' + fmt(iv.maximo) : 'jornada de até 4 horas não tem intervalo obrigatório') + '. O excesso de ' + fmt(iv.excesso118) + ' foi computado como tempo de trabalho (Súmula 118 do TST).');
+        else if (iv.usufruido > iv.maximo) r.avisos.push('Intervalo de ' + fmt(iv.usufruido) + ' acima do máximo legal' + (iv.maximo ? ' (' + fmt(iv.maximo) + ')' : '') + ': pela opção escolhida, há acordo escrito ou norma coletiva e o excesso não foi computado como trabalho (art. 71 da CLT e Súmula 118 do TST).');
+      }
+    } else if (iv.suprimido) {
+      var semInt = semIntervaloReal ? 'Trabalho direto (saída e retorno do intervalo no mesmo horário)' : 'Sem intervalo registrado';
+      r.avisos.push(semInt + jorn + ': o intervalo mínimo de ' + fmt(iv.devido) + ' não foi usufruído e foi lançado como suprimido (art. 71' + (iv.devido === 15 ? ', § 1º,' : '') + ' da CLT).');
+    }
+    return r;
+  }
+
+  function somaClasse(dia) {
+    var c = { ndU: 0, nnU: 0, hdU: 0, hnU: 0, heDiaU: 0, heSemU: 0, fdU: 0, fnU: 0 };
+    dia.pedacos.forEach(function (p) {
+      var not = p.tipo !== 'D';
+      if (p.classe === 'folga') { if (not) c.fnU += p.u; else c.fdU += p.u; }
+      else if (p.classe === 'normal') { if (not) c.nnU += p.u; else c.ndU += p.u; }
+      else {
+        if (not) c.hnU += p.u; else c.hdU += p.u;
+        if (p.classe === 'he') c.heDiaU += p.u; else c.heSemU += p.u;
+      }
+    });
+    return c;
+  }
+
+  /* op: { limites[7] (min por dia) ou limiteDiario (min), limiteSemanal (min), reducao (bool), prorrogModo, folgaModo,
+         sumula118 (bool, padrão true: intervalo acima do máximo legal conta como trabalho) } */
+  function calcularSemana(registros, op) {
+    // Jornada prevista por dia (op.limites, em min); compatível com o limite único antigo (op.limiteDiario)
+    var lims = registros.map(function (reg, i) { return op.limites ? op.limites[i] : op.limiteDiario; });
+    var dias = registros.map(function (reg, i) { return calcularDia(reg, op, lims[i]); });
+    var erros = [];
+    dias.forEach(function (d, i) { if (d.erros.length) erros.push(i); });
+    var res = { dias: dias, diasComErro: erros, avisosSemana: [] };
+    if (erros.length) return res;
+
+    // Feriado em dia de trabalho reduz o limite semanal pela jornada prevista do próprio dia
+    var feriadosUteis = 0, descontoFeriado = 0;
+    dias.forEach(function (d, i) { if (d.feriado && !d.folga) { feriadosUteis++; descontoFeriado += lims[i] || 0; } });
+    var limSem = Math.max(0, op.limiteSemanal - descontoFeriado);
+    res.limiteSemanalEfetivo = limSem; res.feriadosUteis = feriadosUteis; res.limites = lims;
+    // Limite semanal: excesso sobre as horas normais restantes, retirado do fim da semana
+    var normalU = 0;
+    dias.forEach(function (d) { if (!d.vazio) d.pedacos.forEach(function (p) { if (p.classe === 'normal') normalU += p.u; }); });
+    var excesso = normalU - limSem * U;
+    res.excessoSemanalU = Math.max(0, excesso);
+    for (var i = dias.length - 1; i >= 0 && excesso > 0; i--) {
+      var d = dias[i];
+      if (d.vazio) continue;
+      for (var k = d.pedacos.length - 1; k >= 0 && excesso > 0; k--) {
+        var p = d.pedacos[k];
+        if (p.classe !== 'normal') continue;
+        if (p.u <= excesso) { p.classe = 'hes'; excesso -= p.u; continue; }
+        var f = p.u / (p.fim - p.ini);
+        var corte = p.fim - excesso / f;
+        var novo = { ini: corte, fim: p.fim, tipo: p.tipo, u: excesso, classe: 'hes' };
+        p.fim = corte; p.u -= excesso; excesso = 0;
+        d.pedacos.splice(k + 1, 0, novo);
+      }
+    }
+
+    // Totais por dia (arredondados ao minuto por categoria) e da semana
+    var T = { trab: 0, nd: 0, nn: 0, hd: 0, hn: 0, heDia: 0, heSem: 0, fd: 0, fn: 0, prorrog: 0, relogio: 0, diasTrab: 0, diasRepousoTrab: 0, suprimido: 0, excesso118: 0 };
+    dias.forEach(function (d) {
+      if (d.vazio) return;
+      var c = somaClasse(d);
+      d.nd = uParaMin(c.ndU); d.nn = uParaMin(c.nnU); d.hd = uParaMin(c.hdU); d.hn = uParaMin(c.hnU);
+      d.heDia = uParaMin(c.heDiaU); d.heSem = uParaMin(c.heSemU);
+      d.fd = uParaMin(c.fdU); d.fn = uParaMin(c.fnU);
+      d.trab = d.nd + d.nn + d.hd + d.hn + d.fd + d.fn;
+      d.prorrogMin = uParaMin(d.prorrog.u);
+      T.trab += d.trab; T.nd += d.nd; T.nn += d.nn; T.hd += d.hd; T.hn += d.hn;
+      T.heDia += d.heDia; T.heSem += d.heSem; T.fd += d.fd; T.fn += d.fn;
+      T.prorrog += d.prorrogMin; T.relogio += d.relogioMin; T.diasTrab++;
+      T.suprimido += d.intervalo.suprimido; T.excesso118 += d.intervalo.excesso118;
+      if (d.repouso) T.diasRepousoTrab++;
+      if (!d.repouso && c.heDiaU > 120 * U && d.totalU <= LIMITE_DIA_MAX * U) d.avisos.push('Mais de 2 horas extras no dia (limite do art. 59 da CLT).');
+    });
+    res.totais = T;
+
+    // Interjornada (art. 66 CLT) entre dias consecutivos da semana
+    for (var j = 1; j < dias.length; j++) {
+      var a = dias[j - 1], b = dias[j];
+      if (a.vazio || b.vazio) continue;
+      var descanso = (1440 + b.e) - a.x;
+      if (descanso < 660) b.avisos.push('Descanso de ' + fmt(Math.max(0, descanso)) + ' desde a jornada anterior: inferior às 11 horas do art. 66 da CLT.');
+    }
+    // Trabalho no repouso: dobra, horas extras a 100% ou as duas coisas (op.folgaModo)
+    var modo = op.folgaModo || 'dobra';
+    T.dobraDias = (modo === 'dobra' || modo === 'ambos') ? T.diasRepousoTrab : 0;
+    T.he100 = (modo === 'he100' || modo === 'ambos') ? T.fd + T.fn : 0;
+    return res;
+  }
+
+  /* Valores devidos. par: { remuneracao, divisor, adHE (0,50..1,00), adNot (0,20..0,50), adInt (0,50..1,00), modo } */
+  function c2(v) { return Math.round(v * 100 + 1e-9) / 100; }
+  function calcularValores(T, par) {
+    var vh = par.remuneracao / par.divisor, a = par.adNot, h = par.adHE, modo = par.modo;
+    var H = function (min) { return min / 60; };
+    var he100 = modo === 'he100' || modo === 'ambos', dobra = modo === 'dobra' || modo === 'ambos';
+    var diaDobra = c2(par.remuneracao / 30 * 2);
+    function linha(rot, horas, fator, extra) { return { rotulo: rot, horas: horas, fator: fator, valor: c2(H(horas) * vh * fator), extra: extra || '' }; }
+    var m1 = [], m2 = [];
+    // Método 1: adicional noturno só sobre as normais noturnas; na extra noturna ele integra a base
+    if (T.nn) m1.push(linha('Adicional noturno sobre as horas normais noturnas', T.nn, a));
+    if (T.hd) m1.push(linha('Horas extras diurnas', T.hd, 1 + h));
+    if (T.hn) m1.push(linha('Horas extras noturnas', T.hn, (1 + a) * (1 + h)));
+    if (he100 && T.fd) m1.push(linha('Horas extras diurnas em folga ou feriado (100%)', T.fd, 2));
+    if (he100 && T.fn) m1.push(linha('Horas extras noturnas em folga ou feriado (100%)', T.fn, (1 + a) * 2));
+    if (!he100 && T.fn) m1.push(linha('Adicional noturno nas horas de folga ou feriado', T.fn, a));
+    // Método 2: adicional noturno sobre todas as horas noturnas; descontado do fator da extra noturna
+    var todasNot = T.nn + T.hn + T.fn;
+    if (todasNot) m2.push(linha('Adicional noturno sobre todas as horas noturnas', todasNot, a));
+    if (T.hd) m2.push(linha('Horas extras diurnas', T.hd, 1 + h));
+    if (T.hn) m2.push(linha('Horas extras noturnas', T.hn, (1 + a) * (1 + h) - a));
+    if (he100 && T.fd) m2.push(linha('Horas extras diurnas em folga ou feriado (100%)', T.fd, 2));
+    if (he100 && T.fn) m2.push(linha('Horas extras noturnas em folga ou feriado (100%)', T.fn, (1 + a) * 2 - a));
+    if (dobra && T.diasRepousoTrab) {
+      var ld = { rotulo: 'Dobra de folga ou feriado (remuneração ÷ 30 × 2 por dia)', dias: T.diasRepousoTrab, fator: 2, valor: c2(diaDobra * T.diasRepousoTrab) };
+      m1.push(ld); m2.push(ld);
+    }
+    function soma(l) { return c2(l.reduce(function (s, x) { return s + x.valor; }, 0)); }
+    // Intervalo intrajornada suprimido: apuração própria, sem compensar com as horas extras
+    // (art. 71, § 4º, da CLT: só o tempo suprimido, com no mínimo 50% sobre a hora normal; natureza indenizatória)
+    var adInt = Math.max(0.5, par.adInt || 0.5), intra = [];
+    if (T.suprimido) intra.push(linha('Intervalo intrajornada suprimido (art. 71, § 4º, da CLT)', T.suprimido, 1 + adInt));
+    return { vh: vh, diaDobra: diaDobra, m1: m1, m2: m2, total1: soma(m1), total2: soma(m2), intra: intra, totalIntra: soma(intra), adInt: adInt };
+  }
+
+  return { calcularSemana: calcularSemana, calcularValores: calcularValores, lerHora: lerHora, fmt: fmt, U: U };
+})();
+
+/* ===== INFRAESTRUTURA CALTRAB ===== */
+var CALTRAB_Storage = {
+  _mem: {},
+  get: function (k) {
+    try { return localStorage.getItem(k); } catch (e) {}
+    try { return sessionStorage.getItem(k); } catch (e) {}
+    return this._mem[k] !== undefined ? this._mem[k] : null;
+  },
+  set: function (k, v) {
+    try { localStorage.setItem(k, v); return; } catch (e) {}
+    try { sessionStorage.setItem(k, v); return; } catch (e) {}
+    this._mem[k] = v;
+  }
+};
+
+var CALTRAB_Track = {
+  evento: function (nome, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        var p = { calculadora: 'cartao-de-ponto-semanal' };
+        if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+        window.gtag('event', nome, p);
+      }
+    } catch (e) {}
+  }
+};
+
+function caltrabReady(fn) {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', fn); }
+  else { fn(); }
+}
+
+/* ===== CALCULADORA (interface) ===== */
+window.caltrabCalc = (function () {
+  'use strict';
+  var SLUG = 'cartao-de-ponto-semanal';
+  var DIAS_SEMANA = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+  var CAMPOS = [['entrada', 'Entrada'], ['saidaInt', 'Saída p/ intervalo'], ['retornoInt', 'Retorno do intervalo'], ['saida', 'Saída']];
+  var SVG_LUA = '<svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SVG_SOL = '<svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var EC141 = new Date(2026, 11, 16, 12, 0, 0);
+  var TRAT_FOLGA = { dobra: 'pagamento do dia em dobro', he100: 'horas extras a 100%', ambos: 'dia em dobro e horas extras a 100%' };
+  /* Modelos de jornada prevista por dia da semana (índice = getDay: 0 domingo … 6 sábado), em minutos */
+  var MODELOS = {
+    m44a: { semanal: 44, dias: [0, 480, 480, 480, 480, 480, 240] },
+    m44b: { semanal: 44, dias: [0, 528, 528, 528, 528, 528, 0] },
+    m42a: { semanal: 42, dias: [0, 504, 504, 504, 504, 504, 0] },
+    m42b: { semanal: 42, dias: [0, 510, 510, 510, 510, 480, 0] },
+    m42c: { semanal: 42, dias: [0, 480, 480, 480, 540, 540, 0] },
+    m40: { semanal: 40, dias: [0, 480, 480, 480, 480, 480, 0] },
+    m36: { semanal: 36, dias: [0, 432, 432, 432, 432, 432, 0] }
+  };
+  var DIAS_CURTOS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  function c2(v) { return Math.round(v * 100 + 1e-9) / 100; }
+  function fmtR(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function fmtFator(f) { var s = f.toFixed(4).replace(/0+$/, ''); if (/\.\d$/.test(s)) s += '0'; if (/\.$/.test(s)) s += '00'; return s.replace('.', ','); }
+  function lerMoeda(txt) {
+    var s = String(txt || '').trim().replace(/[^\d,.]/g, '');
+    if (!s) return null;
+    if (s.indexOf(',') > -1) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    var v = parseFloat(s);
+    return isNaN(v) ? NaN : v;
+  }
+  var semanaAtual = [];
+  var ultimo = null;
+
+  function $(id) { return document.getElementById(id); }
+  function dois(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtData(d) { return dois(d.getDate()) + '/' + dois(d.getMonth() + 1) + '/' + d.getFullYear(); }
+  function fmtDec(min) { return (min / 60).toFixed(2).replace('.', ','); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function mostrarErro(id, msg) { var el = $(id); if (el) el.textContent = msg; }
+  function limparErro(id) { var el = $(id); if (el) el.textContent = ''; }
+
+  function formatarHora(valor) {
+    var d = String(valor).replace(/\D/g, '').slice(0, 4);
+    return d.length > 2 ? d.slice(0, 2) + ':' + d.slice(2) : d;
+  }
+
+  function lerData() {
+    var v = $('js-data').value;
+    if (!v) return null;
+    var p = v.split('-').map(Number);
+    if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
+    return new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+  }
+
+  /* ----- Montagem da semana ----- */
+  function valoresAtuais() {
+    var linhas = [];
+    for (var i = 0; i < 7; i++) {
+      var r = {};
+      CAMPOS.forEach(function (c) { var el = $('js-' + c[0] + '-' + i); r[c[0]] = el ? el.value : ''; });
+      var jor = $('js-jornada-' + i); r.jornada = jor ? jor.value : '';
+      var chk = $('js-repouso-' + i); r.repouso = chk ? chk.checked : false;
+      var fer = $('js-feriado-' + i); r.feriado = fer ? fer.checked : false;
+      linhas.push(r);
+    }
+    return linhas;
+  }
+
+  function montarSemana() {
+    limparErro('js-erro-data');
+    $('js-data').classList.remove('calc-input-erro');
+    var ref = lerData();
+    var cont = $('js-ponto-linhas');
+    if (!ref) { semanaAtual = []; cont.innerHTML = '<div class="ponto-vazio">Escolha a data de referência para montar a semana.</div>'; return; }
+    if (ref < new Date(2026, 11, 1, 12, 0, 0)) {
+      mostrarErro('js-erro-data', 'Informe uma data a partir de 01/12/2026.');
+      $('js-data').classList.add('calc-input-erro');
+      semanaAtual = []; cont.innerHTML = '<div class="ponto-vazio">Esta calculadora apura semanas a partir de dezembro de 2026.</div>';
+      return;
+    }
+    var inicio = +$('js-inicio-semana').value;
+    var desloc = (ref.getDay() - inicio + 7) % 7;
+    var primeiro = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - desloc, 12, 0, 0);
+    var antigos = semanaAtual.length ? valoresAtuais() : null;
+    semanaAtual = [];
+    var html = '';
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(primeiro.getFullYear(), primeiro.getMonth(), primeiro.getDate() + i, 12, 0, 0);
+      semanaAtual.push(d);
+      var rep = antigos ? antigos[i].repouso : false, fer = antigos ? antigos[i].feriado : false;
+      var mod = MODELOS[$('js-modelo-jornada').value];
+      var jor = antigos ? antigos[i].jornada : (mod ? MOTOR.fmt(mod.dias[d.getDay()]) : '08:00');
+      html += '<div class="ponto-linha' + (rep || fer ? ' repouso' : '') + '" id="js-linha-' + i + '"><div class="ponto-data">' + fmtData(d) + '<small>' + DIAS_SEMANA[d.getDay()] + '</small></div>' +
+        '<div class="ponto-marcas"><label class="ponto-folga" for="js-repouso-' + i + '"><input type="checkbox" id="js-repouso-' + i + '" class="calc-check"' + (rep ? ' checked' : '') + '><span>Folga</span></label>' +
+        '<label class="ponto-folga" for="js-feriado-' + i + '"><input type="checkbox" id="js-feriado-' + i + '" class="calc-check"' + (fer ? ' checked' : '') + '><span>Feriado</span></label></div>' +
+        '<div><label class="ponto-rotulo" for="js-jornada-' + i + '">Jornada prevista</label>' +
+        '<input type="text" id="js-jornada-' + i + '" class="calc-input caltrab-hora ponto-jornada" inputmode="numeric" maxlength="5" placeholder="hh:mm" autocomplete="off" value="' + esc(jor) + '" aria-label="Jornada prevista em ' + fmtData(d) + '"></div>';
+      CAMPOS.forEach(function (c) {
+        var val = antigos ? antigos[i][c[0]] : '';
+        html += '<div><label class="ponto-rotulo" for="js-' + c[0] + '-' + i + '">' + c[1] + '</label>' +
+          '<input type="text" id="js-' + c[0] + '-' + i + '" class="calc-input caltrab-hora" inputmode="numeric" maxlength="5" placeholder="hh:mm" autocomplete="off" value="' + esc(val) + '" aria-label="' + c[1] + ' em ' + fmtData(d) + '"></div>';
+      });
+      html += '<div class="msg-erro" id="js-erro-linha-' + i + '" role="alert"></div></div>';
+    }
+    cont.innerHTML = html;
+  }
+
+  /* ----- Validação dos campos gerais ----- */
+  function validarGerais() {
+    var ok = true;
+    var ref = lerData();
+    if (!ref) { mostrarErro('js-erro-data', 'Informe a data de referência.'); $('js-data').classList.add('calc-input-erro'); ok = false; }
+    else if (!semanaAtual.length) ok = false;
+    if (!$('js-limite-semanal').value) { mostrarErro('js-erro-limite-semanal', 'Selecione o limite semanal.'); $('js-limite-semanal').classList.add('calc-input-erro'); ok = false; }
+    return ok;
+  }
+
+  /* Jornada prevista de cada dia (00:00 a 10:00). Dia de folga não precisa de jornada.
+     Retorna o vetor em minutos ou null se houver erro (mostrado na linha do dia). */
+  function lerJornadas(regs) {
+    var lims = [], ok = true;
+    regs.forEach(function (r, i) {
+      var el = $('js-jornada-' + i), v = MOTOR.lerHora(r.jornada);
+      el.classList.remove('calc-input-erro');
+      if (r.repouso && (v === null || isNaN(v) || v > 600)) { lims.push(0); return; }
+      var msg = '';
+      if (v === null) msg = 'Informe a jornada prevista do dia (00:00 se não houver jornada nesse dia).';
+      else if (isNaN(v)) msg = 'Jornada prevista inválida. Use hh:mm.';
+      else if (v > 600) msg = 'A jornada prevista do dia deve ficar entre 00:00 e 10:00.';
+      if (msg) { ok = false; el.classList.add('calc-input-erro'); mostrarErro('js-erro-linha-' + i, msg); lims.push(0); }
+      else lims.push(v);
+    });
+    return ok ? lims : null;
+  }
+
+  /* Remuneração, divisor e adicionais. Retorna null (sem remuneração), false (erro) ou parâmetros */
+  function lerParametrosValor() {
+    limparErro('js-erro-remuneracao'); limparErro('js-erro-divisor');
+    $('js-remuneracao').classList.remove('calc-input-erro'); $('js-divisor-valor').classList.remove('calc-input-erro');
+    var rem = lerMoeda($('js-remuneracao').value);
+    if (rem === null) return null;
+    if (isNaN(rem) || rem <= 0) { mostrarErro('js-erro-remuneracao', 'Informe a remuneração em reais. Ex.: 3.500,00'); $('js-remuneracao').classList.add('calc-input-erro'); return false; }
+    var tipo = $('js-divisor').value, div = 0;
+    if (tipo === '220') div = 220;
+    else if (tipo === 'personalizado') {
+      div = parseFloat(String($('js-divisor-valor').value).replace(',', '.'));
+      if (isNaN(div) || div < 1 || div > 400) { mostrarErro('js-erro-divisor', 'Informe um divisor entre 1 e 400.'); $('js-divisor-valor').classList.add('calc-input-erro'); return false; }
+    }
+    return { remuneracao: rem, divisor: div, adHE: +$('js-adicional-he').value / 100, adNot: +$('js-adicional-noturno').value / 100, adInt: Math.max(50, +$('js-adicional-intervalo').value) / 100 };
+  }
+
+  /* Duas folgas a partir da semana que contém 16/12/2026 (EC 141); antes, uma ou duas */
+  function validarFolgas(regs) {
+    limparErro('js-erro-folgas');
+    var n = regs.filter(function (r) { return r.repouso; }).length;
+    var posEC = semanaAtual[6] >= EC141;
+    if (posEC && n !== 2) {
+      mostrarErro('js-erro-folgas', n < 2 ? 'Marque os dois dias de folga da semana (' + n + ' marcado' + (n === 1 ? '' : 's') + ').' : 'Marque apenas dois dias de folga (' + n + ' marcados).');
+      return false;
+    }
+    if (!posEC && (n < 1 || n > 2)) {
+      mostrarErro('js-erro-folgas', 'Semana anterior à EC 141/2026: marque um ou dois dias de folga.');
+      return false;
+    }
+    return true;
+  }
+
+  /* ----- Cálculo ----- */
+  function calcular() {
+    limparErro('js-erro-geral');
+    var okGerais = validarGerais();
+    if (!semanaAtual.length) {
+      mostrarErro('js-erro-geral', 'Escolha uma data de referência válida para montar a semana.');
+      CALTRAB_Track.evento('erro_validacao', { campo: 'data' });
+      $('js-data').focus();
+      return;
+    }
+    var regs = valoresAtuais();
+    var algum = regs.some(function (r) { return r.entrada || r.saidaInt || r.retornoInt || r.saida; });
+    if (!algum) { mostrarErro('js-erro-geral', 'Digite as marcações de pelo menos um dia.'); CALTRAB_Track.evento('erro_validacao', { campo: 'marcacoes' }); return; }
+    if (!okGerais) { mostrarErro('js-erro-geral', 'Corrija os campos destacados.'); CALTRAB_Track.evento('erro_validacao', { campo: 'limites' }); return; }
+    if (!validarFolgas(regs)) { mostrarErro('js-erro-geral', 'Marque os dias de folga da semana.'); CALTRAB_Track.evento('erro_validacao', { campo: 'folgas' }); $('js-ponto-grade').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    for (var li = 0; li < 7; li++) limparErro('js-erro-linha-' + li);
+    var lims = lerJornadas(regs);
+    if (!lims) {
+      mostrarErro('js-erro-geral', 'Informe a jornada prevista de cada dia de trabalho.');
+      CALTRAB_Track.evento('erro_validacao', { campo: 'jornada_prevista' });
+      $('js-ponto-grade').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var par = lerParametrosValor();
+    if (par === false) { mostrarErro('js-erro-geral', 'Corrija os campos de valor destacados.'); CALTRAB_Track.evento('erro_validacao', { campo: 'valores' }); return; }
+    var op = {
+      limites: lims,
+      limiteSemanal: (+$('js-limite-semanal').value) * 60,
+      sumula118: $('js-sumula118').value === 'aplicar',
+      reducao: $('js-reducao').checked,
+      prorrogModo: $('js-prorrogacao').value,
+      folgaModo: $('js-trabalho-folga').value
+    };
+    var res = MOTOR.calcularSemana(regs, op);
+    var primeiroErro = null;
+    res.dias.forEach(function (d, i) {
+      CAMPOS.forEach(function (c) { $('js-' + c[0] + '-' + i).classList.remove('calc-input-erro'); });
+      if (d.erros.length) {
+        mostrarErro('js-erro-linha-' + i, d.erros.join(' '));
+        CAMPOS.forEach(function (c) { var el = $('js-' + c[0] + '-' + i); if (el.value || c[0] === 'entrada' || c[0] === 'saida') el.classList.add('calc-input-erro'); });
+        if (primeiroErro === null) primeiroErro = i;
+      }
+    });
+    if (primeiroErro !== null) {
+      mostrarErro('js-erro-geral', 'Há marcações a corrigir na semana.');
+      CALTRAB_Track.evento('erro_validacao', { campo: 'marcacoes_dia' });
+      $('js-linha-' + primeiroErro).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var valores = null;
+    if (par) { par.modo = op.folgaModo; if (!par.divisor) par.divisor = op.limiteSemanal / 60 * 5; valores = MOTOR.calcularValores(res.totais, par); valores.par = par; }
+    ultimo = { res: res, op: op, regs: regs, datas: semanaAtual.slice(), avisos: montarAvisos(res, op), valores: valores };
+    renderizar();
+    CALTRAB_Track.evento('calculo_realizado', { limite_semanal: $('js-limite-semanal').value, prorrogacao: op.prorrogModo, reducao: op.reducao ? 'sim' : 'nao', trabalho_folga: res.totais.diasRepousoTrab ? op.folgaModo : 'nenhum' });
+  }
+
+  function statusProrrog(d) {
+    if (d.vazio || !d.prorrog.candidata) return '—';
+    var pct = Math.round(d.prorrog.percentualNoturno * 100) + '% noturno';
+    if (d.prorrog.aplicada) return 'Aplicada (' + MOTOR.fmt(d.prorrogMin) + ')';
+    if (d.prorrog.recomendada) return 'Recomendada, não aplicada (' + pct + ')';
+    return 'Não recomendada (' + pct + ')';
+  }
+
+  function marcacoesTexto(r) {
+    var tipo = r.repouso && r.feriado ? 'Folga e feriado' : (r.feriado ? 'Feriado' : (r.repouso ? 'Folga' : ''));
+    if (!r.entrada) return tipo || 'Sem marcação';
+    return (tipo ? tipo + (tipo === 'Folga' ? ' trabalhada: ' : ' trabalhado: ') : '') + r.entrada + (r.saidaInt ? '–' + r.saidaInt + ' | ' + r.retornoInt : '') + '–' + r.saida;
+  }
+
+  function montarAvisos(res, op) {
+    var av = [];
+    var fim = semanaAtual[6];
+    if (fim < EC141) av.push('Semana anterior à vigência da EC 141/2026 (16/12/2026): o limite constitucional ainda era de 44 horas semanais. Limites menores só valem aqui se previstos no contrato ou em norma coletiva.');
+    else if (op.limiteSemanal > 2520) av.push('Limite de 44 horas em semana alcançada pela EC 141/2026: acima do limite constitucional de 42 horas semanais. Confira o limite semanal escolhido.');
+    var acima8 = [], somaPrev = 0;
+    res.dias.forEach(function (d, i) {
+      if (d.folga) return;
+      somaPrev += op.limites[i];
+      if (op.limites[i] > 480) acima8.push(DIAS_CURTOS[semanaAtual[i].getDay()] + ' ' + MOTOR.fmt(op.limites[i]));
+    });
+    if (acima8.length) av.push('Jornada prevista acima de 8 horas (' + acima8.join(', ') + '): depende de acordo ou convenção coletiva (com a ressalva da liminar do STF nas ADIs 8041/8042 para jornadas uniformes de até 8h24). Sem essa base, o excesso sobre a 8ª hora é hora extra.');
+    if (somaPrev !== op.limiteSemanal) av.push('A soma das jornadas previstas nos dias sem folga (' + MOTOR.fmt(somaPrev) + ') ' + (somaPrev > op.limiteSemanal ? 'passa do' : 'não chega ao') + ' limite semanal (' + MOTOR.fmt(op.limiteSemanal) + '). ' + (somaPrev > op.limiteSemanal ? 'Horas dentro da jornada do dia podem virar extras pelo limite semanal.' : 'Nesse caso, o limite semanal só é alcançado com horas que já são extras pelo limite diário.') + ' Confira a escala.');
+    if (op.limiteSemanal === 1800 && (res.totais.hd + res.totais.hn) > 0) av.push('Limite de 30 horas com horas extras: no regime de tempo parcial de até 30 horas semanais não se admitem horas suplementares (art. 58-A da CLT).');
+    if (res.feriadosUteis) av.push('Feriado em dia de trabalho: o limite semanal passa de ' + MOTOR.fmt(op.limiteSemanal) + ' para ' + MOTOR.fmt(res.limiteSemanalEfetivo) + ' (jornada prevista do dia de feriado descontada).');
+    res.dias.forEach(function (d, i) {
+      if (d.repouso && !d.vazio) av.push(fmtData(semanaAtual[i]) + ': trabalho em ' + (d.feriado ? 'feriado' : 'dia de folga') + ', tratado como ' + TRAT_FOLGA[op.folgaModo] + ' (Lei 605/1949 e Súmula 146 do TST). As horas desse dia ficam fora dos limites diário e semanal.');
+      if (!d.repouso && d.vazio && op.limites[i] > 0) av.push(fmtData(semanaAtual[i]) + ': dia de trabalho sem marcação. Confira se foi falta, feriado ou folga compensatória.');
+      d.avisos.forEach(function (a) { av.push(fmtData(semanaAtual[i]) + ': ' + a); });
+    });
+    return av;
+  }
+
+  function renderizar() {
+    var res = ultimo.res, T = res.totais, F = MOTOR.fmt;
+    $('js-resultado-titulo').textContent = 'Resultado da semana de ' + fmtData(ultimo.datas[0]) + ' a ' + fmtData(ultimo.datas[6]);
+    $('js-r-trab').innerHTML = F(T.trab) + '<small>' + fmtDec(T.trab) + ' h</small>';
+    $('js-r-nd').innerHTML = F(T.nd) + '<small>' + fmtDec(T.nd) + ' h</small>';
+    $('js-r-nn').innerHTML = F(T.nn) + '<small>' + fmtDec(T.nn) + ' h</small>';
+    $('js-r-hd').innerHTML = F(T.hd) + '<small>' + fmtDec(T.hd) + ' h</small>';
+    $('js-r-hn').innerHTML = F(T.hn) + '<small>' + fmtDec(T.hn) + ' h</small>';
+    $('js-r-prorrog').innerHTML = F(T.prorrog) + '<small>' + fmtDec(T.prorrog) + ' h</small>';
+
+    var linhas = '';
+    res.dias.forEach(function (d, i) {
+      var dt = ultimo.datas[i];
+      var rot = fmtData(dt) + ' · ' + DIAS_SEMANA[dt.getDay()].replace('-feira', '');
+      if (d.vazio) { linhas += '<tr><td>' + rot + '</td><td>' + marcacoesTexto(ultimo.regs[i]) + '</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>'; return; }
+      var hf = d.fd + d.fn;
+      linhas += '<tr' + (d.repouso ? ' class="repouso"' : '') + '><td>' + rot + '</td><td>' + esc(marcacoesTexto(ultimo.regs[i])) + '</td><td>' + F(d.trab) + '</td><td>' + F(d.nd) + '</td><td>' + F(d.nn) +
+        '</td><td>' + F(d.hd) + '</td><td>' + F(d.hn) + '</td><td>' + (hf ? F(hf) : '—') + '</td><td>' + (d.intervalo.suprimido ? F(d.intervalo.suprimido) : '—') + '</td><td>' + statusProrrog(d) + '</td></tr>';
+    });
+    linhas += '<tr class="destaque"><td>Total da semana</td><td>' + T.diasTrab + ' dia(s)</td><td>' + F(T.trab) + '</td><td>' + F(T.nd) + '</td><td>' + F(T.nn) + '</td><td>' + F(T.hd) + '</td><td>' + F(T.hn) + '</td><td>' + F(T.fd + T.fn) + '</td><td>' + F(T.suprimido) + '</td><td>' + F(T.prorrog) + '</td></tr>';
+    $('js-tabela-corpo').innerHTML = linhas;
+
+    var normais = T.nd + T.nn;
+    var comp = '';
+    comp += '<div class="result-linha"><span class="result-label">Extras por excesso da jornada prevista de cada dia</span><span class="result-valor">' + F(T.heDia) + '</span></div>';
+    comp += '<div class="result-linha"><span class="result-label">Extras por excesso do limite semanal (' + F(res.limiteSemanalEfetivo) + '), sem contar de novo as diárias</span><span class="result-valor">' + F(T.heSem) + '</span></div>';
+    comp += '<div class="result-linha"><span class="result-label">Horas normais da semana</span><span class="result-valor">' + F(normais) + ' de ' + F(res.limiteSemanalEfetivo) + '</span></div>';
+    comp += '<div class="result-linha"><span class="result-label">Tempo de relógio trabalhado (sem a redução noturna)</span><span class="result-valor">' + F(T.relogio) + '</span></div>';
+    if (T.diasRepousoTrab) {
+      var modo = ultimo.op.folgaModo;
+      comp += '<div class="result-titulo">Trabalho em folga ou feriado</div>';
+      comp += '<div class="result-linha"><span class="result-label">Folgas e feriados trabalhados</span><span class="result-valor">' + T.diasRepousoTrab + ' dia(s) · ' + F(T.fd + T.fn) + '</span></div>';
+      comp += '<div class="result-linha"><span class="result-label">Horas diurnas / noturnas em folga ou feriado</span><span class="result-valor">' + F(T.fd) + ' / ' + F(T.fn) + '</span></div>';
+      if (modo === 'dobra' || modo === 'ambos') comp += '<div class="result-linha destaque"><span class="result-label">Dias a pagar em dobro</span><span class="result-valor">' + T.dobraDias + '</span></div>';
+      if (modo === 'he100' || modo === 'ambos') comp += '<div class="result-linha destaque"><span class="result-label">Horas extras a 100% (diurnas / noturnas)</span><span class="result-valor">' + F(T.he100) + ' (' + F(T.fd) + ' / ' + F(T.fn) + ')</span></div>';
+    }
+    comp += '<div class="result-titulo">Intervalo intrajornada (apuração separada)</div>';
+    comp += '<div class="result-linha destaque"><span class="result-label">Intervalo suprimido na semana (art. 71, § 4º, da CLT)</span><span class="result-valor">' + F(T.suprimido) + '</span></div>';
+    comp += '<div class="result-linha"><span class="result-label">Excesso de intervalo computado como trabalho (Súmula 118 do TST)</span><span class="result-valor">' + (ultimo.op.sumula118 ? F(T.excesso118) : 'não aplicado') + '</span></div>';
+    $('js-composicao').innerHTML = comp;
+    renderValores();
+
+    var av = ultimo.avisos;
+    if (av.length) {
+      $('js-avisos').innerHTML = '<div class="calc-aviso calc-aviso-atencao"><strong>Pontos de atenção</strong><ul>' + av.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+    } else {
+      $('js-avisos').innerHTML = '<div class="calc-aviso calc-aviso-ok">Nenhum ponto de atenção nas marcações informadas.</div>';
+    }
+    var bloco = $('js-resultado');
+    bloco.classList.remove('result-oculto');
+    limparErro('js-erro-exportar');
+    bloco.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function tabelaValores(titulo, linhas, total) {
+    var h = '<div><div class="result-titulo">' + titulo + '</div><div class="result-tabela-wrap"><table class="result-tabela"><thead><tr><th>Parcela</th><th>Horas</th><th>Fator</th><th>Valor</th></tr></thead><tbody>';
+    linhas.forEach(function (l) {
+      var horas = l.dias ? l.dias + ' dia(s)' : MOTOR.fmt(l.horas), fator = l.dias ? '÷ 30 × 2' : fmtFator(l.fator);
+      h += '<tr><td>' + esc(l.rotulo) + '</td><td>' + horas + '</td><td>' + fator + '</td><td>' + fmtR(l.valor) + '</td></tr>';
+    });
+    if (!linhas.length) h += '<tr><td colspan="4">Nenhuma hora extra, noturna ou de folga na semana.</td></tr>';
+    return h + '<tr class="destaque"><td colspan="3">Total</td><td>' + fmtR(total) + '</td></tr></tbody></table></div></div>';
+  }
+
+  function renderValores() {
+    var V = ultimo.valores, el = $('js-valores');
+    if (!V) { el.innerHTML = '<div class="calc-aviso calc-aviso-info">Informe a remuneração mensal para ver o valor das horas extras e do adicional noturno.</div>'; return; }
+    var p = V.par;
+    var h = '<div class="result-titulo">Valores devidos na semana</div>';
+    h += '<div class="result-linha"><span class="result-label">Valor da hora normal (' + fmtR(p.remuneracao) + ' ÷ ' + String(p.divisor).replace('.', ',') + ')</span><span class="result-valor">' + fmtR(V.vh) + '</span></div>';
+    h += '<div class="result-linha"><span class="result-label">Adicionais: horas extras ' + Math.round(p.adHE * 100) + '% · noturno ' + Math.round(p.adNot * 100) + '% · folga e feriado 100%</span><span class="result-valor">&nbsp;</span></div>';
+    h += '<div class="valores-grid">' + tabelaValores('Método 1 — noturno só nas horas normais', V.m1, V.total1) + tabelaValores('Método 2 — noturno em todas as horas noturnas', V.m2, V.total2) + '</div>';
+    h += '<p class="result-nota">Os dois métodos chegam ao mesmo total (OJ 97 da SDI-1 do TST); escolha o que corresponde às rubricas da sua folha. Diferença de centavos decorre do arredondamento de cada linha. Valores sem reflexos em DSR, férias, 13º salário e FGTS.</p>';
+    h += '<div class="result-titulo">Intervalo intrajornada suprimido</div>';
+    if (V.intra.length) {
+      h += '<div class="result-tabela-wrap"><table class="result-tabela"><thead><tr><th>Parcela</th><th>Horas</th><th>Fator</th><th>Valor</th></tr></thead><tbody>';
+      V.intra.forEach(function (l) { h += '<tr><td>' + esc(l.rotulo) + '</td><td>' + MOTOR.fmt(l.horas) + '</td><td>' + fmtFator(l.fator) + '</td><td>' + fmtR(l.valor) + '</td></tr>'; });
+      h += '</tbody></table></div>';
+      h += '<div class="result-linha destaque"><span class="result-label">Total da semana: horas extras e adicionais + intervalo suprimido</span><span class="result-valor">' + fmtR(c2(V.total1 + V.totalIntra)) + '</span></div>';
+    } else h += '<div class="calc-aviso calc-aviso-ok">Nenhum intervalo suprimido na semana.</div>';
+    h += '<p class="result-nota">O intervalo suprimido é apurado à parte das horas extras, sem compensação entre elas: só o tempo que faltou, com adicional de ' + Math.round(V.adInt * 100) + '% sobre a hora normal e natureza indenizatória (art. 71, § 4º, da CLT), sem reflexos.</p>';
+    el.innerHTML = h;
+  }
+
+  /* Modelo de jornada: preenche a jornada prevista de cada dia pelo dia da semana e o limite semanal */
+  function aplicarModelo() {
+    var mod = MODELOS[$('js-modelo-jornada').value];
+    if (!mod) return;
+    $('js-limite-semanal').value = String(mod.semanal);
+    $('js-limite-semanal').classList.remove('calc-input-erro'); limparErro('js-erro-limite-semanal');
+    for (var i = 0; i < semanaAtual.length; i++) {
+      var el = $('js-jornada-' + i);
+      if (el) { el.value = MOTOR.fmt(mod.dias[semanaAtual[i].getDay()]); el.classList.remove('calc-input-erro'); }
+    }
+  }
+
+  /* Atalho: a mesma jornada prevista em todos os dias sem folga marcada */
+  function aplicarMesmaJornada() {
+    var campo = $('js-jornada-todos'), v = MOTOR.lerHora(campo.value);
+    limparErro('js-erro-jornada-todos'); campo.classList.remove('calc-input-erro');
+    if (v === null || isNaN(v) || v > 600) { mostrarErro('js-erro-jornada-todos', 'Informe uma jornada entre 00:00 e 10:00.'); campo.classList.add('calc-input-erro'); return; }
+    if (!semanaAtual.length) { mostrarErro('js-erro-jornada-todos', 'Escolha primeiro a data de referência.'); return; }
+    $('js-modelo-jornada').value = '';
+    for (var i = 0; i < 7; i++) {
+      if ($('js-repouso-' + i).checked) continue;
+      var el = $('js-jornada-' + i); el.value = MOTOR.fmt(v); el.classList.remove('calc-input-erro');
+    }
+  }
+
+  function replicar() {
+    if (!semanaAtual.length) { mostrarErro('js-erro-geral', 'Escolha primeiro a data de referência.'); return; }
+    var linhas = valoresAtuais(), base = null;
+    for (var b = 0; b < 7; b++) { if (!linhas[b].repouso && !linhas[b].feriado) { base = b; break; } }
+    if (!linhas.some(function (r) { return r.repouso; })) { mostrarErro('js-erro-geral', 'Marque primeiro os dias de folga.'); return; }
+    if (base === null || (!linhas[base].entrada && !linhas[base].saida)) { mostrarErro('js-erro-geral', 'Preencha o primeiro dia de trabalho antes de repetir.'); return; }
+    limparErro('js-erro-geral');
+    for (var i = base + 1; i < 7; i++) {
+      if (linhas[i].repouso || linhas[i].feriado) continue;
+      CAMPOS.forEach(function (c) { $('js-' + c[0] + '-' + i).value = linhas[base][c[0]]; });
+      limparErro('js-erro-linha-' + i);
+    }
+  }
+
+  function limpar() {
+    for (var i = 0; i < 7; i++) {
+      CAMPOS.forEach(function (c) { var el = $('js-' + c[0] + '-' + i); if (el) { el.value = ''; el.classList.remove('calc-input-erro'); } });
+      var chk = $('js-repouso-' + i); if (chk) { chk.checked = false; $('js-feriado-' + i).checked = false; $('js-linha-' + i).classList.remove('repouso'); }
+      limparErro('js-erro-linha-' + i);
+    }
+    limparErro('js-erro-geral'); limparErro('js-erro-folgas');
+    $('js-resultado').classList.add('result-oculto');
+    ultimo = null;
+  }
+
+  /* ----- Exportação (lazy load) ----- */
+  function statusExport(msg) {
+    var el = $('js-exportar-status');
+    if (msg) { el.textContent = msg; el.classList.remove('result-oculto'); } else { el.textContent = ''; el.classList.add('result-oculto'); }
+    $('js-btn-pdf').disabled = !!msg; $('js-btn-excel').disabled = !!msg;
+  }
+  function falhaExport(m) { statusExport(''); mostrarErro('js-erro-exportar', m); }
+
+  function carregarScript(src, ok, falha) {
+    var s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = falha;
+    document.head.appendChild(s);
+  }
+  function carregarJsPDF(callback) {
+    if (window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable) { callback(); return; }
+    statusExport('Carregando o gerador de PDF…');
+    var falha = function () { falhaExport('Falha ao carregar PDF. Verifique sua conexão.'); };
+    var autot = function () { carregarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js', function () { statusExport(''); callback(); }, falha); };
+    if (window.jspdf) { autot(); return; }
+    carregarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', autot, falha);
+  }
+  function carregarXLSX(callback) {
+    if (window.XLSX) { callback(); return; }
+    statusExport('Carregando o gerador de planilha…');
+    carregarScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', function () { statusExport(''); callback(); },
+      function () { falhaExport('Falha ao carregar Excel. Verifique sua conexão.'); });
+  }
+
+  function dadosExport() {
+    var res = ultimo.res, F = MOTOR.fmt, T = res.totais;
+    var head = ['Data', 'Dia', 'Marcações', 'Trabalhadas', 'Normais diurnas', 'Normais noturnas', 'Extras diurnas', 'Extras noturnas', 'Folga/feriado', 'Interv. suprimido', 'Prorrogação'];
+    var body = res.dias.map(function (d, i) {
+      var dt = ultimo.datas[i];
+      if (d.vazio) return [fmtData(dt), DIAS_SEMANA[dt.getDay()], marcacoesTexto(ultimo.regs[i]), '', '', '', '', '', '', '', ''];
+      return [fmtData(dt), DIAS_SEMANA[dt.getDay()], marcacoesTexto(ultimo.regs[i]), F(d.trab), F(d.nd), F(d.nn), F(d.hd), F(d.hn), (d.fd + d.fn) ? F(d.fd + d.fn) : '', d.intervalo.suprimido ? F(d.intervalo.suprimido) : '', statusProrrog(d)];
+    });
+    var total = ['Total', T.diasTrab + ' dia(s)', '', F(T.trab), F(T.nd), F(T.nn), F(T.hd), F(T.hn), F(T.fd + T.fn), F(T.suprimido), F(T.prorrog)];
+    var prev = ultimo.datas.map(function (dt, i) { return DIAS_CURTOS[dt.getDay()] + ' ' + (ultimo.regs[i].repouso ? 'folga' : F(ultimo.op.limites[i])); }).join(' · ');
+    var params = [
+      ['Semana', fmtData(ultimo.datas[0]) + ' a ' + fmtData(ultimo.datas[6])],
+      ['Jornada prevista', prev],
+      ['Limite semanal', $('js-limite-semanal').value + ' horas' + (res.feriadosUteis ? ' (' + F(res.limiteSemanalEfetivo) + ' com feriado)' : '')],
+      ['Hora noturna reduzida', ultimo.op.reducao ? 'Aplicada (52min30s)' : 'Não aplicada'],
+      ['Prorrogação (Súmula 60, II)', $('js-prorrogacao').options[$('js-prorrogacao').selectedIndex].text],
+      ['Extras por excesso diário', F(T.heDia)],
+      ['Extras por excesso semanal', F(T.heSem)],
+      ['Trabalho em folga ou feriado', T.diasRepousoTrab ? T.diasRepousoTrab + ' dia(s), ' + F(T.fd + T.fn) + ' - ' + TRAT_FOLGA[ultimo.op.folgaModo] : 'Nenhum'],
+      ['Dias em dobro / extras a 100%', T.dobraDias + ' / ' + F(T.he100)],
+      ['Tempo de relógio trabalhado', F(T.relogio)],
+      ['Intervalo suprimido (art. 71, § 4º)', F(T.suprimido)],
+      ['Excesso de intervalo (Súmula 118)', ultimo.op.sumula118 ? F(T.excesso118) : 'Não aplicado']
+    ];
+    var V = ultimo.valores, val = null;
+    if (V) {
+      var lin = function (l) { return [l.rotulo, l.dias ? l.dias + ' dia(s)' : F(l.horas), l.dias ? '÷ 30 × 2' : fmtFator(l.fator), fmtR(l.valor)]; };
+      val = { info: 'Valor da hora: ' + fmtR(V.par.remuneracao) + ' / ' + String(V.par.divisor).replace('.', ',') + ' = ' + fmtR(V.vh) + ' · Adicionais: HE ' + Math.round(V.par.adHE * 100) + '%, noturno ' + Math.round(V.par.adNot * 100) + '%, folga e feriado 100%',
+        m1: V.m1.map(lin).concat([['Total', '', '', fmtR(V.total1)]]), m2: V.m2.map(lin).concat([['Total', '', '', fmtR(V.total2)]]),
+        intra: V.intra.map(lin), totalIntra: fmtR(V.totalIntra), geral: fmtR(c2(V.total1 + V.totalIntra)), adInt: Math.round(V.adInt * 100) };
+    }
+    return { head: head, body: body, total: total, params: params, T: T, val: val };
+  }
+
+  function pdfTexto(s) { return String(s).replace(/[–—]/g, '-').replace(/…/g, '...'); }
+
+  function exportarPDF() {
+    if (!ultimo) return;
+    limparErro('js-erro-exportar');
+    carregarJsPDF(function () {
+      try {
+        var x = dadosExport();
+        var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(26, 54, 93);
+        doc.text('Cartão de Ponto Semanal - CALTRAB', 14, 16);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(40, 40, 40);
+        var y = 23;
+        x.params.forEach(function (p, i) {
+          var col = i < 5 ? 14 : (i < 10 ? 112 : 205); var yy = y + (i % 5) * 5;
+          doc.text(doc.splitTextToSize(pdfTexto(p[0] + ': ' + p[1]), i < 5 ? 94 : 88)[0], col, yy);
+        });
+        doc.autoTable({
+          head: [x.head.map(pdfTexto)], body: x.body.map(function (r) { return r.map(pdfTexto); }).concat([x.total.map(pdfTexto)]),
+          startY: y + 27, styles: { fontSize: 8.5, halign: 'center', cellPadding: 2 },
+          headStyles: { fillColor: [26, 54, 93], textColor: 255 },
+          columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' }, 2: { halign: 'left' } },
+          didParseCell: function (data) { if (data.section === 'body' && data.row.index === x.body.length) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = [232, 240, 251]; } }
+        });
+        var yf = doc.lastAutoTable.finalY + 8;
+        if (x.val) {
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(26, 54, 93);
+          if (yf > 170) { doc.addPage(); yf = 16; }
+          doc.text('Valores devidos na semana', 14, yf);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(40, 40, 40);
+          doc.text(pdfTexto(x.val.info), 14, yf + 5);
+          var cab = [['Parcela', 'Horas', 'Fator', 'Valor']];
+          var opcoes = function (titulo, corpo, margemEsq) {
+            return { head: [[{ content: titulo, colSpan: 4 }]].concat(cab), body: corpo.map(function (r) { return r.map(pdfTexto); }), startY: yf + 8,
+              margin: { left: margemEsq }, tableWidth: 132, styles: { fontSize: 7.8, cellPadding: 1.6 }, headStyles: { fillColor: [26, 54, 93], textColor: 255 },
+              columnStyles: { 0: { cellWidth: 70 }, 3: { halign: 'right' } },
+              didParseCell: function (d) { if (d.section === 'body' && d.row.index === corpo.length - 1) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.fillColor = [232, 240, 251]; } } };
+          };
+          doc.autoTable(opcoes('Método 1 - noturno só nas horas normais', x.val.m1, 14));
+          var fim1 = doc.lastAutoTable.finalY;
+          doc.autoTable(opcoes('Método 2 - noturno em todas as horas noturnas', x.val.m2, 151));
+          yf = Math.max(fim1, doc.lastAutoTable.finalY) + 5;
+          doc.setFontSize(8); doc.text(pdfTexto('Os dois métodos chegam ao mesmo total (OJ 97 da SDI-1 do TST). Valores sem reflexos em DSR, férias, 13º salário e FGTS.'), 14, yf);
+          yf += 6;
+          if (yf > 180) { doc.addPage(); yf = 16; }
+          doc.setFontSize(9.5);
+          doc.text(pdfTexto('Intervalo intrajornada suprimido (art. 71, § 4º, da CLT; adicional de ' + x.val.adInt + '%, natureza indenizatória): ' + x.val.totalIntra + '  ·  Total da semana com o intervalo: ' + x.val.geral), 14, yf);
+          yf += 7;
+        }
+        if (ultimo.avisos.length) {
+          if (yf > 175) { doc.addPage(); yf = 16; }
+          doc.setFont('helvetica', 'bold'); doc.text('Pontos de atenção', 14, yf); doc.setFont('helvetica', 'normal'); yf += 5;
+          ultimo.avisos.forEach(function (a) {
+            var ls = doc.splitTextToSize(pdfTexto('- ' + a), 268);
+            if (yf + ls.length * 4.5 > 196) { doc.addPage(); yf = 16; }
+            doc.text(ls, 14, yf); yf += ls.length * 4.5;
+          });
+        }
+        if (yf > 186) { doc.addPage(); yf = 16; }
+        doc.setFontSize(8); doc.setTextColor(90, 90, 90);
+        doc.text(doc.splitTextToSize('Estimativa gerada em caltrab.com/calculadoras/' + SLUG + '/ a partir das marcações informadas. Valores sem reflexos em DSR, férias, 13º salário e FGTS; intervalo suprimido apurado à parte; não aplica a tolerância de minutos. Não constitui consultoria jurídica.', 268), 14, yf + 4);
+        doc.save('cartao-de-ponto-semanal-' + fmtData(ultimo.datas[0]).split('/').reverse().join('-') + '.pdf');
+        CALTRAB_Track.evento('exportar', { formato: 'pdf' });
+      } catch (e) { falhaExport('Não foi possível gerar o PDF. Tente novamente.'); }
+    });
+  }
+
+  function exportarExcel() {
+    if (!ultimo) return;
+    limparErro('js-erro-exportar');
+    carregarXLSX(function () {
+      try {
+        var x = dadosExport();
+        var aoa = [['Cartão de Ponto Semanal - CALTRAB'], []];
+        x.params.forEach(function (p) { aoa.push(p); });
+        aoa.push([]);
+        aoa.push(x.head.concat(['Trabalhadas (decimal)', 'Extras diurnas (decimal)', 'Extras noturnas (decimal)', 'Interv. suprimido (decimal)']));
+        ultimo.res.dias.forEach(function (d, i) {
+          var linha = x.body[i];
+          aoa.push(d.vazio ? linha : linha.concat([+(d.trab / 60).toFixed(2), +(d.hd / 60).toFixed(2), +(d.hn / 60).toFixed(2), +(d.intervalo.suprimido / 60).toFixed(2)]));
+        });
+        aoa.push(x.total.concat([+(x.T.trab / 60).toFixed(2), +(x.T.hd / 60).toFixed(2), +(x.T.hn / 60).toFixed(2), +(x.T.suprimido / 60).toFixed(2)]));
+        if (ultimo.avisos.length) { aoa.push([]); aoa.push(['Pontos de atenção']); ultimo.avisos.forEach(function (a) { aoa.push([a]); }); }
+        if (x.val) {
+          aoa.push([]); aoa.push(['Valores devidos na semana']); aoa.push([x.val.info]);
+          aoa.push([]); aoa.push(['Método 1 - noturno só nas horas normais']); aoa.push(['Parcela', 'Horas', 'Fator', 'Valor']);
+          x.val.m1.forEach(function (r) { aoa.push(r); });
+          aoa.push([]); aoa.push(['Método 2 - noturno em todas as horas noturnas']); aoa.push(['Parcela', 'Horas', 'Fator', 'Valor']);
+          x.val.m2.forEach(function (r) { aoa.push(r); });
+          aoa.push(['Os dois métodos chegam ao mesmo total (OJ 97 da SDI-1 do TST). Sem reflexos em DSR, férias, 13º e FGTS.']);
+          aoa.push([]); aoa.push(['Intervalo intrajornada suprimido (art. 71, § 4º, da CLT) - apuração separada, natureza indenizatória']); aoa.push(['Parcela', 'Horas', 'Fator', 'Valor']);
+          x.val.intra.forEach(function (r) { aoa.push(r); });
+          aoa.push(['Total do intervalo', '', '', x.val.totalIntra]);
+          aoa.push(['Total da semana: horas extras e adicionais + intervalo', '', '', x.val.geral]);
+        }
+        aoa.push([]); aoa.push(['Estimativa gerada em caltrab.com. Não constitui consultoria jurídica.']);
+        var ws = window.XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = [{ wch: 30 }, { wch: 16 }, { wch: 34 }, { wch: 12 }, { wch: 15 }, { wch: 15 }, { wch: 14 }, { wch: 15 }, { wch: 10 }, { wch: 14 }, { wch: 30 }, { wch: 20 }, { wch: 22 }, { wch: 22 }, { wch: 22 }];
+        var wb = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(wb, ws, 'Cartão de ponto');
+        window.XLSX.writeFile(wb, 'cartao-de-ponto-semanal-' + fmtData(ultimo.datas[0]).split('/').reverse().join('-') + '.xlsx');
+        CALTRAB_Track.evento('exportar', { formato: 'excel' });
+      } catch (e) { falhaExport('Não foi possível gerar a planilha. Tente novamente.'); }
+    });
+  }
+
+  /* ----- Componentes da página ----- */
+  function iniciarDarkMode() {
+    var wrap = $('caltrab-wrapper'), btn = $('js-dark-mode-toggle');
+    function aplicar(ativo) {
+      wrap.classList.toggle('dark-mode', ativo);
+      btn.innerHTML = ativo ? SVG_SOL : SVG_LUA;
+    }
+    aplicar(CALTRAB_Storage.get('caltrab_dark_mode') === '1');
+    btn.addEventListener('click', function () {
+      var ativo = !wrap.classList.contains('dark-mode');
+      aplicar(ativo);
+      CALTRAB_Storage.set('caltrab_dark_mode', ativo ? '1' : '0');
+    });
+  }
+
+  function iniciarFAQ() {
+    var perguntas = document.querySelectorAll('#caltrab-wrapper .faq-pergunta');
+    function alternar(p) {
+      var abrir = !p.classList.contains('aberta');
+      for (var i = 0; i < perguntas.length; i++) {
+        perguntas[i].classList.remove('aberta');
+        perguntas[i].setAttribute('aria-expanded', 'false');
+        perguntas[i].nextElementSibling.style.maxHeight = null;
+      }
+      if (abrir) {
+        p.classList.add('aberta');
+        p.setAttribute('aria-expanded', 'true');
+        var r = p.nextElementSibling; r.style.maxHeight = r.scrollHeight + 'px';
+      }
+    }
+    for (var i = 0; i < perguntas.length; i++) {
+      perguntas[i].addEventListener('click', function () { alternar(this); });
+      perguntas[i].addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); alternar(this); }
+      });
+    }
+  }
+
+  function iniciarQuiz() {
+    var itens = document.querySelectorAll('#caltrab-wrapper .quiz-item');
+    var respondidas = 0, acertos = 0;
+    for (var i = 0; i < itens.length; i++) {
+      (function (item) {
+        var correta = item.getAttribute('data-correta');
+        var botoes = item.querySelectorAll('.quiz-opcao');
+        for (var j = 0; j < botoes.length; j++) {
+          botoes[j].addEventListener('click', function () {
+            var escolhida = this.getAttribute('data-opcao');
+            for (var k = 0; k < botoes.length; k++) {
+              botoes[k].disabled = true;
+              if (botoes[k].getAttribute('data-opcao') === correta) botoes[k].classList.add('correta');
+            }
+            var acertou = escolhida === correta;
+            if (!acertou) this.classList.add('errada');
+            var exp = item.querySelector('.quiz-explicacao');
+            exp.querySelector('.quiz-explicacao-veredito').textContent = acertou ? 'Correto!' : 'Não foi dessa vez.';
+            exp.classList.add('visivel');
+            respondidas++; if (acertou) acertos++;
+            if (respondidas === itens.length) {
+              var pct = acertos / itens.length, msg;
+              if (pct <= 0.4) msg = 'Você acertou ' + acertos + ' de ' + itens.length + '. Releia o texto sobre hora reduzida e limites e tente de novo.';
+              else if (pct <= 0.7) msg = 'Você acertou ' + acertos + ' de ' + itens.length + '. Boa base: revise as explicações das questões que errou.';
+              else msg = 'Você acertou ' + acertos + ' de ' + itens.length + '. Excelente domínio do fechamento do cartão de ponto!';
+              var r = $('js-quiz-resultado'); r.textContent = msg; r.classList.add('visivel');
+            }
+          });
+        }
+      })(itens[i]);
+    }
+  }
+
+  function iniciarFlashcards() {
+    var cards = document.querySelectorAll('#caltrab-wrapper .flashcard');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].addEventListener('click', function () { var v = this.classList.toggle('virado'); this.setAttribute('aria-pressed', v ? 'true' : 'false'); });
+      cards[i].addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); var v = this.classList.toggle('virado'); this.setAttribute('aria-pressed', v ? 'true' : 'false'); }
+      });
+    }
+  }
+
+  function iniciarFeedback() {
+    var chave = 'caltrab_feedback_' + SLUG;
+    var botoes = $('js-feedback-botoes');
+    function mostrar(tipo, animar) {
+      var alvo = $(tipo === 'positivo' ? 'js-feedback-positiva' : 'js-feedback-negativa');
+      botoes.style.opacity = '0';
+      setTimeout(function () {
+        botoes.style.display = 'none';
+        alvo.classList.add('visivel');
+        setTimeout(function () { alvo.style.opacity = '1'; }, 20);
+      }, animar ? 350 : 0);
+    }
+    var salvo = CALTRAB_Storage.get(chave);
+    if (salvo === 'positivo' || salvo === 'negativo') mostrar(salvo, false);
+    $('js-feedback-sim').addEventListener('click', function () { CALTRAB_Storage.set(chave, 'positivo'); CALTRAB_Track.evento('feedback', { valor: 'positivo' }); mostrar('positivo', true); });
+    $('js-feedback-nao').addEventListener('click', function () { CALTRAB_Storage.set(chave, 'negativo'); CALTRAB_Track.evento('feedback', { valor: 'negativo' }); mostrar('negativo', true); });
+  }
+
+  function iniciarFotos() {
+    var fotos = document.querySelectorAll('#caltrab-wrapper .eat-foto');
+    for (var i = 0; i < fotos.length; i++) {
+      fotos[i].addEventListener('error', function () { this.style.display = 'none'; });
+      if (fotos[i].complete && fotos[i].naturalWidth === 0 && fotos[i].src) fotos[i].style.display = 'none';
+    }
+  }
+
+  function iniciarScrollTop() {
+    var btn = $('js-scroll-top');
+    window.addEventListener('scroll', function () { btn.classList.toggle('visivel', window.scrollY > 400); }, { passive: true });
+    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  function iniciar() {
+    if (!$('caltrab-wrapper')) return;
+    iniciarDarkMode(); iniciarFAQ(); iniciarQuiz(); iniciarFlashcards(); iniciarFeedback(); iniciarFotos(); iniciarScrollTop();
+
+    $('js-tutorial-btn').addEventListener('click', function () {
+      var alvo = $(this.getAttribute('data-target'));
+      if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    $('js-data').addEventListener('change', montarSemana);
+    $('js-modelo-jornada').addEventListener('change', aplicarModelo);
+    $('js-btn-jornada-todos').addEventListener('click', aplicarMesmaJornada);
+    $('js-inicio-semana').addEventListener('change', montarSemana);
+    $('js-btn-calcular').addEventListener('click', calcular);
+    $('js-btn-replicar').addEventListener('click', replicar);
+    $('js-btn-limpar').addEventListener('click', limpar);
+    $('js-btn-pdf').addEventListener('click', exportarPDF);
+    $('js-btn-excel').addEventListener('click', exportarExcel);
+
+    var calc = $('js-calculadora');
+    calc.addEventListener('input', function (ev) {
+      var el = ev.target;
+      if (el.classList && el.classList.contains('caltrab-hora')) {
+        el.value = formatarHora(el.value);
+        el.classList.remove('calc-input-erro');
+        var m = /^js-[a-zA-Z]+-(\d)$/.exec(el.id);
+        if (m) limparErro('js-erro-linha-' + m[1]);
+        if (el.id === 'js-jornada-todos') limparErro('js-erro-jornada-todos');
+      }
+    });
+    calc.addEventListener('focusout', function (ev) {
+      var el = ev.target;
+      if (!el.classList || !el.classList.contains('caltrab-hora') || !el.value) return;
+      var v = MOTOR.lerHora(el.value);
+      if (v === null) return;
+      if (isNaN(v)) {
+        el.classList.add('calc-input-erro');
+        var m = /^js-[a-zA-Z]+-(\d)$/.exec(el.id);
+        mostrarErro(m ? 'js-erro-linha-' + m[1] : 'js-erro-jornada-todos', 'Horário inválido. Use hh:mm, de 00:00 a 23:59.');
+      }
+    });
+    calc.addEventListener('change', function (ev) {
+      var el = ev.target;
+      var m = el.id ? /^js-(repouso|feriado)-(\d)$/.exec(el.id) : null;
+      if (m) {
+        var n = m[2];
+        $('js-linha-' + n).classList.toggle('repouso', $('js-repouso-' + n).checked || $('js-feriado-' + n).checked);
+        limparErro('js-erro-folgas');
+      }
+    });
+    $('js-divisor').addEventListener('change', function () {
+      $('js-divisor-grupo').classList.toggle('result-oculto', this.value !== 'personalizado');
+      limparErro('js-erro-divisor');
+    });
+    $('js-remuneracao').addEventListener('input', function () {
+      this.value = this.value.replace(/[^\d.,]/g, '');
+      this.classList.remove('calc-input-erro'); limparErro('js-erro-remuneracao');
+    });
+    $('js-remuneracao').addEventListener('blur', function () {
+      var v = lerMoeda(this.value);
+      if (v && !isNaN(v)) this.value = fmtR(v).replace('R$ ', '');
+    });
+    $('js-divisor-valor').addEventListener('input', function () { this.classList.remove('calc-input-erro'); limparErro('js-erro-divisor'); });
+    $('js-limite-semanal').addEventListener('change', function () { this.classList.remove('calc-input-erro'); limparErro('js-erro-limite-semanal'); });
+    $('js-data').addEventListener('input', function () { this.classList.remove('calc-input-erro'); limparErro('js-erro-data'); });
+  }
+
+  caltrabReady(iniciar);
+  return { calcular: calcular, limpar: limpar, exportarPDF: exportarPDF, exportarExcel: exportarExcel, motor: MOTOR };
+})();
+</script>
+</body>
+</html>
