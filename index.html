@@ -1,400 +1,640 @@
-<!doctype html>
-<html lang="pt-BR" data-tema="claro">
+<!-- Cartão de Ponto Mensal — Edição Completa | v2.0 | dez/2026
+     Software licenciado. Ver LICENCA.md. Funciona sem conexão com a internet. -->
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartão de Ponto — Apuração de Jornada e Horas Extras</title>
-<meta name="description" content="Apuração de jornada, hora noturna reduzida e horas extras diurnas e noturnas, para trabalho urbano e rural.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cartão de Ponto Mensal — Edição Completa</title>
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
+<div id="caltrab-wrapper" class="calculator-container">
 
-<header class="topo">
-  <div class="topo-interno">
-    <div class="topo-marca">
-      <span class="pilula">Apuração de jornada</span>
-      <h1>Cartão de Ponto — Jornada, Hora Noturna e Horas Extras</h1>
-      <p>Apura horas trabalhadas, diurnas e noturnas normais, extras totais, extras diurnas e
-         extras noturnas. Atende trabalho urbano e rural (lavoura e pecuária), com hora noturna
-         reduzida de 52 min 30 s quando cabível.</p>
+<header class="caltrab-header">
+  <div class="caltrab-header-inner">
+    <div class="header-actions">
+      <button type="button" id="js-dark-mode-toggle" aria-label="Alternar modo escuro" title="Alternar modo escuro">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button type="button" id="js-tutorial-btn" data-target="js-como-usar" aria-label="Como usar a calculadora" title="Como usar">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      </button>
     </div>
-    <div class="topo-acoes nao-imprimir">
-      <button type="button" class="btn btn-topo" id="js-tema" aria-label="Alternar tema claro e escuro">
-        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" id="js-tema-icone">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-        </svg><span id="js-tema-texto">Tema escuro</span>
-      </button>
-      <button type="button" class="btn btn-topo" id="js-imprimir">
-        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-          <polyline points="6 9 6 2 18 2 18 9"/>
-          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-          <rect x="6" y="14" width="12" height="8"/>
-        </svg>Imprimir / PDF
-      </button>
+    <div class="caltrab-badge">Edição completa</div>
+    <div class="caltrab-version-pill">Versão 2.0 — Dezembro/2026</div>
+    <h1 class="caltrab-titulo">Cartão de Ponto Mensal</h1>
+    <p class="caltrab-subtitulo">Fechamento de jornada do período inteiro da folha, a partir do horário real de cada dia: horas extras por faixa de adicional, noturnas, folgas e feriados, intervalos suprimidos, reflexo no DSR e no FGTS pelos dois métodos de cálculo, e relatório de auditoria preventiva com risco, fundamento e recomendação. Ajustado à EC 141/2026. Funciona sem internet.</p>
+    <div class="hero-stats" aria-label="Informações principais da calculadora">
+      <div class="hero-stat"><div class="hero-stat-value">até 31 dias</div><div class="hero-stat-label">período de fechamento ajustável, do dia 1 ao 28</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">4 faixas</div><div class="hero-stat-label">adicionais de hora extra por dia ou por mês</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">3 apurações</div><div class="hero-stat-label">horas extras, intrajornada e interjornadas, sem compensação</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">DSR + FGTS</div><div class="hero-stat-label">reflexos com repousos da escala (EC 141/2026)</div></div>
     </div>
   </div>
 </header>
 
-<div class="envoltorio">
+<div class="abas-container" id="js-abas">
+  <div class="abas" role="tablist" aria-label="Seções do cartão de ponto">
+    <button type="button" class="aba ativo" role="tab" id="js-aba-cartao" aria-selected="true" aria-controls="js-painel-cartao" data-painel="js-painel-cartao">Cartão</button>
+    <button type="button" class="aba" role="tab" id="js-aba-resultados" aria-selected="false" aria-controls="js-painel-resultados" data-painel="js-painel-resultados" tabindex="-1">Resultados</button>
+    <button type="button" class="aba" role="tab" id="js-aba-auditoria" aria-selected="false" aria-controls="js-painel-auditoria" data-painel="js-painel-auditoria" tabindex="-1">Auditoria</button>
+    <button type="button" class="aba" role="tab" id="js-aba-aprenda" aria-selected="false" aria-controls="js-painel-aprenda" data-painel="js-painel-aprenda" tabindex="-1">Método e base legal</button>
+  </div>
 
-  <!-- ============ PARÂMETROS ============ -->
-  <section class="cartao">
-    <div class="cartao-cabeca">
-      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/>
-        <line x1="12" y1="13" x2="15" y2="13"/><rect x="2" y="2" width="6" height="8" rx="1"/>
-      </svg>
-      <h2>Parâmetros da jornada</h2>
-      <span class="apoio">Definem como cada marcação será apurada</span>
-    </div>
+<!-- ===================== ABA CARTÃO ===================== -->
+<section class="aba-painel ativo caltrab-secao calc-section" role="tabpanel" id="js-painel-cartao" aria-labelledby="js-aba-cartao">
+  <div id="js-calculadora">
+  <h2 class="sec-titulo">
+    <svg class="caltrab-icon caltrab-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 15h3v3"/></svg>
+    Cartão de ponto do período
+  </h2>
+  <p class="calc-intro" id="js-como-usar"><strong>Como usar:</strong> 1) escolha a competência e o dia de fechamento; 2) confira as configurações (ficam salvas neste navegador e podem ser exportadas como perfil da empresa); 3) marque as folgas da escala, com o preenchimento em lote se quiser; 4) digite as marcações reais de cada dia (hh:mm) e clique em <strong>Calcular o período</strong>. Jornada que passa da meia-noite é lançada no dia da entrada. Os dados não saem do seu computador.</p>
 
-    <div class="cartao-corpo">
-
-      <div class="grade grade-3">
-        <div class="campo">
-          <label for="js-empregador">Empregador</label>
-          <input type="text" id="js-empregador" placeholder="Razão social">
+  <!-- Período e critério -->
+  <details class="config-grupo" open>
+    <summary class="config-titulo">Período e critério de apuração</summary>
+    <div class="config-corpo">
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-competencia">Competência (mês e ano)</label>
+          <input type="month" id="js-competencia" class="calc-input" min="2026-01" max="2099-12">
+          <span class="calc-ajuda">Períodos a partir de janeiro de 2026.</span>
+          <div class="msg-erro" id="js-erro-competencia" role="alert"></div>
         </div>
-        <div class="campo">
-          <label for="js-empregado">Empregado</label>
-          <input type="text" id="js-empregado" placeholder="Nome completo">
-        </div>
-        <div class="campo">
-          <label for="js-funcao">Função / setor</label>
-          <input type="text" id="js-funcao" placeholder="Cargo ou setor">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-fechamento">Fechamento do período</label>
+          <select id="js-fechamento" class="calc-select"></select>
+          <span class="calc-ajuda" id="js-periodo-texto">Mês civil: do dia 1º ao último dia.</span>
         </div>
       </div>
-
-      <hr style="border:none;border-top:1px solid var(--borda);margin:18px 0">
-
-      <div class="grade grade-3">
-        <div class="campo">
-          <label for="js-competencia">Mês e ano do controle</label>
-          <input type="month" id="js-competencia">
-          <span class="ajuda">Competência do cartão de ponto.</span>
-        </div>
-        <div class="campo">
-          <label for="js-regime-fechamento">Fechamento do cartão</label>
-          <select id="js-regime-fechamento">
-            <option value="mes">Do dia 01 ao último dia do mês</option>
-            <option value="dia">Fechar em outro dia do mês</option>
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-inicio-semana">A semana começa na</label>
+          <select id="js-inicio-semana" class="calc-select">
+            <option value="1" selected>Segunda-feira (segunda a domingo)</option>
+            <option value="0">Domingo (domingo a sábado)</option>
           </select>
-          <span class="ajuda">O fechamento em outro dia inicia o período no dia seguinte ao
-            fechamento do mês anterior.</span>
+          <span class="calc-ajuda">As semanas atravessam o mês civil. A semana partida no início ou no fim do período tem limite semanal proporcional aos dias úteis presentes.</span>
         </div>
-        <div class="campo">
-          <label for="js-dia-fechamento">Dia do fechamento</label>
-          <input type="number" id="js-dia-fechamento" min="1" max="31" step="1" value="20" disabled>
-          <span class="ajuda" id="js-periodo-texto">Período: —</span>
-        </div>
-      </div>
-
-      <hr style="border:none;border-top:1px solid var(--borda);margin:18px 0">
-
-      <div class="grade grade-3">
-        <div class="campo">
-          <label for="js-tipo-trabalho">Tipo de trabalho</label>
-          <select id="js-tipo-trabalho">
-            <option value="urbano">Urbano — noturno das 22h às 5h</option>
-            <option value="lavoura">Rural, lavoura — noturno das 21h às 5h</option>
-            <option value="pecuaria">Rural, pecuária — noturno das 20h às 4h</option>
-            <option value="personalizado">Personalizado (norma coletiva)</option>
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-criterio">Critério de apuração</label>
+          <select id="js-criterio" class="calc-select">
+            <option value="folha" selected>Folha de pagamento — limite do horário contratual de cada dia</option>
+            <option value="justica">Justiça do Trabalho — limite legal diário + limite semanal</option>
           </select>
-          <span class="ajuda" id="js-fundamento-noturno">CLT, art. 73, caput e §§ 1º e 2º</span>
-        </div>
-        <div class="campo">
-          <label for="js-noturno-inicio">Início do horário noturno</label>
-          <input type="text" id="js-noturno-inicio" value="22:00" inputmode="numeric" maxlength="5">
-          <div class="msg-erro" id="js-erro-noturno-inicio"></div>
-        </div>
-        <div class="campo">
-          <label for="js-noturno-fim">Fim do horário noturno</label>
-          <input type="text" id="js-noturno-fim" value="05:00" inputmode="numeric" maxlength="5">
-          <div class="msg-erro" id="js-erro-noturno-fim"></div>
+          <span class="calc-ajuda">Folha: extra é o que passa da jornada contratual daquele dia da semana. Justiça: o mesmo limite diário em todos os dias mais o limite semanal, pagando o maior sem contar a mesma hora duas vezes.</span>
         </div>
       </div>
-
-      <div class="grade grade-3" style="margin-top:12px">
-        <div class="linha-opcao">
-          <input type="checkbox" id="js-hora-reduzida" checked>
-          <label for="js-hora-reduzida">Hora noturna reduzida (52 min 30 s)
-            <span class="ajuda">CLT, art. 73, §1º. Não se aplica ao rural (Lei 5.889/73) nem
-              quando a norma coletiva dispuser em contrário.</span></label>
+      <div class="calc-linha">
+        <div class="calc-grupo" id="js-grupo-limite-legal">
+          <label class="calc-label" for="js-limite-legal">Limite diário legal (hh:mm)</label>
+          <input type="text" id="js-limite-legal" class="calc-input caltrab-hora" inputmode="numeric" maxlength="5" value="08:00" autocomplete="off">
+          <span class="calc-ajuda">8 horas (art. 58 da CLT) ou o limite da norma coletiva.</span>
+          <div class="msg-erro" id="js-erro-limite-legal" role="alert"></div>
         </div>
-        <div class="linha-opcao">
-          <input type="checkbox" id="js-prorrogacao" checked>
-          <label for="js-prorrogacao">Prorrogação da jornada noturna
-            <span class="ajuda">Súmulas 60, II e 376 do TST. Tema 92 do TST está afetado, sem
-              tese firmada.</span></label>
-        </div>
-        <div class="linha-opcao">
-          <input type="checkbox" id="js-tolerancia" checked>
-          <label for="js-tolerancia">Tolerância de até 10 min por dia
-            <span class="ajuda">CLT, art. 58, §1º: até 5 min por marcação, no limite de 10 min
-              diários.</span></label>
+        <div class="calc-grupo" id="js-grupo-semanal-folha">
+          <label class="calc-check-label" for="js-semanal-folha">
+            <input type="checkbox" id="js-semanal-folha" class="calc-check">
+            <span>Apurar também o excesso sobre o limite semanal</span>
+          </label>
+          <span class="calc-ajuda">Padrão da folha: só o fechamento diário. Ligue se o contrato ou a norma coletiva fixar limite semanal próprio.</span>
         </div>
       </div>
-
-      <hr style="border:none;border-top:1px solid var(--borda);margin:18px 0">
-
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <strong style="font-size:13px">Limite diário da jornada normal</strong>
-        <span class="nota-legal">Formato hh:mm. O que exceder o limite do dia é hora
-          extraordinária (CLT, arts. 58 e 59).</span>
-      </div>
-
-      <div class="grade grade-8">
-        <div class="campo"><label for="js-limite-domingo">Domingo</label>
-          <input type="text" id="js-limite-domingo" class="limite" value="00:00" inputmode="numeric" maxlength="5"></div>
-        <div class="campo"><label for="js-limite-segunda">Segunda</label>
-          <input type="text" id="js-limite-segunda" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
-        <div class="campo"><label for="js-limite-terca">Terça</label>
-          <input type="text" id="js-limite-terca" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
-        <div class="campo"><label for="js-limite-quarta">Quarta</label>
-          <input type="text" id="js-limite-quarta" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
-        <div class="campo"><label for="js-limite-quinta">Quinta</label>
-          <input type="text" id="js-limite-quinta" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
-        <div class="campo"><label for="js-limite-sexta">Sexta</label>
-          <input type="text" id="js-limite-sexta" class="limite" value="08:00" inputmode="numeric" maxlength="5"></div>
-        <div class="campo"><label for="js-limite-sabado">Sábado</label>
-          <input type="text" id="js-limite-sabado" class="limite" value="04:00" inputmode="numeric" maxlength="5"></div>
-        <div class="campo"><label for="js-limite-feriado">Feriado</label>
-          <input type="text" id="js-limite-feriado" class="limite" value="00:00" inputmode="numeric" maxlength="5"></div>
-      </div>
-      <div class="msg-erro" id="js-erro-limites"></div>
-
-      <div class="grade grade-3" style="margin-top:14px">
-        <div class="campo">
-          <label for="js-limite-semanal">Limite semanal</label>
-          <input type="text" id="js-limite-semanal" value="44:00" inputmode="numeric" maxlength="6">
-          <span class="ajuda" id="js-soma-limites">Soma dos limites diários: 44:00</span>
-        </div>
-        <div class="linha-opcao" style="align-self:end">
-          <input type="checkbox" id="js-semanal-automatico" checked>
-          <label for="js-semanal-automatico">Acompanhar a soma dos limites diários
-            <span class="ajuda">Desmarque para fixar outro limite semanal (CF, art. 7º, XIII).</span></label>
-        </div>
-      </div>
-
-      <hr style="border:none;border-top:1px solid var(--borda);margin:18px 0">
-
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <strong style="font-size:13px">Remuneração</strong>
-        <span class="nota-legal">Usada para converter as horas apuradas em valores.</span>
-      </div>
-
-      <div class="grade grade-4">
-        <div class="campo">
-          <label for="js-salario">Salário base do mês (R$)</label>
-          <input type="number" id="js-salario" min="0" step="0.01" value="0">
-        </div>
-        <div class="campo">
-          <label for="js-divisor">Divisor</label>
-          <select id="js-divisor">
-            <option value="220">220 — 44h semanais</option>
-            <option value="200">200 — 40h semanais</option>
-            <option value="180">180 — 36h semanais</option>
-            <option value="150">150 — 30h semanais</option>
-            <option value="0">Outro</option>
-          </select>
-        </div>
-        <div class="campo" id="js-campo-divisor-livre" style="display:none">
-          <label for="js-divisor-livre">Divisor informado</label>
-          <input type="number" id="js-divisor-livre" min="1" step="1" value="220">
-        </div>
-        <div class="campo">
-          <label for="js-adicional-extra">Adicional de hora extra (%)</label>
-          <input type="number" id="js-adicional-extra" min="0" step="1" value="50">
-          <span class="ajuda">Mínimo de 50% (CF, art. 7º, XVI).</span>
-        </div>
-        <div class="campo">
-          <label for="js-adicional-extra-especial">Adicional em domingo e feriado (%)</label>
-          <input type="number" id="js-adicional-extra-especial" min="0" step="1" value="100">
-        </div>
-        <div class="campo">
-          <label for="js-adicional-noturno">Adicional noturno (%)</label>
-          <input type="number" id="js-adicional-noturno" min="0" step="1" value="20">
-          <span class="ajuda">20% urbano · 25% rural.</span>
-        </div>
-      </div>
-
-      <div class="grade grade-3" style="margin-top:10px">
-        <div class="linha-opcao">
-          <input type="checkbox" id="js-dsr" checked>
-          <label for="js-dsr">Calcular o DSR sobre as variáveis
-            <span class="ajuda">Lei 605/49 e Súmula 172 do TST.</span></label>
-        </div>
-        <div class="linha-opcao">
-          <input type="checkbox" id="js-intervalo" checked>
-          <label for="js-intervalo">Indenizar o intervalo suprimido
-            <span class="ajuda">CLT, art. 71, §4º: período suprimido com acréscimo de 50%,
-              de natureza indenizatória.</span></label>
-        </div>
-        <div class="linha-opcao">
-          <input type="checkbox" id="js-fgts">
-          <label for="js-fgts">Informar o FGTS de 8%
-            <span class="ajuda">Exibido em quadro apartado — não é pago ao empregado.</span></label>
-        </div>
-      </div>
-
     </div>
-  </section>
+  </details>
 
-  <!-- ============ CARTÃO DE PONTO ============ -->
-  <section class="cartao">
-    <div class="cartao-cabeca">
-      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
-        <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-      </svg>
-      <h2>Cartão de ponto</h2>
-      <span class="apoio" id="js-competencia-texto">—</span>
-    </div>
-
-    <div class="cartao-corpo nao-imprimir" style="padding-bottom:0">
-      <details class="bloco-modelo" id="js-bloco-modelo" open>
-        <summary>Jornada padrão por dia da semana</summary>
-        <p class="nota-legal" style="margin:4px 0 12px">
-          Digite uma vez o horário de cada dia da semana e aplique ao período inteiro. Os dias
-          marcados como feriado recebem a linha <strong>Feriado</strong>, e não a do dia da semana
-          em que caem. Dia deixado em branco aqui é tratado como folga e não recebe marcação.
-        </p>
-        <div class="rolagem">
-          <table class="ponto modelo" style="min-width:560px">
-            <thead>
-              <tr>
-                <th rowspan="2">Dia</th>
-                <th colspan="2" class="agrupador">1º turno</th>
-                <th colspan="2" class="agrupador">2º turno</th>
-                <th rowspan="2">Total</th>
-              </tr>
-              <tr>
-                <th class="agrupador">Entrada</th><th class="agrupador">Saída</th>
-                <th class="agrupador">Entrada</th><th class="agrupador">Saída</th>
-              </tr>
-            </thead>
-            <tbody id="js-corpo-modelo"></tbody>
-          </table>
-        </div>
-        <div class="btn-linha" style="margin-top:12px">
-          <button type="button" class="btn btn-principal" id="js-aplicar-modelo">Aplicar ao período</button>
-          <div class="linha-opcao" style="padding:0">
-            <input type="checkbox" id="js-preservar-preenchidos" checked>
-            <label for="js-preservar-preenchidos">Preservar dias já preenchidos</label>
+  <!-- Jornada contratual -->
+  <details class="config-grupo" open>
+    <summary class="config-titulo">Jornada contratual por dia da semana</summary>
+    <div class="config-corpo">
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-modelo-jornada">Modelo pronto</label>
+          <div class="config-acao">
+            <select id="js-modelo-jornada" class="calc-select">
+              <option value="44">44h — 8h de segunda a sexta + 4h no sábado</option>
+              <option value="42" selected>42h — 8h24 de segunda a sexta</option>
+              <option value="40">40h — 8h de segunda a sexta</option>
+              <option value="36">36h — 7h12 de segunda a sexta</option>
+            </select>
+            <button type="button" id="js-btn-modelo" class="btn btn-secondary">Aplicar modelo</button>
           </div>
         </div>
-      </details>
-
-      <div class="btn-linha" style="margin:14px 0 0">
-        <button type="button" class="btn btn-neutro" id="js-marcar-feriados">Marcar feriados nacionais</button>
-        <button type="button" class="btn btn-neutro" id="js-desmarcar-feriados">Desmarcar feriados</button>
-        <button type="button" class="btn btn-neutro" id="js-limpar-marcacoes">Limpar marcações</button>
-        <button type="button" class="btn btn-neutro" id="js-exportar-csv">Exportar CSV</button>
-        <button type="button" class="btn btn-neutro" id="js-exportar-json">Salvar arquivo</button>
-        <button type="button" class="btn btn-neutro" id="js-importar">Abrir arquivo</button>
-        <input type="file" id="js-arquivo" accept="application/json,.json" style="display:none">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-limite-semanal">Limite semanal</label>
+          <select id="js-limite-semanal" class="calc-select">
+            <option value="30">30 horas</option>
+            <option value="36">36 horas</option>
+            <option value="40">40 horas</option>
+            <option value="42" selected>42 horas</option>
+            <option value="44">44 horas (só antes de 16/12/2026)</option>
+          </select>
+          <span class="calc-ajuda">Base do divisor automático e do limite semanal.</span>
+        </div>
       </div>
-      <div class="msg-erro" id="js-erro-arquivo"></div>
-    </div>
-
-    <div class="cartao-corpo" style="padding-top:10px">
-      <div class="rolagem">
-        <table class="ponto">
-          <thead>
-            <tr>
-              <th rowspan="2">Data</th>
-              <th rowspan="2">Dia</th>
-              <th rowspan="2" class="nao-imprimir">Fer.</th>
-              <th colspan="2" class="agrupador">1º turno</th>
-              <th colspan="2" class="agrupador">2º turno</th>
-              <th rowspan="2" title="Intervalo intrajornada efetivamente concedido — o tempo entre a saída do 1º turno e a entrada do 2º">Interv.<br>concedido</th>
-              <th rowspan="2" title="Diferença entre o intervalo devido pelo art. 71 da CLT e o concedido — é o que se indeniza com acréscimo de 50%">Interv.<br>suprimido</th>
-              <th rowspan="2">Horas<br>trabalhadas</th>
-              <th rowspan="2">Diurnas<br>normais</th>
-              <th rowspan="2">Noturnas<br>normais</th>
-              <th rowspan="2">Extras<br>totais</th>
-              <th rowspan="2">Extras<br>diurnas</th>
-              <th rowspan="2">Extras<br>noturnas</th>
-              <th rowspan="2">Observação</th>
-              <th rowspan="2" class="nao-imprimir" title="Copiar a jornada do dia para o dia seguinte">Copiar</th>
-            </tr>
-            <tr>
-              <th class="agrupador">Entrada</th>
-              <th class="agrupador">Saída</th>
-              <th class="agrupador">Entrada</th>
-              <th class="agrupador">Saída</th>
-            </tr>
-          </thead>
-          <tbody id="js-corpo-ponto"></tbody>
-          <tfoot id="js-rodape-ponto"></tfoot>
+      <div class="result-tabela-wrap">
+        <table class="result-tabela jornada-tabela" aria-describedby="js-ajuda-jornada">
+          <thead><tr><th>Dia</th><th>Jornada (hh:mm)</th><th>Entrada contratual</th><th>Saída contratual</th></tr></thead>
+          <tbody id="js-jornada-corpo"></tbody>
         </table>
       </div>
-      <p class="nota-legal" style="margin:12px 0 0">
-        Digite só os números: <strong>2200</strong> vira 22:00 sozinho, e o cursor pula para o campo
-        seguinte. Saída menor que a entrada indica virada de dia — das 22h às 5h é apurado como
-        jornada única. Quem trabalha em turno único preenche apenas o 1º turno.<br>
-<strong>Intervalo.</strong> A coluna <em>concedido</em> é o tempo entre a saída do 1º turno e a
-        entrada do 2º, que não conta como tempo trabalhado. A coluna <em>suprimido</em> é a diferença
-        para o intervalo devido pelo art. 71 da CLT — nenhum até 4h de trabalho, 15 minutos acima de
-        4h até 6h, 1 hora acima de 6h — e é ela que se indeniza com acréscimo de 50%.<br>
-        <strong>Trabalho direto, sem intervalo:</strong> lance a jornada inteira em um único turno
-        (o 1º ou o 2º), ou repita o horário na saída e no retorno — 22:00 às 01:00 e 01:00 às 05:00.
-        As duas formas dão o mesmo resultado.<br>
-        A coluna <strong>Horas trabalhadas</strong> já traz a hora noturna ficta quando ela incide.
-        A seta <strong>⇩</strong> copia a jornada da linha para o dia seguinte.
-      </p>
+      <span class="calc-ajuda" id="js-ajuda-jornada">Jornada 00:00 = dia sem trabalho previsto. Entrada e saída contratuais só são usadas pela tolerância legal por marcação.</span>
+      <div class="config-acao">
+        <label class="calc-label" for="js-atalho-jornada">Mesmo limite em todos os dias úteis</label>
+        <input type="text" id="js-atalho-jornada" class="calc-input caltrab-hora config-curto" inputmode="numeric" maxlength="5" placeholder="08:00" autocomplete="off">
+        <button type="button" id="js-btn-atalho-jornada" class="btn btn-secondary">Aplicar de segunda a sexta</button>
+      </div>
+      <div class="msg-erro" id="js-erro-jornada" role="alert"></div>
+      <div id="js-aviso-jornada"></div>
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-intervalo-max">Intervalo intrajornada acima de 2 horas</label>
+          <select id="js-intervalo-max" class="calc-select">
+            <option value="120" selected>Sem autorização: máximo de 2 horas</option>
+            <option value="outro">Autorizado por acordo escrito ou norma coletiva</option>
+          </select>
+          <div class="result-oculto" id="js-grupo-intervalo-max">
+            <input type="text" id="js-intervalo-max-valor" class="calc-input caltrab-hora" inputmode="numeric" maxlength="5" placeholder="03:00" autocomplete="off" aria-label="Intervalo máximo autorizado (hh:mm)">
+          </div>
+          <div class="msg-erro" id="js-erro-intervalo-max" role="alert"></div>
+        </div>
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-s118">Pausas não previstas em lei (Súmula 118 do TST)</label>
+          <select id="js-s118" class="calc-select">
+            <option value="sim" selected>Computar como tempo à disposição</option>
+            <option value="nao">Não computar (só apontar na auditoria)</option>
+          </select>
+          <span class="calc-ajuda">A pausa mais longa do dia é o intervalo; as demais e o que passar do máximo legal contam como trabalho e empurram a saída.</span>
+        </div>
+      </div>
     </div>
-  </section>
+  </details>
 
-  <!-- ============ RESULTADO ============ -->
-  <section class="cartao">
-    <div class="cartao-cabeca">
-      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-        <line x1="3" y1="21" x2="21" y2="21"/><rect x="6" y="12" width="3" height="9"/>
-        <rect x="11" y="8" width="3" height="13"/><rect x="16" y="5" width="3" height="16"/>
-      </svg>
-      <h2>Apuração do período</h2>
-      <span class="apoio" id="js-resumo-cabeca">—</span>
+  <!-- Tolerância e noturno -->
+  <details class="config-grupo">
+    <summary class="config-titulo">Tolerância e trabalho noturno</summary>
+    <div class="config-corpo">
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-tolerancia">Tolerância de minutos</label>
+          <select id="js-tolerancia" class="calc-select">
+            <option value="pjecalc" selected>PJe-Calc — 5 min por turno, até 10 min no dia</option>
+            <option value="simplificado">Simplificado — até 10 min no dia</option>
+            <option value="marcacao">Legal por marcação — 5 min na entrada e na saída (art. 58, § 1º)</option>
+            <option value="nenhuma">Sem tolerância</option>
+          </select>
+          <span class="calc-ajuda">Excesso do dia até o limite é desprezado; acima dele, conta inteiro (art. 58, § 1º, da CLT). Não se aplica ao excesso semanal nem às marcações do intervalo.</span>
+        </div>
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-trabalhador">Trabalhador</label>
+          <select id="js-trabalhador" class="calc-select">
+            <option value="urbano" selected>Urbano — 22h às 5h, com hora reduzida</option>
+            <option value="lavoura">Rural, lavoura — 21h às 5h, sem redução</option>
+            <option value="pecuaria">Rural, pecuária — 20h às 4h, sem redução</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-check-grupo">
+        <label class="calc-check-label" for="js-reducao">
+          <input type="checkbox" id="js-reducao" class="calc-check" checked>
+          <span>Aplicar a hora noturna reduzida (52min30s)</span>
+        </label>
+        <span class="calc-ajuda">Só para o trabalhador urbano (art. 73, § 1º, da CLT). Desligue apenas com norma coletiva válida que troque a redução por adicional maior.</span>
+      </div>
+      <div class="calc-grupo">
+        <label class="calc-label" for="js-prorrogacao">Prorrogação do horário noturno (Súmula 60, II, do TST)</label>
+        <select id="js-prorrogacao" class="calc-select">
+          <option value="recomendacao" selected>Jornada predominantemente noturna (percentual mínimo)</option>
+          <option value="integral">Só se a jornada cobrir todo o período noturno (leitura literal da súmula)</option>
+          <option value="entrada">Só se a jornada começar até um horário-limite</option>
+          <option value="aplicar">Sempre que a jornada noturna continuar após o fim do período noturno</option>
+          <option value="nao">Não aplicar</option>
+        </select>
+        <span class="calc-ajuda">O TST não fixou percentual nem horário de entrada; o Tema 92 dos repetitivos ainda não foi julgado. Escolha o critério da empresa, da norma coletiva ou do título executivo. Em todos os modos, a prorrogação alcança só as horas depois do fim do período noturno, nunca as anteriores a ele.</span>
+      </div>
+      <div class="calc-linha">
+        <div class="calc-grupo" id="js-grupo-prorrog-pct">
+          <label class="calc-label" for="js-prorrog-pct">Percentual mínimo do dia no período noturno</label>
+          <select id="js-prorrog-pct" class="calc-select">
+            <option value="50" selected>Mais de 50% (padrão)</option><option value="60">Mais de 60%</option><option value="70">Mais de 70%</option>
+            <option value="80">Mais de 80%</option><option value="90">Mais de 90%</option>
+          </select>
+        </div>
+        <div class="calc-grupo result-oculto" id="js-grupo-prorrog-entrada">
+          <label class="calc-label" for="js-prorrog-entrada">Início da jornada até</label>
+          <select id="js-prorrog-entrada" class="calc-select">
+            <option value="1260">21h</option><option value="1320">22h</option><option value="1380">23h</option>
+            <option value="1440" selected>24h (meia-noite)</option><option value="60">1h</option><option value="120">2h</option>
+          </select>
+          <span class="calc-ajuda">Conta a partir do meio-dia: com limite de 24h, entrada às 23h30 aplica e entrada às 0h30 não.</span>
+        </div>
+      </div>
     </div>
+  </details>
 
-    <div class="abas nao-imprimir" role="tablist">
-      <button type="button" class="aba ativa" data-painel="js-painel-resumo">Resumo</button>
-      <button type="button" class="aba" data-painel="js-painel-semanas">Semanas</button>
-      <button type="button" class="aba" data-painel="js-painel-valores">Valores</button>
-      <button type="button" class="aba" data-painel="js-painel-alertas">Alertas</button>
-      <button type="button" class="aba" data-painel="js-painel-base">Base legal</button>
+  <!-- Valores -->
+  <details class="config-grupo">
+    <summary class="config-titulo">Remuneração e adicionais</summary>
+    <div class="config-corpo">
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-remuneracao">Remuneração mensal (R$) — opcional</label>
+          <input type="text" id="js-remuneracao" class="calc-input" inputmode="decimal" placeholder="Ex.: 3.500,00" autocomplete="off">
+          <span class="calc-ajuda">Salário-base mais as parcelas salariais habituais (Súmula 264 do TST). Em branco, a calculadora mostra só as horas.</span>
+          <div class="msg-erro" id="js-erro-remuneracao" role="alert"></div>
+        </div>
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-divisor">Divisor</label>
+          <select id="js-divisor" class="calc-select">
+            <option value="auto" selected>Pelo limite semanal × 5 (42h = 210 · 40h = 200 · 44h = 220)</option>
+            <option value="220">220 (fixado em norma coletiva)</option>
+            <option value="personalizado">Outro divisor</option>
+          </select>
+          <div class="result-oculto" id="js-divisor-grupo">
+            <input type="text" id="js-divisor-valor" class="calc-input" inputmode="decimal" placeholder="Ex.: 190" autocomplete="off" aria-label="Divisor personalizado">
+          </div>
+          <div class="msg-erro" id="js-erro-divisor" role="alert"></div>
+        </div>
+      </div>
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-adicional-noturno">Adicional noturno</label>
+          <select id="js-adicional-noturno" class="calc-select">
+            <option value="20" selected>20%</option><option value="25">25%</option><option value="30">30%</option><option value="35">35%</option>
+            <option value="40">40%</option><option value="45">45%</option><option value="50">50%</option>
+          </select>
+          <span class="calc-ajuda">Urbano: mínimo de 20% (art. 73 da CLT). Rural: 25% (art. 7º da Lei 5.889/1973).</span>
+        </div>
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-adicional-intervalo">Adicional dos intervalos suprimidos (%)</label>
+          <input type="number" id="js-adicional-intervalo" class="calc-input" min="50" max="200" step="5" value="50">
+          <span class="calc-ajuda">Mínimo de 50% (art. 71, § 4º, da CLT). Percentual maior só com previsão em norma coletiva.</span>
+          <div class="msg-erro" id="js-erro-adicional-intervalo" role="alert"></div>
+        </div>
+      </div>
+      <div class="faixas-bloco">
+        <div class="calc-linha">
+          <div class="calc-grupo">
+            <label class="calc-label" for="js-faixa-base">Adicionais de horas extras em dia comum — contagem das faixas</label>
+            <select id="js-faixa-base" class="calc-select">
+              <option value="dia" selected>Por dia (ex.: 50% nas 2 primeiras horas extras do dia, 80% nas seguintes)</option>
+              <option value="mes">Por período (ex.: primeiras 20 horas extras do mês a 50%, demais a 75%)</option>
+            </select>
+            <span class="calc-ajuda">As primeiras horas extras caem na faixa 1, as seguintes na faixa 2, e assim por diante. Sem norma coletiva, use uma faixa de 50%.</span>
+          </div>
+        </div>
+        <div id="js-faixas"></div>
+        <div class="btn-row">
+          <button type="button" id="js-btn-faixa-mais" class="btn btn-secondary">+ Faixa</button>
+          <button type="button" id="js-btn-faixa-menos" class="btn btn-secondary">− Faixa</button>
+        </div>
+        <div class="msg-erro" id="js-erro-faixas" role="alert"></div>
+      </div>
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-trabalho-folga">Trabalho em folga ou feriado</label>
+          <select id="js-trabalho-folga" class="calc-select">
+            <option value="he" selected>Todas as horas como horas extras (adicional abaixo)</option>
+            <option value="dobra">Pagamento do dia em dobro</option>
+            <option value="ambos">Dia em dobro e horas extras</option>
+          </select>
+          <span class="calc-ajuda">Em folga ou feriado não há limite diário: todas as horas trabalhadas são extras, com adicional de 100% ou o da norma coletiva. Feriado trabalhado e compensado com outra folga: marque "Comp." no dia do feriado e "Folga" no dia da compensação; o feriado passa a ser dia normal.</span>
+        </div>
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-adicional-folga">Adicional de horas extras em folga e feriado</label>
+          <select id="js-adicional-folga" class="calc-select">
+            <option value="100" selected>100%</option><option value="110">110%</option><option value="120">120%</option>
+            <option value="130">130%</option><option value="140">140%</option><option value="150">150%</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-check-grupo">
+        <label class="calc-check-label" for="js-regra35">
+          <input type="checkbox" id="js-regra35" class="calc-check">
+          <span>Pagar o descanso inferior a 24h + 11h em torno da folga (arts. 66 e 67 da CLT; Súmula 110 do TST)</span>
+        </label>
+        <label class="calc-check-label config-sub" for="js-regra35-dobra">
+          <input type="checkbox" id="js-regra35-dobra" class="calc-check" checked>
+          <span>Não cobrar o repouso de folga trabalhada que já foi paga em dobro</span>
+        </label>
+        <span class="calc-ajuda">Desligado, o descanso semanal reduzido aparece só na auditoria. A interjornada de 11 horas (art. 66) é sempre apurada.</span>
+      </div>
     </div>
+  </details>
 
-    <div class="painel-aba ativa" id="js-painel-resumo">
-      <div class="painel" id="js-indicadores"></div>
-      <div id="js-detalhe-resumo" style="margin-top:16px"></div>
+  <!-- Feriados -->
+  <details class="config-grupo">
+    <summary class="config-titulo">Feriados</summary>
+    <div class="config-corpo">
+      <p class="calc-ajuda">Os feriados nacionais são marcados automaticamente na grade. Datas religiosas dependem de lei municipal e podem ser ligadas aqui.</p>
+      <div class="calc-check-grupo">
+        <label class="calc-check-label" for="js-fer-paixao"><input type="checkbox" id="js-fer-paixao" class="calc-check" checked><span>Sexta-feira da Paixão</span></label>
+        <label class="calc-check-label" for="js-fer-corpus"><input type="checkbox" id="js-fer-corpus" class="calc-check"><span>Corpus Christi</span></label>
+        <label class="calc-check-label" for="js-fer-carnaval"><input type="checkbox" id="js-fer-carnaval" class="calc-check"><span>Carnaval (segunda e terça-feira, se houver lei ou norma coletiva)</span></label>
+      </div>
+      <div class="calc-linha">
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-fer-estadual">Feriado estadual (dd/mm)</label>
+          <input type="text" id="js-fer-estadual" class="calc-input" maxlength="5" placeholder="Ex.: 19/12" autocomplete="off">
+        </div>
+        <div class="calc-grupo">
+          <label class="calc-label" for="js-fer-municipais">Feriados municipais (até 6, dd/mm separados por vírgula)</label>
+          <input type="text" id="js-fer-municipais" class="calc-input" maxlength="60" placeholder="Ex.: 10/06, 08/09" autocomplete="off">
+        </div>
+      </div>
+      <div class="msg-erro" id="js-erro-feriados" role="alert"></div>
     </div>
+  </details>
 
-    <div class="painel-aba" id="js-painel-semanas">
-      <div id="js-tabela-semanas"></div>
+  <!-- Auditoria e perfil -->
+  <details class="config-grupo">
+    <summary class="config-titulo">Dados para a auditoria e perfil da empresa</summary>
+    <div class="config-corpo">
+      <div class="calc-check-grupo">
+        <label class="calc-check-label" for="js-aud-mulher"><input type="checkbox" id="js-aud-mulher" class="calc-check"><span>Empregada mulher (verificar folga em domingo a cada 15 dias, art. 386 da CLT)</span></label>
+        <label class="calc-check-label" for="js-aud-compensacao"><input type="checkbox" id="js-aud-compensacao" class="calc-check"><span>Há acordo de compensação de jornada (verificar horas extras habituais, Súmula 85 do TST)</span></label>
+      </div>
+      <p class="calc-ajuda">O perfil guarda todas as configurações acima, sem as marcações. Use-o para trocar de empresa ou levar a configuração para outro computador.</p>
+      <div class="btn-row">
+        <button type="button" id="js-btn-perfil-exportar" class="btn btn-secondary">Exportar perfil</button>
+        <label class="btn btn-secondary" for="js-perfil-arquivo">Importar perfil</label>
+        <input type="file" id="js-perfil-arquivo" class="arquivo-oculto" accept=".json,application/json">
+        <button type="button" id="js-btn-apagar-dados" class="btn btn-atencao">Apagar dados salvos</button>
+      </div>
+      <div class="msg-erro" id="js-erro-perfil" role="alert"></div>
+      <div class="calc-aviso calc-aviso-ok result-oculto" id="js-perfil-status" role="status"></div>
     </div>
+  </details>
 
-    <div class="painel-aba" id="js-painel-valores">
-      <div id="js-tabela-valores"></div>
+  <!-- Preenchimento em lote -->
+  <details class="config-grupo lote-bloco" open>
+    <summary class="config-titulo">Preenchimento em lote</summary>
+    <div class="config-corpo">
+      <div class="lote-linha">
+        <span class="calc-label">Folgas da escala</span>
+        <div class="lote-dias" id="js-lote-folgas"></div>
+        <button type="button" id="js-btn-lote-folgas" class="btn btn-secondary">Marcar folgas no período</button>
+      </div>
+      <div class="lote-linha">
+        <span class="calc-label">Horário-padrão</span>
+        <div class="lote-horario" id="js-lote-horario"></div>
+        <div class="btn-row">
+          <button type="button" id="js-btn-lote-vazios" class="btn btn-secondary">Preencher os dias úteis vazios</button>
+          <button type="button" id="js-btn-lote-todos" class="btn btn-secondary">Substituir todos os dias úteis</button>
+        </div>
+      </div>
+      <div class="lote-linha">
+        <label class="calc-label" for="js-lote-limpar-tipo">Limpar marcações</label>
+        <div class="config-acao">
+          <select id="js-lote-limpar-tipo" class="calc-select">
+            <option value="todos">Todos os dias</option>
+            <option value="uteis">Só dias úteis</option>
+            <option value="folgas">Só folgas</option>
+            <option value="feriados">Só feriados</option>
+          </select>
+          <button type="button" id="js-btn-lote-limpar" class="btn btn-secondary">Limpar</button>
+        </div>
+      </div>
+      <div class="lote-linha">
+        <label class="calc-label" for="js-lote-importar">Importar do relógio de ponto</label>
+        <textarea id="js-lote-importar" class="calc-input lote-texto" rows="4" placeholder="Cole uma linha por dia: data e marcações. Ex.:&#10;01/12/2026 08:02 12:01 13:00 17:05&#10;02/12/2026 07:58 12:00 13:02 17:00"></textarea>
+        <span class="calc-ajuda">Aceita colunas separadas por espaço, tabulação ou ponto e vírgula, copiadas do Excel. Com 2 horários: entrada e saída; com 4: um intervalo; com 6: duas pausas.</span>
+        <button type="button" id="js-btn-lote-importar" class="btn btn-secondary">Importar marcações</button>
+      </div>
+      <div class="lote-confirma result-oculto" id="js-lote-confirma" role="alertdialog" aria-live="assertive">
+        <p id="js-lote-confirma-texto"></p>
+        <div class="btn-row">
+          <button type="button" id="js-btn-lote-sim" class="btn btn-atencao">Confirmar</button>
+          <button type="button" id="js-btn-lote-nao" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </div>
+      <div class="msg-erro" id="js-erro-lote" role="alert"></div>
+      <div class="calc-aviso calc-aviso-ok result-oculto" id="js-lote-status" role="status"></div>
     </div>
+  </details>
 
-    <div class="painel-aba" id="js-painel-alertas">
-      <div id="js-lista-alertas"></div>
+  <div class="ponto-grade" id="js-ponto-grade">
+    <div class="ponto-cab" aria-hidden="true"><div>Data</div><div>Tipo</div><div>Entrada</div><div>Saída 1</div><div>Retorno 1</div><div>Saída 2</div><div>Retorno 2</div><div>Saída</div><div></div></div>
+    <div id="js-ponto-linhas"><div class="ponto-vazio">Escolha a competência para montar o período.</div></div>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" id="js-btn-calcular" class="btn btn-primary">
+      <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="18"/></svg>
+      Calcular o período
+    </button>
+  </div>
+  <div class="msg-erro" id="js-erro-geral" role="alert"></div>
+  <div class="calc-aviso calc-aviso-ok result-oculto" id="js-calculo-status" role="status"></div>
+  </div>
+</section>
+
+<!-- ===================== ABA RESULTADOS ===================== -->
+<section class="aba-painel caltrab-secao" role="tabpanel" id="js-painel-resultados" aria-labelledby="js-aba-resultados" hidden>
+  <div class="calc-aviso calc-aviso-info" id="js-resultado-vazio">Calcule o período na aba Cartão para ver os resultados.</div>
+  <div class="result-block result-oculto" id="js-resultado" aria-live="polite">
+    <div class="result-titulo" id="js-resultado-titulo">Resultado do período</div>
+    <div class="result-grid" id="js-resultado-totais"></div>
+    <div id="js-faixas-resumo"></div>
+    <div class="result-titulo">Cartão apurado dia a dia</div>
+    <div class="result-tabela-wrap">
+      <table class="result-tabela ponto-apurado">
+        <thead><tr><th>Data</th><th>Marcações</th><th>Trabalhadas</th><th>Normais diurnas</th><th>Normais noturnas</th><th>Extras diurnas</th><th>Extras noturnas</th><th>Folga ou feriado</th><th>Tolerância desprezada</th><th>À disposição (S. 118)</th><th>Intrajornada suprimida</th><th>Interjornada suprimida</th><th>Prorrogação</th></tr></thead>
+        <tbody id="js-tabela-corpo"></tbody>
+      </table>
     </div>
-
-    <div class="painel-aba" id="js-painel-base">
-      <div class="nota-legal" id="js-base-legal"></div>
+    <div id="js-composicao"></div>
+    <div id="js-valores"></div>
+    <div id="js-avisos"></div>
+    <div class="calc-linha">
+      <div class="calc-grupo">
+        <label class="calc-label" for="js-metodo-pdf">Método dos valores no PDF</label>
+        <select id="js-metodo-pdf" class="calc-select">
+          <option value="1" selected>Método 1 — noturno só nas horas normais</option>
+          <option value="2">Método 2 — noturno em todas as horas noturnas</option>
+        </select>
+      </div>
     </div>
-  </section>
+    <div class="btn-row" id="js-exportar-linha">
+      <button type="button" id="js-btn-pdf" class="btn btn-row-acao">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+        Exportar PDF
+      </button>
+      <button type="button" id="js-btn-excel" class="btn btn-row-acao">
+        <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        Exportar Excel
+      </button>
+    </div>
+    <div class="calc-aviso calc-aviso-info result-oculto" id="js-exportar-status" role="status"></div>
+    <div class="msg-erro" id="js-erro-exportar" role="alert"></div>
+  </div>
+</section>
 
-  <p class="rodape">
-    Ferramenta de apuração. Os resultados dependem integralmente dos parâmetros informados e não
-    substituem a análise de norma coletiva aplicável nem parecer jurídico.
-  </p>
+<!-- ===================== ABA AUDITORIA ===================== -->
+<section class="aba-painel caltrab-secao" role="tabpanel" id="js-painel-auditoria" aria-labelledby="js-aba-auditoria" hidden>
+  <div class="calc-aviso calc-aviso-info" id="js-auditoria-vazio">Calcule o período na aba Cartão para gerar o relatório de auditoria.</div>
+  <div class="result-oculto" id="js-auditoria">
+    <div class="auditoria-resumo" id="js-auditoria-resumo"></div>
+    <div id="js-auditoria-achados"></div>
+    <p class="result-nota">A auditoria preventiva aponta riscos a partir do cartão informado; não atesta conformidade perante a fiscalização do trabalho nem substitui a análise das normas coletivas da categoria. Valores estimados com a remuneração e os adicionais configurados.</p>
+  </div>
+</section>
+
+<div class="aba-painel" role="tabpanel" id="js-painel-aprenda" aria-labelledby="js-aba-aprenda" hidden>
+<section class="caltrab-secao" aria-label="Introdução">
+  <p>O <strong>cartão de ponto mensal</strong> reúne as marcações de todo o período de fechamento da folha e transforma o horário real em horas normais, horas extras por faixa de adicional, horas noturnas, trabalho em folgas e feriados e intervalos suprimidos. É a conferência que o DP faz antes de lançar as rubricas na folha e no eSocial, agora com o limite semanal e os dois repousos da EC 141/2026.</p>
+</section>
+<section class="caltrab-secao" id="js-texto-teorico">
+  <div class="texto-teorico">
+  <h2>Como funciona o fechamento do cartão de ponto mensal</h2>
+  <p>O registro de entrada e saída é obrigatório para estabelecimentos com mais de 20 trabalhadores (art. 74, § 2º, da <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">Consolidação das Leis do Trabalho (CLT)</a>). O fechamento segue o calendário da folha: do dia 1º ao último dia do mês ou de um dia fixo a outro, como de 21 a 20. As semanas, porém, não param no fim do mês. Quando uma semana começa num período e termina no seguinte, o limite semanal é repartido pelos dias úteis de cada lado: numa semana de 42 horas com 2 dias úteis em novembro e 3 em dezembro, ficam 16h48 em novembro e 25h12 em dezembro.</p>
+  <p>Cada dia é apurado pelo horário praticado, nunca pelo contratual, nesta ordem: tolerância de minutos, separação entre período diurno e noturno, hora noturna reduzida, prorrogação após o fim do período noturno e, por último, os limites diário e semanal.</p>
+
+  <h2>Critério da folha e critério da Justiça no cartão de ponto mensal</h2>
+  <p>As duas leituras partem das mesmas marcações e mudam só o limite diário. Na folha de pagamento, hora extra é o que passa da jornada contratual daquele dia da semana: se o sábado tem 4 horas, a quinta hora do sábado já é extra. Na Justiça do Trabalho, aplica-se o mesmo limite diário a todos os dias (8 horas ou o da norma coletiva) e, ao lado dele, o limite semanal, pagando o maior sem contar duas vezes a mesma hora.</p>
+  <p>Num contrato de 44 horas, com 8 horas de segunda a sexta e 4 no sábado, o empregado que trabalhou 7 horas na sexta e 5 no sábado tem 1 hora extra na folha, mas nenhuma pelo critério judicial, porque a semana fechou em 44 horas. O feriado em dia de trabalho reduz o limite semanal pela jornada do próprio dia em que cai.</p>
+
+  <h2>Faixas de adicional, intervalos e tempo à disposição</h2>
+  <p>Muitas convenções coletivas escalonam o adicional: 50% nas duas primeiras horas extras do dia e 80% nas seguintes, ou 50% nas primeiras 20 horas do mês e 75% nas demais. A calculadora aceita até quatro faixas, contadas por dia ou por período, sempre em ordem cronológica. O adicional mínimo continua sendo de 50% (art. 7º, XVI, da <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener">Constituição Federal</a>).</p>
+  <p>O intervalo intrajornada devido depende da jornada efetivamente trabalhada no dia, medida em horas legais: até 4 horas, nenhum; acima de 4 até 6, 15 minutos; acima de 6, de 1 a 2 horas (art. 71 da CLT). A pausa mais longa do dia é o intervalo. As demais pausas, e o que passar do máximo legal ou autorizado, são tempo à disposição do empregador (Súmula 118 do TST) e empurram a saída para hora extra. Horas extras, intervalo intrajornada suprimido e descanso entre jornadas inferior a 11 horas são três apurações separadas, que não se compensam.</p>
+
+  <h2>Reflexo no DSR e FGTS com dois repousos semanais</h2>
+  <p>O reflexo das horas extras no descanso semanal remunerado segue a <a href="https://www.planalto.gov.br/ccivil_03/leis/l0605.htm" target="_blank" rel="noopener">Lei 605/1949</a>: soma das horas extras e do adicional noturno do período, dividida pelos dias úteis e multiplicada pelos repousos. Com a EC 141/2026, os repousos são as duas folgas de cada semana marcadas na escala, mais os feriados; o sábado só é repouso quando for folga. Folga ou feriado trabalhado continua repouso no divisor. O FGTS de 8% (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm" target="_blank" rel="noopener">Lei 8.036/1990</a>) incide sobre as parcelas salariais e o DSR, e aparece em quadro próprio, fora do total a pagar ao empregado.</p>
+
+  <h3>Exemplo de cartão de ponto mensal com faixas e intervalo</h3>
+  <div class="caixa-exemplo">
+    <p>Rafael tem jornada de 42 horas (8h24 de segunda a sexta), remuneração de R$ 3.150,00 e divisor 210: hora de R$ 15,00. A norma coletiva paga 50% nas 2 primeiras horas extras do dia e 80% nas seguintes. No período, com 21 dias úteis e 10 repousos, ele fez 3 horas extras num único dia e, em outro, usufruiu só 30 minutos de intervalo numa jornada de 8h24.</p>
+    <p>Horas extras: 2h × R$ 15,00 × 1,50 = R$ 45,00 e 1h × R$ 15,00 × 1,80 = R$ 27,00, total de R$ 72,00. DSR: R$ 72,00 ÷ 21 × 10 = R$ 34,29. Intervalo suprimido: 30 min × R$ 15,00 × 1,50 = R$ 11,25, de natureza indenizatória. Total a pagar: <strong>R$ 117,54</strong>. FGTS à parte: (R$ 72,00 + R$ 34,29) × 8% = <strong>R$ 8,50</strong>.</p>
+  </div>
+
+  <h3>Cuidados do DP ao fechar o cartão de ponto mensal</h3>
+  <ul>
+    <li>Confira se as folgas marcadas na grade são as da escala real: elas definem os repousos do DSR e a verificação dos dois repousos semanais.</li>
+    <li>Use na folha o mesmo método nas rubricas de adicional noturno e de hora extra noturna, para não pagar o adicional duas vezes.</li>
+  </ul>
+  </div>
+</section>
+<section class="base-legal-section" aria-labelledby="js-titulo-base-legal">
+  <h2 id="js-titulo-base-legal">Base Legal e Fontes Oficiais</h2>
+  <p class="base-legal-intro">As normas citadas nesta página podem ser consultadas na íntegra nas fontes oficiais abaixo.</p>
+  <div class="base-legal-grupo">
+    <h3 class="base-legal-titulo">Legislação</h3>
+    <ul class="base-legal-lista">
+      <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">CLT — arts. 58, 58-A, 59, 66, 67, 71, 73, 74 e 386 (Decreto-Lei 5.452/1943, texto compilado)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener">Constituição Federal — art. 7º, XIII, XV e XVI (duração do trabalho, repouso e adicional de horas extras)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l0605.htm" target="_blank" rel="noopener">Lei 605/1949 — repouso semanal remunerado e feriados</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l5889.htm" target="_blank" rel="noopener">Lei 5.889/1973 — trabalho rural, período noturno e adicional de 25% (art. 7º)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm" target="_blank" rel="noopener">Lei 8.036/1990 — FGTS</a></li>
+      <li>Emenda Constitucional 141/2026 — redução da jornada semanal e dois repousos (fim da escala 6x1)</li>
+    </ul>
+  </div>
+  <div class="base-legal-grupo">
+    <h3 class="base-legal-titulo">Jurisprudência</h3>
+    <ul class="base-legal-lista">
+      <li><a href="https://jurisprudencia.tst.jus.br/?tipoJuris=SUM&amp;orgao=TST&amp;pesquisar=1" target="_blank" rel="noopener">Súmulas do TST — Súmulas 60, II, 85, 110, 118, 146, 264, 338 e 376</a></li>
+      <li><a href="https://www.tst.jus.br/web/guest/orienta%C3%A7%C3%B5es-juriprudenciais" target="_blank" rel="noopener">Orientações Jurisprudenciais do TST — OJ 97 da SDI-1 (adicional noturno na base da hora extra)</a></li>
+      <li><a href="https://www.tst.jus.br/web/guest/presidencia-nurer/recursos-repetitivos" target="_blank" rel="noopener">Recursos repetitivos do TST — Tema 285 (hora reduzida no intervalo) e Tema 92 (prorrogação noturna, pendente)</a></li>
+      <li>STF — ADIs 8041 e 8042 (liminar sobre a transição da EC 141/2026)</li>
+    </ul>
+  </div>
+  <p class="base-legal-nota">Links para portais oficiais do Governo Federal e do Tribunal Superior do Trabalho. As Súmulas 366 e 437 do TST foram canceladas pela Resolução 225/2025 e não são usadas nesta ferramenta. Última verificação das fontes: 11/2026.</p>
+</section>
+<section class="caltrab-secao faq-section" aria-labelledby="js-titulo-faq">
+  <h2 id="js-titulo-faq">Perguntas frequentes sobre o cartão de ponto mensal</h2>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-1">A tolerância de 5 e 10 minutos ainda vale depois do cancelamento da Súmula 366?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-1"><div class="faq-resposta-inner"><p>Vale, porque está na própria lei: o art. 58, § 1º, da CLT despreza variações de até 5 minutos por marcação, com o máximo de 10 por dia. A Súmula 366 do TST foi cancelada em 2025 pela Resolução 225, por perda de eficácia após a Reforma Trabalhista. A calculadora oferece três formas de aplicar a regra: a do PJe-Calc, a simplificada e a legal por marcação.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-2">Qual fechamento escolher quando a folha fecha no dia 20?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-2"><div class="faq-resposta-inner"><p>Escolha "do dia 21 do mês anterior ao dia 20 da competência". Na competência de março, por exemplo, a grade vai de 21/02 a 20/03. As horas variáveis apuradas nesse período são pagas na folha de março, e a semana que atravessa o dia 20 tem o limite semanal repartido entre os dois fechamentos.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-3">Feriado que cai no sábado ou no domingo conta como repouso no DSR?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-3"><div class="faq-resposta-inner"><p>Conta, mas uma vez só. Feriado em dia que já é folga da escala não cria um segundo repouso: o dia entra uma vez no multiplicador do DSR. Se o feriado cai num sábado que é dia de trabalho, ele é repouso e também reduz o limite semanal pela jornada daquele sábado.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-4">As horas extras feitas em folga ou feriado entram na base do DSR?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-4"><div class="faq-resposta-inner"><p>Entram. A base do reflexo reúne todas as horas extras do período, inclusive as de folga e feriado, mais o adicional noturno. A dobra do dia trabalhado, quando escolhida, não entra na base, porque já remunera o próprio repouso.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-5">O intervalo suprimido gera reflexos em férias, 13º salário e FGTS?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-5"><div class="faq-resposta-inner"><p>Para fatos a partir de 11/11/2017, o pagamento do intervalo suprimido tem natureza indenizatória e corresponde só ao tempo não usufruído, com adicional de no mínimo 50% (art. 71, § 4º, da CLT, na redação da Lei 13.467/2017). Por isso a calculadora não o inclui no DSR nem no FGTS. A interjornada suprimida segue o mesmo tratamento, por analogia.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-6">Como lançar o empregado que faz pausa para café além do almoço?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-6"><div class="faq-resposta-inner"><p>Use as duas pausas da grade: saída e retorno 1 para o café, saída e retorno 2 para o almoço, ou vice-versa. A ferramenta identifica a pausa mais longa como intervalo intrajornada e trata a outra como tempo à disposição. Se a empresa não computa essas pausas, a opção pode ser desligada, e a auditoria continua apontando o risco.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-7">Quando o cartão de ponto perde o valor de prova?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-7"><div class="faq-resposta-inner"><p>Quando os horários de entrada e saída são uniformes, sem nenhuma variação de minutos. A Súmula 338, III, do TST considera inválidos esses cartões "britânicos" e transfere ao empregador o ônus de provar a jornada. A auditoria acusa o risco quando mais da metade dos dias úteis tem horários idênticos.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-8">Esta ferramenta substitui o sistema de registro de ponto da empresa?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-8"><div class="faq-resposta-inner"><p>Ela confere e apura o que o sistema registrou; o registro em si continua sendo feito pelo relógio ou programa de ponto previsto na regulamentação do Ministério do Trabalho e Emprego. Os espelhos podem ser colados na área de importação, e todo o cálculo acontece no seu navegador, sem envio dos dados dos empregados a servidor.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-9">Posso guardar configurações diferentes para cada empresa que atendo?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-9"><div class="faq-resposta-inner"><p>Pode, pelo perfil de empresa. Configure jornada, faixas, tolerância, feriados locais e adicionais de uma vez, exporte o arquivo e importe-o sempre que voltar àquele cliente. O perfil guarda só as configurações; as marcações ficam salvas por período neste navegador e podem ser apagadas a qualquer momento.</p></div></div>
+  </div>
+
+  <div class="faq-item">
+    <h3 class="faq-pergunta" role="button" tabindex="0" aria-expanded="false" aria-controls="js-faq-10">O que muda no cartão de ponto mensal a partir de 16/12/2027?<span class="faq-seta"><svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></h3>
+    <div class="faq-resposta" id="js-faq-10"><div class="faq-resposta-inner"><p>O limite constitucional cai de 42 para 40 horas semanais, segunda etapa da EC 141/2026, e o divisor automático passa de 210 para 200. Basta trocar o modelo de jornada e o limite semanal na configuração; a auditoria avisa quando o limite contratual ficar acima do constitucional para o período.</p></div></div>
+  </div>
+</section>
+</div>
+</div><!-- fim .abas-container -->
+
+<section class="produto-credito" aria-labelledby="js-titulo-credito">
+  <h2 id="js-titulo-credito">Autoria e responsabilidade técnica</h2>
+  <p class="produto-credito-intro">Metodologia de cálculo, textos e revisão jurídica por advogados com atuação em
+    Direito do Trabalho.</p>
+  <div class="produto-credito-grid">
+    <div class="produto-autor">
+      <p class="produto-autor-nome">Gilberto Braga <span class="produto-autor-oab">OAB/PR 111.943</span></p>
+      <p>Advogado especializado em Direito do Trabalho, com mais de 30 anos de experiência em auditoria, compliance
+        e consultoria para empregadores, trabalhadores e sindicatos. Responsável pela metodologia de cálculo.</p>
+    </div>
+    <div class="produto-autor">
+      <p class="produto-autor-nome">Flávia Braga <span class="produto-autor-oab">OAB/PR 74.320</span></p>
+      <p>Mestre em Direito, Justiça e Desenvolvimento pelo IDP. Advogada com atuação em Direito do Trabalho e
+        Direito Previdenciário. Revisão jurídica.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="produto-rodape">
+  <p class="produto-rodape-linha"><strong>Cartão de Ponto Mensal — Edição Completa</strong> · Versão 2.0 ·
+    Dezembro/2026</p>
+  <p>Licença de uso individual. A redistribuição, a revenda e a publicação deste arquivo não são autorizadas.
+    Consulte os termos completos em <code>LICENCA.md</code>.</p>
+  <p>Ferramenta de apuração. O resultado depende integralmente dos parâmetros informados e das marcações
+    lançadas, e não substitui a análise da norma coletiva aplicável nem parecer jurídico.</p>
+  <p>Suporte: contato@caltrab.com</p>
+</footer>
+
+<button type="button" class="scroll-top" id="js-scroll-top" aria-label="Voltar ao topo">
+  <svg class="caltrab-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
 
 </div>
 
-<script src="assets/js/nucleo.js"></script>
+<script src="assets/vendor/jspdf.umd.min.js"></script>
+<script src="assets/vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="assets/vendor/xlsx.full.min.js"></script>
+<script src="assets/js/motor.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
